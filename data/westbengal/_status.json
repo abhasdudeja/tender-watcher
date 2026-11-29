@@ -1,23 +1,25 @@
 {
  "slug": "westbengal",
  "name": "West Bengal",
- "ok": true,
- "started": "2026-11-28T00:41:22Z",
- "orgs": 82,
- "orgs_skipped": 29,
- "orgs_failed": 0,
+ "ok": false,
+ "started": "2026-11-28T23:38:08Z",
+ "orgs": 0,
+ "orgs_skipped": 0,
+ "orgs_failed": 1,
  "orgs_unreachable": 0,
- "listed": 2186,
- "new": 279,
- "changed": 22,
+ "listed": 0,
+ "new": 0,
+ "changed": 0,
  "details_failed": 0,
- "details_fetched": 324,
+ "details_fetched": 0,
  "throttled": 0,
  "throttle_recoveries": [],
  "gave_up": false,
- "errors": [],
- "deactivated": 248,
+ "errors": [
+  "organisation list parsed empty"
+ ],
+ "deactivated": 0,
  "active": 2186,
- "finished": "2026-11-28T00:48:23Z",
- "requests": 378
+ "finished": "2026-11-28T23:38:19Z",
+ "requests": 1
 }

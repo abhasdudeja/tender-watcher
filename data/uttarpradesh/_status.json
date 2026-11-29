@@ -1,23 +1,25 @@
 {
  "slug": "uttarpradesh",
  "name": "Uttar Pradesh",
- "ok": true,
- "started": "2026-11-28T00:11:19Z",
- "orgs": 135,
- "orgs_skipped": 47,
- "orgs_failed": 0,
+ "ok": false,
+ "started": "2026-11-28T22:33:35Z",
+ "orgs": 0,
+ "orgs_skipped": 0,
+ "orgs_failed": 1,
  "orgs_unreachable": 0,
- "listed": 11583,
- "new": 962,
- "changed": 443,
+ "listed": 0,
+ "new": 0,
+ "changed": 0,
  "details_failed": 0,
- "details_fetched": 1567,
+ "details_fetched": 0,
  "throttled": 0,
  "throttle_recoveries": [],
  "gave_up": false,
- "errors": [],
- "deactivated": 1712,
+ "errors": [
+  "organisation list parsed empty"
+ ],
+ "deactivated": 0,
  "active": 11583,
- "finished": "2026-11-28T00:40:19Z",
- "requests": 1656
+ "finished": "2026-11-28T22:35:33Z",
+ "requests": 1
 }
