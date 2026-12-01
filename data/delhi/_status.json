@@ -2,7 +2,7 @@
  "slug": "delhi",
  "name": "NCT of Delhi",
  "ok": false,
- "started": "2026-11-29T22:48:33Z",
+ "started": "2026-12-01T06:39:12Z",
  "orgs": 0,
  "orgs_skipped": 0,
  "orgs_failed": 1,
@@ -16,8 +16,8 @@
  "throttle_recoveries": [],
  "gave_up": false,
  "errors": [
-  "organisation list: Failed to perform, curl: (35) Recv failure: Connection reset by peer. See https://curl.se/libcurl/c/libcurl-errors.html first for more details."
+  "organisation list: Failed to perform, curl: (28) Connection timed out after 40000 milliseconds. See https://curl.se/libcurl/c/libcurl-errors.html first for more details."
  ],
- "finished": "2026-11-29T23:52:12Z",
+ "finished": "2026-12-01T07:48:13Z",
  "requests": 0
 }

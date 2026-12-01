@@ -2,7 +2,7 @@
  "slug": "andamannicobar",
  "name": "Andaman & Nicobar",
  "ok": false,
- "started": "2026-11-29T23:53:07Z",
+ "started": "2026-12-01T07:14:38Z",
  "orgs": 0,
  "orgs_skipped": 0,
  "orgs_failed": 1,
@@ -12,12 +12,12 @@
  "changed": 0,
  "details_failed": 0,
  "details_fetched": 0,
- "throttled": 7,
+ "throttled": 0,
  "throttle_recoveries": [],
  "gave_up": false,
  "errors": [
-  "organisation list: Failed to perform, curl: (35) Recv failure: Connection reset by peer. See https://curl.se/libcurl/c/libcurl-errors.html first for more details."
+  "organisation list: Failed to perform, curl: (28) Connection timed out after 40001 milliseconds. See https://curl.se/libcurl/c/libcurl-errors.html first for more details."
  ],
- "finished": "2026-11-30T00:56:47Z",
+ "finished": "2026-12-01T07:17:33Z",
  "requests": 0
 }
