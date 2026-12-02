@@ -2,7 +2,7 @@
  "slug": "uttarpradesh",
  "name": "Uttar Pradesh",
  "ok": false,
- "started": "2026-12-01T06:39:12Z",
+ "started": "2026-12-02T14:01:21Z",
  "orgs": 0,
  "orgs_skipped": 0,
  "orgs_failed": 1,
@@ -20,6 +20,6 @@
  ],
  "deactivated": 0,
  "active": 11583,
- "finished": "2026-12-01T06:39:31Z",
+ "finished": "2026-12-02T14:01:37Z",
  "requests": 1
 }

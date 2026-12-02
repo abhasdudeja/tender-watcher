@@ -2,7 +2,7 @@
  "slug": "maharashtra",
  "name": "Maharashtra State PP",
  "ok": false,
- "started": "2026-12-01T06:39:16Z",
+ "started": "2026-12-02T14:01:20Z",
  "orgs": 0,
  "orgs_skipped": 0,
  "orgs_failed": 1,
@@ -12,12 +12,12 @@
  "changed": 0,
  "details_failed": 0,
  "details_fetched": 0,
- "throttled": 7,
+ "throttled": 4,
  "throttle_recoveries": [],
  "gave_up": false,
  "errors": [
-  "organisation list: Failed to perform, curl: (28) Operation timed out after 40000 milliseconds with 0 bytes received. See https://curl.se/libcurl/c/libcurl-errors.html first for more details."
+  "organisation list: HTTP Error 404: Not Found"
  ],
- "finished": "2026-12-01T07:57:16Z",
- "requests": 0
+ "finished": "2026-12-02T14:27:11Z",
+ "requests": 3
 }
