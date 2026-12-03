@@ -2,7 +2,7 @@
  "slug": "tamilnadu",
  "name": "Tamil Nadu",
  "ok": false,
- "started": "2026-12-02T14:04:13Z",
+ "started": "2026-12-03T18:24:15Z",
  "orgs": 0,
  "orgs_skipped": 0,
  "orgs_failed": 1,
@@ -16,8 +16,8 @@
  "throttle_recoveries": [],
  "gave_up": false,
  "errors": [
-  "organisation list: Failed to perform, curl: (28) Connection timed out after 40001 milliseconds. See https://curl.se/libcurl/c/libcurl-errors.html first for more details."
+  "organisation list: Failed to perform, curl: (28) Connection timed out after 40000 milliseconds. See https://curl.se/libcurl/c/libcurl-errors.html first for more details."
  ],
- "finished": "2026-12-02T14:07:08Z",
+ "finished": "2026-12-03T18:27:10Z",
  "requests": 0
 }

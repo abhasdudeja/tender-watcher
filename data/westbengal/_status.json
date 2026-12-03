@@ -2,7 +2,7 @@
  "slug": "westbengal",
  "name": "West Bengal",
  "ok": false,
- "started": "2026-12-02T14:01:21Z",
+ "started": "2026-12-03T18:26:10Z",
  "orgs": 0,
  "orgs_skipped": 0,
  "orgs_failed": 1,
@@ -20,6 +20,6 @@
  ],
  "deactivated": 0,
  "active": 2186,
- "finished": "2026-12-02T14:01:40Z",
+ "finished": "2026-12-03T18:26:22Z",
  "requests": 1
 }

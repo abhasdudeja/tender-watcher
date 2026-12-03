@@ -2,7 +2,7 @@
  "slug": "maharashtra",
  "name": "Maharashtra State PP",
  "ok": false,
- "started": "2026-12-02T14:01:20Z",
+ "started": "2026-12-03T18:23:15Z",
  "orgs": 0,
  "orgs_skipped": 0,
  "orgs_failed": 1,
@@ -12,12 +12,12 @@
  "changed": 0,
  "details_failed": 0,
  "details_fetched": 0,
- "throttled": 4,
+ "throttled": 0,
  "throttle_recoveries": [],
  "gave_up": false,
  "errors": [
   "organisation list: HTTP Error 404: Not Found"
  ],
- "finished": "2026-12-02T14:27:11Z",
+ "finished": "2026-12-03T18:24:44Z",
  "requests": 3
 }
