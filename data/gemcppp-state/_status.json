@@ -2,7 +2,7 @@
  "slug": "gemcppp-state",
  "name": "GeM - CPPP tenders (state portals)",
  "ok": true,
- "started": "2026-12-04T06:45:34Z",
+ "started": "2026-12-05T05:43:19Z",
  "orgs": 4,
  "orgs_skipped": 0,
  "orgs_failed": 0,
@@ -16,8 +16,8 @@
  "throttle_recoveries": [],
  "gave_up": false,
  "errors": [],
- "deactivated": 1,
+ "deactivated": 0,
  "active": 6,
- "finished": "2026-12-04T06:45:36Z",
+ "finished": "2026-12-05T05:43:22Z",
  "requests": 1
 }
