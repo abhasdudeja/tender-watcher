@@ -2,7 +2,7 @@
  "slug": "kerala",
  "name": "Kerala eTenders",
  "ok": false,
- "started": "2026-12-03T18:23:06Z",
+ "started": "2026-12-04T23:29:07Z",
  "orgs": 0,
  "orgs_skipped": 0,
  "orgs_failed": 1,
@@ -18,6 +18,6 @@
  "errors": [
   "organisation list: Failed to perform, curl: (28) Connection timed out after 40001 milliseconds. See https://curl.se/libcurl/c/libcurl-errors.html first for more details."
  ],
- "finished": "2026-12-03T18:26:01Z",
+ "finished": "2026-12-04T23:32:02Z",
  "requests": 0
 }

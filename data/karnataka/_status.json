@@ -2,7 +2,7 @@
  "slug": "karnataka",
  "name": "Karnataka",
  "ok": false,
- "started": "2026-12-03T18:26:33Z",
+ "started": "2026-12-04T23:26:15Z",
  "orgs": 0,
  "orgs_skipped": 0,
  "orgs_failed": 1,
@@ -16,8 +16,8 @@
  "throttle_recoveries": [],
  "gave_up": false,
  "errors": [
-  "organisation list: Failed to perform, curl: (28) Failed to connect to kppp.karnataka.gov.in:443 after 133356 ms: Could not connect to server. See https://curl.se/libcurl/c/libcurl-errors.html first for more details."
+  "organisation list: Failed to perform, curl: (28) Failed to connect to kppp.karnataka.gov.in:443 after 133358 ms: Could not connect to server. See https://curl.se/libcurl/c/libcurl-errors.html first for more details."
  ],
- "finished": "2026-12-03T20:22:50Z",
+ "finished": "2026-12-05T01:22:35Z",
  "requests": 0
 }

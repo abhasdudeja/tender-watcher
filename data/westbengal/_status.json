@@ -2,7 +2,7 @@
  "slug": "westbengal",
  "name": "West Bengal",
  "ok": false,
- "started": "2026-12-03T18:26:10Z",
+ "started": "2026-12-04T23:26:08Z",
  "orgs": 0,
  "orgs_skipped": 0,
  "orgs_failed": 1,
@@ -12,14 +12,16 @@
  "changed": 0,
  "details_failed": 0,
  "details_fetched": 0,
- "throttled": 0,
- "throttle_recoveries": [],
+ "throttled": 3,
+ "throttle_recoveries": [
+  420
+ ],
  "gave_up": false,
  "errors": [
   "organisation list parsed empty"
  ],
  "deactivated": 0,
  "active": 2186,
- "finished": "2026-12-03T18:26:22Z",
+ "finished": "2026-12-04T23:38:47Z",
  "requests": 1
 }

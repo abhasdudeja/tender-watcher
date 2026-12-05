@@ -1,37 +1,6 @@
 {
  "runs": [
   {
-   "started": "2026-10-23T20:02:05Z",
-   "recoveries_s": [
-    180
-   ],
-   "events": [
-    {
-     "t": "2026-10-23T20:16:43Z",
-     "kind": "wait",
-     "what": "Panchayati Raj Department: details",
-     "wait_s": 60.0,
-     "attempt": 1,
-     "retry_after": null
-    },
-    {
-     "t": "2026-10-23T20:19:59Z",
-     "kind": "wait",
-     "what": "Panchayati Raj Department: details",
-     "wait_s": 120.0,
-     "attempt": 2,
-     "retry_after": null
-    },
-    {
-     "t": "2026-10-23T20:24:23Z",
-     "kind": "recovered",
-     "what": "Panchayati Raj Department: details",
-     "waited_s": 180,
-     "attempts": 2
-    }
-   ]
-  },
-  {
    "started": "2026-10-24T18:55:22Z",
    "recoveries_s": [
     420
@@ -90,6 +59,45 @@
      "what": "Directorate of Local Bodies UP: details",
      "waited_s": 60,
      "attempts": 1
+    }
+   ]
+  },
+  {
+   "started": "2026-12-04T23:26:07Z",
+   "recoveries_s": [
+    420
+   ],
+   "events": [
+    {
+     "t": "2026-12-04T23:28:22Z",
+     "kind": "wait",
+     "what": "organisation list",
+     "wait_s": 60.0,
+     "attempt": 1,
+     "retry_after": null
+    },
+    {
+     "t": "2026-12-04T23:31:37Z",
+     "kind": "wait",
+     "what": "organisation list",
+     "wait_s": 120.0,
+     "attempt": 2,
+     "retry_after": null
+    },
+    {
+     "t": "2026-12-04T23:35:52Z",
+     "kind": "wait",
+     "what": "organisation list",
+     "wait_s": 240.0,
+     "attempt": 3,
+     "retry_after": null
+    },
+    {
+     "t": "2026-12-04T23:41:33Z",
+     "kind": "recovered",
+     "what": "organisation list",
+     "waited_s": 420,
+     "attempts": 3
     }
    ]
   }
