@@ -2,7 +2,7 @@
  "slug": "uttrakhand",
  "name": "Uttrakhand",
  "ok": false,
- "started": "2026-12-04T23:26:15Z",
+ "started": "2026-12-05T22:46:03Z",
  "orgs": 0,
  "orgs_skipped": 0,
  "orgs_failed": 1,
@@ -12,12 +12,12 @@
  "changed": 0,
  "details_failed": 0,
  "details_fetched": 0,
- "throttled": 0,
+ "throttled": 1,
  "throttle_recoveries": [],
  "gave_up": false,
  "errors": [
   "organisation list: Failed to perform, curl: (28) Connection timed out after 40000 milliseconds. See https://curl.se/libcurl/c/libcurl-errors.html first for more details."
  ],
- "finished": "2026-12-04T23:28:30Z",
+ "finished": "2026-12-05T22:51:33Z",
  "requests": 0
 }

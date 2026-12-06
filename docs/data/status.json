@@ -1,11 +1,11 @@
 {
- "updated": "2026-12-05T06:03:17Z",
+ "updated": "2026-12-06T00:43:30Z",
  "sources": [
   {
    "slug": "andamannicobar",
    "name": "Andaman & Nicobar",
    "ok": false,
-   "started": "2026-12-04T23:26:10Z",
+   "started": "2026-12-05T22:46:05Z",
    "orgs": 0,
    "orgs_skipped": 0,
    "orgs_failed": 1,
@@ -19,9 +19,9 @@
    "throttle_recoveries": [],
    "gave_up": false,
    "errors": [
-    "organisation list: Failed to perform, curl: (28) Connection timed out after 40000 milliseconds. See https://curl.se/libcurl/c/libcurl-errors.html first for more details."
+    "organisation list: Failed to perform, curl: (28) Connection timed out after 40001 milliseconds. See https://curl.se/libcurl/c/libcurl-errors.html first for more details."
    ],
-   "finished": "2026-12-04T23:29:05Z",
+   "finished": "2026-12-05T22:49:00Z",
    "requests": 0
   },
   {
@@ -51,7 +51,7 @@
    "slug": "arunachalpradesh",
    "name": "Arunachal Pradesh",
    "ok": false,
-   "started": "2026-12-04T23:26:20Z",
+   "started": "2026-12-05T22:46:03Z",
    "orgs": 0,
    "orgs_skipped": 0,
    "orgs_failed": 1,
@@ -65,16 +65,16 @@
    "throttle_recoveries": [],
    "gave_up": false,
    "errors": [
-    "organisation list: Failed to perform, curl: (28) Connection timed out after 40001 milliseconds. See https://curl.se/libcurl/c/libcurl-errors.html first for more details."
+    "organisation list: Failed to perform, curl: (28) Connection timed out after 40000 milliseconds. See https://curl.se/libcurl/c/libcurl-errors.html first for more details."
    ],
-   "finished": "2026-12-04T23:28:35Z",
+   "finished": "2026-12-05T22:48:18Z",
    "requests": 0
   },
   {
    "slug": "assam",
    "name": "Assam",
    "ok": false,
-   "started": "2026-12-04T23:29:04Z",
+   "started": "2026-12-05T22:47:15Z",
    "orgs": 0,
    "orgs_skipped": 0,
    "orgs_failed": 1,
@@ -88,39 +88,39 @@
    "throttle_recoveries": [],
    "gave_up": false,
    "errors": [
-    "organisation list: Failed to perform, curl: (28) Connection timed out after 40001 milliseconds. See https://curl.se/libcurl/c/libcurl-errors.html first for more details."
+    "organisation list: Failed to perform, curl: (28) Connection timed out after 40000 milliseconds. See https://curl.se/libcurl/c/libcurl-errors.html first for more details."
    ],
-   "finished": "2026-12-04T23:31:19Z",
+   "finished": "2026-12-05T22:49:30Z",
    "requests": 0
   },
   {
    "slug": "bihar",
    "name": "Bihar",
    "ok": true,
-   "started": "2026-12-04T23:28:59Z",
+   "started": "2026-12-05T22:46:06Z",
    "orgs": 53,
-   "orgs_skipped": 19,
+   "orgs_skipped": 24,
    "orgs_failed": 0,
    "orgs_unreachable": 0,
-   "listed": 1087,
-   "new": 34,
-   "changed": 3,
+   "listed": 1193,
+   "new": 124,
+   "changed": 62,
    "details_failed": 0,
-   "details_fetched": 276,
+   "details_fetched": 198,
    "throttled": 0,
    "throttle_recoveries": [],
    "gave_up": false,
    "errors": [],
-   "deactivated": 49,
-   "active": 1087,
-   "finished": "2026-12-04T23:33:46Z",
-   "requests": 280
+   "deactivated": 18,
+   "active": 1193,
+   "finished": "2026-12-05T22:49:33Z",
+   "requests": 202
   },
   {
    "slug": "chandigarh",
    "name": "Chandigarh",
    "ok": false,
-   "started": "2026-12-04T23:26:09Z",
+   "started": "2026-12-05T22:46:15Z",
    "orgs": 0,
    "orgs_skipped": 0,
    "orgs_failed": 1,
@@ -136,7 +136,7 @@
    "errors": [
     "organisation list: Failed to perform, curl: (28) Connection timed out after 40001 milliseconds. See https://curl.se/libcurl/c/libcurl-errors.html first for more details."
    ],
-   "finished": "2026-12-04T23:28:24Z",
+   "finished": "2026-12-05T22:48:30Z",
    "requests": 0
   },
   {
@@ -166,7 +166,7 @@
    "slug": "delhi",
    "name": "NCT of Delhi",
    "ok": false,
-   "started": "2026-12-04T23:26:02Z",
+   "started": "2026-12-05T22:46:01Z",
    "orgs": 0,
    "orgs_skipped": 0,
    "orgs_failed": 1,
@@ -180,16 +180,16 @@
    "throttle_recoveries": [],
    "gave_up": false,
    "errors": [
-    "organisation list: Failed to perform, curl: (28) Connection timed out after 40001 milliseconds. See https://curl.se/libcurl/c/libcurl-errors.html first for more details."
+    "organisation list: Failed to perform, curl: (28) Connection timed out after 40000 milliseconds. See https://curl.se/libcurl/c/libcurl-errors.html first for more details."
    ],
-   "finished": "2026-12-04T23:28:17Z",
+   "finished": "2026-12-05T22:48:16Z",
    "requests": 0
   },
   {
    "slug": "dnhdd",
    "name": "DNH & DD",
    "ok": false,
-   "started": "2026-12-04T23:29:30Z",
+   "started": "2026-12-05T22:50:11Z",
    "orgs": 0,
    "orgs_skipped": 0,
    "orgs_failed": 1,
@@ -203,9 +203,9 @@
    "throttle_recoveries": [],
    "gave_up": false,
    "errors": [
-    "organisation list: Failed to perform, curl: (28) Connection timed out after 40001 milliseconds. See https://curl.se/libcurl/c/libcurl-errors.html first for more details."
+    "organisation list: Failed to perform, curl: (28) Connection timed out after 40000 milliseconds. See https://curl.se/libcurl/c/libcurl-errors.html first for more details."
    ],
-   "finished": "2026-12-04T23:32:25Z",
+   "finished": "2026-12-05T22:53:06Z",
    "requests": 0
   },
   {
@@ -258,7 +258,7 @@
    "slug": "goa",
    "name": "Goa",
    "ok": false,
-   "started": "2026-12-04T23:29:18Z",
+   "started": "2026-12-05T22:46:07Z",
    "orgs": 0,
    "orgs_skipped": 0,
    "orgs_failed": 1,
@@ -274,14 +274,14 @@
    "errors": [
     "organisation list: Failed to perform, curl: (28) Connection timed out after 40001 milliseconds. See https://curl.se/libcurl/c/libcurl-errors.html first for more details."
    ],
-   "finished": "2026-12-04T23:32:13Z",
+   "finished": "2026-12-05T22:49:02Z",
    "requests": 0
   },
   {
    "slug": "govIndia",
    "name": "Govt of India - CPPP",
    "ok": false,
-   "started": "2026-12-04T23:26:00Z",
+   "started": "2026-12-05T22:46:10Z",
    "orgs": 0,
    "orgs_skipped": 0,
    "orgs_failed": 1,
@@ -295,9 +295,9 @@
    "throttle_recoveries": [],
    "gave_up": false,
    "errors": [
-    "organisation list: Failed to perform, curl: (28) Connection timed out after 39999 milliseconds. See https://curl.se/libcurl/c/libcurl-errors.html first for more details."
+    "organisation list: Failed to perform, curl: (28) Connection timed out after 40001 milliseconds. See https://curl.se/libcurl/c/libcurl-errors.html first for more details."
    ],
-   "finished": "2026-12-04T23:28:15Z",
+   "finished": "2026-12-05T22:48:25Z",
    "requests": 0
   },
   {
@@ -327,7 +327,7 @@
    "slug": "haryana",
    "name": "Haryana",
    "ok": false,
-   "started": "2026-12-04T23:29:14Z",
+   "started": "2026-12-05T22:49:42Z",
    "orgs": 0,
    "orgs_skipped": 0,
    "orgs_failed": 1,
@@ -343,14 +343,14 @@
    "errors": [
     "organisation list: Failed to perform, curl: (28) Connection timed out after 40001 milliseconds. See https://curl.se/libcurl/c/libcurl-errors.html first for more details."
    ],
-   "finished": "2026-12-04T23:31:29Z",
+   "finished": "2026-12-05T22:51:57Z",
    "requests": 0
   },
   {
    "slug": "himachal",
    "name": "Himachal Pradesh",
    "ok": false,
-   "started": "2026-12-04T23:29:02Z",
+   "started": "2026-12-05T22:49:40Z",
    "orgs": 0,
    "orgs_skipped": 0,
    "orgs_failed": 1,
@@ -366,14 +366,14 @@
    "errors": [
     "organisation list: Failed to perform, curl: (28) Connection timed out after 40000 milliseconds. See https://curl.se/libcurl/c/libcurl-errors.html first for more details."
    ],
-   "finished": "2026-12-04T23:31:17Z",
+   "finished": "2026-12-05T22:51:55Z",
    "requests": 0
   },
   {
    "slug": "jharkhand",
    "name": "Jharkhand",
    "ok": false,
-   "started": "2026-12-04T23:29:36Z",
+   "started": "2026-12-05T22:46:05Z",
    "orgs": 0,
    "orgs_skipped": 0,
    "orgs_failed": 1,
@@ -389,14 +389,14 @@
    "errors": [
     "organisation list: Failed to perform, curl: (28) Connection timed out after 40001 milliseconds. See https://curl.se/libcurl/c/libcurl-errors.html first for more details."
    ],
-   "finished": "2026-12-04T23:32:31Z",
+   "finished": "2026-12-05T22:49:00Z",
    "requests": 0
   },
   {
    "slug": "jk",
    "name": "Jammu & Kashmir",
    "ok": false,
-   "started": "2026-12-04T23:26:11Z",
+   "started": "2026-12-05T22:46:07Z",
    "orgs": 0,
    "orgs_skipped": 0,
    "orgs_failed": 1,
@@ -412,14 +412,14 @@
    "errors": [
     "organisation list: Failed to perform, curl: (28) Connection timed out after 40001 milliseconds. See https://curl.se/libcurl/c/libcurl-errors.html first for more details."
    ],
-   "finished": "2026-12-04T23:28:26Z",
+   "finished": "2026-12-05T22:48:22Z",
    "requests": 0
   },
   {
    "slug": "karnataka",
    "name": "Karnataka",
    "ok": false,
-   "started": "2026-12-04T23:26:15Z",
+   "started": "2026-12-05T22:46:09Z",
    "orgs": 0,
    "orgs_skipped": 0,
    "orgs_failed": 1,
@@ -433,16 +433,16 @@
    "throttle_recoveries": [],
    "gave_up": false,
    "errors": [
-    "organisation list: Failed to perform, curl: (28) Failed to connect to kppp.karnataka.gov.in:443 after 133358 ms: Could not connect to server. See https://curl.se/libcurl/c/libcurl-errors.html first for more details."
+    "organisation list: Failed to perform, curl: (28) Failed to connect to kppp.karnataka.gov.in:443 after 133361 ms: Could not connect to server. See https://curl.se/libcurl/c/libcurl-errors.html first for more details."
    ],
-   "finished": "2026-12-05T01:22:35Z",
+   "finished": "2026-12-06T00:42:26Z",
    "requests": 0
   },
   {
    "slug": "kerala",
    "name": "Kerala eTenders",
    "ok": false,
-   "started": "2026-12-04T23:29:07Z",
+   "started": "2026-12-05T22:46:11Z",
    "orgs": 0,
    "orgs_skipped": 0,
    "orgs_failed": 1,
@@ -458,14 +458,14 @@
    "errors": [
     "organisation list: Failed to perform, curl: (28) Connection timed out after 40001 milliseconds. See https://curl.se/libcurl/c/libcurl-errors.html first for more details."
    ],
-   "finished": "2026-12-04T23:32:02Z",
+   "finished": "2026-12-05T22:49:06Z",
    "requests": 0
   },
   {
    "slug": "ladakh",
    "name": "Ladakh",
    "ok": false,
-   "started": "2026-12-04T23:28:57Z",
+   "started": "2026-12-05T22:46:10Z",
    "orgs": 0,
    "orgs_skipped": 0,
    "orgs_failed": 1,
@@ -481,14 +481,14 @@
    "errors": [
     "organisation list: Failed to perform, curl: (28) Connection timed out after 40000 milliseconds. See https://curl.se/libcurl/c/libcurl-errors.html first for more details."
    ],
-   "finished": "2026-12-04T23:31:52Z",
+   "finished": "2026-12-05T22:49:05Z",
    "requests": 0
   },
   {
    "slug": "lakshadweep",
    "name": "Lakshadweep",
    "ok": false,
-   "started": "2026-12-04T23:26:11Z",
+   "started": "2026-12-05T22:48:57Z",
    "orgs": 0,
    "orgs_skipped": 0,
    "orgs_failed": 1,
@@ -502,16 +502,16 @@
    "throttle_recoveries": [],
    "gave_up": false,
    "errors": [
-    "organisation list: Failed to perform, curl: (28) Connection timed out after 40000 milliseconds. See https://curl.se/libcurl/c/libcurl-errors.html first for more details."
+    "organisation list: Failed to perform, curl: (28) Connection timed out after 40001 milliseconds. See https://curl.se/libcurl/c/libcurl-errors.html first for more details."
    ],
-   "finished": "2026-12-04T23:29:06Z",
+   "finished": "2026-12-05T22:51:52Z",
    "requests": 0
   },
   {
    "slug": "madhyapradesh",
    "name": "Madhya Pradesh",
    "ok": false,
-   "started": "2026-12-04T23:26:11Z",
+   "started": "2026-12-05T22:49:23Z",
    "orgs": 0,
    "orgs_skipped": 0,
    "orgs_failed": 1,
@@ -529,14 +529,14 @@
    ],
    "deactivated": 0,
    "active": 5006,
-   "finished": "2026-12-04T23:26:18Z",
+   "finished": "2026-12-05T22:49:41Z",
    "requests": 1
   },
   {
    "slug": "maharashtra",
    "name": "Maharashtra State PP",
    "ok": false,
-   "started": "2026-12-04T23:26:18Z",
+   "started": "2026-12-05T22:46:15Z",
    "orgs": 0,
    "orgs_skipped": 0,
    "orgs_failed": 1,
@@ -552,14 +552,14 @@
    "errors": [
     "organisation list: Failed to perform, curl: (28) Operation timed out after 40001 milliseconds with 0 bytes received. See https://curl.se/libcurl/c/libcurl-errors.html first for more details."
    ],
-   "finished": "2026-12-05T00:44:14Z",
-   "requests": 1
+   "finished": "2026-12-06T00:04:16Z",
+   "requests": 0
   },
   {
    "slug": "manipur",
    "name": "Manipur",
    "ok": false,
-   "started": "2026-12-04T23:28:59Z",
+   "started": "2026-12-05T22:49:05Z",
    "orgs": 0,
    "orgs_skipped": 0,
    "orgs_failed": 1,
@@ -573,16 +573,16 @@
    "throttle_recoveries": [],
    "gave_up": false,
    "errors": [
-    "organisation list: Failed to perform, curl: (28) Connection timed out after 40000 milliseconds. See https://curl.se/libcurl/c/libcurl-errors.html first for more details."
+    "organisation list: Failed to perform, curl: (28) Connection timed out after 40001 milliseconds. See https://curl.se/libcurl/c/libcurl-errors.html first for more details."
    ],
-   "finished": "2026-12-04T23:31:14Z",
+   "finished": "2026-12-05T22:51:20Z",
    "requests": 0
   },
   {
    "slug": "meghalaya",
    "name": "Meghalaya",
    "ok": false,
-   "started": "2026-12-04T23:26:16Z",
+   "started": "2026-12-05T22:49:00Z",
    "orgs": 0,
    "orgs_skipped": 0,
    "orgs_failed": 1,
@@ -598,7 +598,7 @@
    "errors": [
     "organisation list: Failed to perform, curl: (28) Connection timed out after 40000 milliseconds. See https://curl.se/libcurl/c/libcurl-errors.html first for more details."
    ],
-   "finished": "2026-12-04T23:28:31Z",
+   "finished": "2026-12-05T22:51:15Z",
    "requests": 0
   },
   {
@@ -653,7 +653,7 @@
    "slug": "nagaland",
    "name": "Nagaland",
    "ok": false,
-   "started": "2026-12-04T23:26:09Z",
+   "started": "2026-12-05T22:49:11Z",
    "orgs": 0,
    "orgs_skipped": 0,
    "orgs_failed": 1,
@@ -667,16 +667,16 @@
    "throttle_recoveries": [],
    "gave_up": false,
    "errors": [
-    "organisation list: Failed to perform, curl: (28) Connection timed out after 40001 milliseconds. See https://curl.se/libcurl/c/libcurl-errors.html first for more details."
+    "organisation list: Failed to perform, curl: (28) Connection timed out after 40000 milliseconds. See https://curl.se/libcurl/c/libcurl-errors.html first for more details."
    ],
-   "finished": "2026-12-04T23:28:24Z",
+   "finished": "2026-12-05T22:51:26Z",
    "requests": 0
   },
   {
    "slug": "odhisha",
    "name": "Odhisha",
    "ok": false,
-   "started": "2026-12-04T23:26:10Z",
+   "started": "2026-12-05T22:48:49Z",
    "orgs": 0,
    "orgs_skipped": 0,
    "orgs_failed": 1,
@@ -690,16 +690,16 @@
    "throttle_recoveries": [],
    "gave_up": false,
    "errors": [
-    "organisation list: Failed to perform, curl: (28) Connection timed out after 40001 milliseconds. See https://curl.se/libcurl/c/libcurl-errors.html first for more details."
+    "organisation list: Failed to perform, curl: (28) Connection timed out after 40000 milliseconds. See https://curl.se/libcurl/c/libcurl-errors.html first for more details."
    ],
-   "finished": "2026-12-04T23:29:05Z",
+   "finished": "2026-12-05T22:51:44Z",
    "requests": 0
   },
   {
    "slug": "pondicherry",
    "name": "Pondicherry",
    "ok": false,
-   "started": "2026-12-04T23:29:06Z",
+   "started": "2026-12-05T22:49:05Z",
    "orgs": 0,
    "orgs_skipped": 0,
    "orgs_failed": 1,
@@ -715,14 +715,14 @@
    "errors": [
     "organisation list: Failed to perform, curl: (28) Connection timed out after 40000 milliseconds. See https://curl.se/libcurl/c/libcurl-errors.html first for more details."
    ],
-   "finished": "2026-12-04T23:32:01Z",
+   "finished": "2026-12-05T22:52:00Z",
    "requests": 0
   },
   {
    "slug": "punjab",
    "name": "Punjab",
    "ok": false,
-   "started": "2026-12-04T23:26:10Z",
+   "started": "2026-12-05T22:46:04Z",
    "orgs": 0,
    "orgs_skipped": 0,
    "orgs_failed": 1,
@@ -738,14 +738,14 @@
    "errors": [
     "organisation list: Failed to perform, curl: (28) Connection timed out after 40000 milliseconds. See https://curl.se/libcurl/c/libcurl-errors.html first for more details."
    ],
-   "finished": "2026-12-04T23:28:25Z",
+   "finished": "2026-12-05T22:48:19Z",
    "requests": 0
   },
   {
    "slug": "rajasthan",
    "name": "Rajasthan",
    "ok": false,
-   "started": "2026-12-04T23:26:09Z",
+   "started": "2026-12-05T22:46:11Z",
    "orgs": 0,
    "orgs_skipped": 0,
    "orgs_failed": 1,
@@ -761,14 +761,14 @@
    "errors": [
     "organisation list: Failed to perform, curl: (28) Connection timed out after 40001 milliseconds. See https://curl.se/libcurl/c/libcurl-errors.html first for more details."
    ],
-   "finished": "2026-12-04T23:28:24Z",
+   "finished": "2026-12-05T22:48:26Z",
    "requests": 0
   },
   {
    "slug": "sikkim",
    "name": "Sikkin",
    "ok": false,
-   "started": "2026-12-04T23:26:11Z",
+   "started": "2026-12-05T22:47:07Z",
    "orgs": 0,
    "orgs_skipped": 0,
    "orgs_failed": 1,
@@ -784,14 +784,14 @@
    "errors": [
     "organisation list: Failed to perform, curl: (28) Connection timed out after 40000 milliseconds. See https://curl.se/libcurl/c/libcurl-errors.html first for more details."
    ],
-   "finished": "2026-12-04T23:28:26Z",
+   "finished": "2026-12-05T22:49:22Z",
    "requests": 0
   },
   {
    "slug": "tamilnadu",
    "name": "Tamil Nadu",
    "ok": false,
-   "started": "2026-12-04T23:29:36Z",
+   "started": "2026-12-05T22:49:00Z",
    "orgs": 0,
    "orgs_skipped": 0,
    "orgs_failed": 1,
@@ -807,37 +807,37 @@
    "errors": [
     "organisation list: Failed to perform, curl: (28) Connection timed out after 40001 milliseconds. See https://curl.se/libcurl/c/libcurl-errors.html first for more details."
    ],
-   "finished": "2026-12-04T23:32:31Z",
+   "finished": "2026-12-05T22:51:55Z",
    "requests": 0
   },
   {
    "slug": "telangana",
    "name": "Telangana",
    "ok": true,
-   "started": "2026-12-04T23:27:15Z",
-   "orgs": 61,
+   "started": "2026-12-05T22:46:16Z",
+   "orgs": 62,
    "orgs_skipped": 17,
    "orgs_failed": 0,
    "orgs_unreachable": 0,
-   "listed": 1730,
-   "new": 200,
-   "changed": 32,
+   "listed": 1862,
+   "new": 255,
+   "changed": 44,
    "details_failed": 0,
-   "details_fetched": 292,
+   "details_fetched": 340,
    "throttled": 0,
    "throttle_recoveries": [],
    "gave_up": false,
    "errors": [],
-   "deactivated": 349,
-   "active": 1730,
-   "finished": "2026-12-04T23:32:31Z",
-   "requests": 312
+   "deactivated": 147,
+   "active": 1862,
+   "finished": "2026-12-05T22:52:20Z",
+   "requests": 361
   },
   {
    "slug": "tripura",
    "name": "Tripura",
    "ok": false,
-   "started": "2026-12-04T23:26:07Z",
+   "started": "2026-12-05T22:46:05Z",
    "orgs": 0,
    "orgs_skipped": 0,
    "orgs_failed": 1,
@@ -853,41 +853,14 @@
    "errors": [
     "organisation list: Failed to perform, curl: (28) Connection timed out after 40000 milliseconds. See https://curl.se/libcurl/c/libcurl-errors.html first for more details."
    ],
-   "finished": "2026-12-04T23:28:22Z",
+   "finished": "2026-12-05T22:48:20Z",
    "requests": 0
   },
   {
    "slug": "uttarpradesh",
    "name": "Uttar Pradesh",
    "ok": false,
-   "started": "2026-12-04T23:26:07Z",
-   "orgs": 0,
-   "orgs_skipped": 0,
-   "orgs_failed": 1,
-   "orgs_unreachable": 0,
-   "listed": 0,
-   "new": 0,
-   "changed": 0,
-   "details_failed": 0,
-   "details_fetched": 0,
-   "throttled": 3,
-   "throttle_recoveries": [
-    420
-   ],
-   "gave_up": false,
-   "errors": [
-    "organisation list parsed empty"
-   ],
-   "deactivated": 0,
-   "active": 11583,
-   "finished": "2026-12-04T23:41:33Z",
-   "requests": 1
-  },
-  {
-   "slug": "uttrakhand",
-   "name": "Uttrakhand",
-   "ok": false,
-   "started": "2026-12-04T23:26:15Z",
+   "started": "2026-12-05T22:46:09Z",
    "orgs": 0,
    "orgs_skipped": 0,
    "orgs_failed": 1,
@@ -901,16 +874,18 @@
    "throttle_recoveries": [],
    "gave_up": false,
    "errors": [
-    "organisation list: Failed to perform, curl: (28) Connection timed out after 40000 milliseconds. See https://curl.se/libcurl/c/libcurl-errors.html first for more details."
+    "organisation list parsed empty"
    ],
-   "finished": "2026-12-04T23:28:30Z",
-   "requests": 0
+   "deactivated": 0,
+   "active": 11583,
+   "finished": "2026-12-05T22:46:10Z",
+   "requests": 1
   },
   {
-   "slug": "westbengal",
-   "name": "West Bengal",
+   "slug": "uttrakhand",
+   "name": "Uttrakhand",
    "ok": false,
-   "started": "2026-12-04T23:26:08Z",
+   "started": "2026-12-05T22:46:03Z",
    "orgs": 0,
    "orgs_skipped": 0,
    "orgs_failed": 1,
@@ -920,18 +895,37 @@
    "changed": 0,
    "details_failed": 0,
    "details_fetched": 0,
-   "throttled": 3,
-   "throttle_recoveries": [
-    420
-   ],
+   "throttled": 1,
+   "throttle_recoveries": [],
    "gave_up": false,
    "errors": [
-    "organisation list parsed empty"
+    "organisation list: Failed to perform, curl: (28) Connection timed out after 40000 milliseconds. See https://curl.se/libcurl/c/libcurl-errors.html first for more details."
    ],
-   "deactivated": 0,
-   "active": 2186,
-   "finished": "2026-12-04T23:38:47Z",
-   "requests": 1
+   "finished": "2026-12-05T22:51:33Z",
+   "requests": 0
+  },
+  {
+   "slug": "westbengal",
+   "name": "West Bengal",
+   "ok": false,
+   "started": "2026-12-05T22:46:04Z",
+   "orgs": 0,
+   "orgs_skipped": 0,
+   "orgs_failed": 1,
+   "orgs_unreachable": 0,
+   "listed": 0,
+   "new": 0,
+   "changed": 0,
+   "details_failed": 0,
+   "details_fetched": 0,
+   "throttled": 0,
+   "throttle_recoveries": [],
+   "gave_up": false,
+   "errors": [
+    "organisation list: HTTP Error 403: Forbidden"
+   ],
+   "finished": "2026-12-05T22:46:22Z",
+   "requests": 3
   }
  ]
 }
