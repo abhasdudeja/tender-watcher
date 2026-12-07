@@ -2,7 +2,7 @@
  "slug": "westbengal",
  "name": "West Bengal",
  "ok": false,
- "started": "2026-12-05T22:46:04Z",
+ "started": "2026-12-06T22:52:43Z",
  "orgs": 0,
  "orgs_skipped": 0,
  "orgs_failed": 1,
@@ -16,8 +16,10 @@
  "throttle_recoveries": [],
  "gave_up": false,
  "errors": [
-  "organisation list: HTTP Error 403: Forbidden"
+  "organisation list parsed empty"
  ],
- "finished": "2026-12-05T22:46:22Z",
- "requests": 3
+ "deactivated": 0,
+ "active": 2186,
+ "finished": "2026-12-06T22:52:45Z",
+ "requests": 1
 }
