@@ -1,37 +1,6 @@
 {
  "runs": [
   {
-   "started": "2026-10-27T20:53:30Z",
-   "recoveries_s": [
-    180
-   ],
-   "events": [
-    {
-     "t": "2026-10-27T20:58:23Z",
-     "kind": "wait",
-     "what": "MINES & Geology Department: details",
-     "wait_s": 60.0,
-     "attempt": 1,
-     "retry_after": null
-    },
-    {
-     "t": "2026-10-27T20:59:59Z",
-     "kind": "wait",
-     "what": "MINES & Geology Department: details",
-     "wait_s": 120.0,
-     "attempt": 2,
-     "retry_after": null
-    },
-    {
-     "t": "2026-10-27T21:02:07Z",
-     "kind": "recovered",
-     "what": "MINES & Geology Department: details",
-     "waited_s": 180,
-     "attempts": 2
-    }
-   ]
-  },
-  {
    "started": "2026-10-30T20:58:35Z",
    "recoveries_s": [],
    "events": [
@@ -66,6 +35,25 @@
      "retry_after": null,
      "body": "<!DOCTYPE HTML PUBLIC \"-//IETF//DTD HTML 2.0//EN\">\n<html><head>\n<title>503 Service Unavailable</title>\n</head><body>\n<h1>Service Unavailable</h1>\n<p>The server is temporarily unable to service your\nre",
      "spacing_s": 2.1
+    }
+   ]
+  },
+  {
+   "started": "2026-12-08T05:19:09Z",
+   "recoveries_s": [],
+   "events": [
+    {
+     "t": "2026-12-08T05:19:34Z",
+     "kind": "503",
+     "since_prev_s": null,
+     "requests_since_prev": 22,
+     "pace_gap_s": 1.03,
+     "headers": {
+      "server": "Apache/2.4.37 (Red Hat Enterprise Linux) OpenSSL/1.1.1k mod_jk/1.2.48"
+     },
+     "retry_after": null,
+     "body": "<!DOCTYPE HTML PUBLIC \"-//IETF//DTD HTML 2.0//EN\">\n<html><head>\n<title>503 Service Unavailable</title>\n</head><body>\n<h1>Service Unavailable</h1>\n<p>The server is temporarily unable to service your\nre",
+     "spacing_s": 1.5
     }
    ]
   }
