@@ -1,23 +1,23 @@
 {
  "slug": "bihar",
  "name": "Bihar",
- "ok": true,
- "started": "2026-12-08T05:19:09Z",
- "orgs": 54,
- "orgs_skipped": 13,
- "orgs_failed": 0,
+ "ok": false,
+ "started": "2026-12-09T02:00:23Z",
+ "orgs": 0,
+ "orgs_skipped": 0,
+ "orgs_failed": 1,
  "orgs_unreachable": 0,
- "listed": 1082,
- "new": 62,
- "changed": 7,
+ "listed": 0,
+ "new": 0,
+ "changed": 0,
  "details_failed": 0,
- "details_fetched": 77,
+ "details_fetched": 0,
  "throttled": 0,
  "throttle_recoveries": [],
  "gave_up": false,
- "errors": [],
- "deactivated": 174,
- "active": 1082,
- "finished": "2026-12-08T05:21:11Z",
- "requests": 82
+ "errors": [
+  "organisation list: HTTP 500"
+ ],
+ "finished": "2026-12-09T02:00:41Z",
+ "requests": 3
 }
