@@ -2,7 +2,7 @@
  "slug": "maharashtra",
  "name": "Maharashtra State PP",
  "ok": false,
- "started": "2026-12-09T02:00:31Z",
+ "started": "2026-12-10T07:27:20Z",
  "orgs": 0,
  "orgs_skipped": 0,
  "orgs_failed": 1,
@@ -20,6 +20,6 @@
  ],
  "deactivated": 0,
  "active": 6078,
- "finished": "2026-12-09T02:00:32Z",
+ "finished": "2026-12-10T07:27:21Z",
  "requests": 1
 }

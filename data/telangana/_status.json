@@ -1,23 +1,23 @@
 {
  "slug": "telangana",
  "name": "Telangana",
- "ok": true,
- "started": "2026-12-09T03:05:13Z",
- "orgs": 64,
- "orgs_skipped": 24,
- "orgs_failed": 0,
+ "ok": false,
+ "started": "2026-12-10T06:22:48Z",
+ "orgs": 0,
+ "orgs_skipped": 0,
+ "orgs_failed": 1,
  "orgs_unreachable": 0,
- "listed": 1987,
- "new": 191,
- "changed": 25,
+ "listed": 0,
+ "new": 0,
+ "changed": 0,
  "details_failed": 0,
- "details_fetched": 217,
+ "details_fetched": 0,
  "throttled": 0,
  "throttle_recoveries": [],
  "gave_up": false,
- "errors": [],
- "deactivated": 174,
- "active": 1987,
- "finished": "2026-12-09T03:09:14Z",
- "requests": 239
+ "errors": [
+  "organisation list: the list response is neither JSON nor Base64 JSON (Only base64 data is allowed)"
+ ],
+ "finished": "2026-12-10T06:23:13Z",
+ "requests": 23
 }
