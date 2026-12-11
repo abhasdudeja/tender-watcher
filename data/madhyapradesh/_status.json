@@ -2,7 +2,7 @@
  "slug": "madhyapradesh",
  "name": "Madhya Pradesh",
  "ok": false,
- "started": "2026-12-10T06:22:48Z",
+ "started": "2026-12-11T08:10:15Z",
  "orgs": 0,
  "orgs_skipped": 0,
  "orgs_failed": 1,
@@ -16,8 +16,10 @@
  "throttle_recoveries": [],
  "gave_up": false,
  "errors": [
-  "organisation list: HTTP Error 403: Forbidden"
+  "organisation list parsed empty"
  ],
- "finished": "2026-12-10T06:23:06Z",
- "requests": 3
+ "deactivated": 0,
+ "active": 5006,
+ "finished": "2026-12-11T08:10:17Z",
+ "requests": 1
 }
