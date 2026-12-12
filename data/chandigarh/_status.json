@@ -2,7 +2,7 @@
  "slug": "chandigarh",
  "name": "Chandigarh",
  "ok": false,
- "started": "2026-12-11T08:10:12Z",
+ "started": "2026-12-12T09:26:04Z",
  "orgs": 0,
  "orgs_skipped": 0,
  "orgs_failed": 1,
@@ -18,6 +18,6 @@
  "errors": [
   "organisation list: Failed to perform, curl: (35) Recv failure: Connection reset by peer. See https://curl.se/libcurl/c/libcurl-errors.html first for more details."
  ],
- "finished": "2026-12-11T09:14:26Z",
+ "finished": "2026-12-12T10:29:40Z",
  "requests": 0
 }
