@@ -1,50 +1,6 @@
 {
  "runs": [
   {
-   "started": "2026-11-19T23:09:22Z",
-   "recoveries_s": [
-    180
-   ],
-   "events": [
-    {
-     "t": "2026-11-19T23:11:54Z",
-     "kind": "wait",
-     "what": "BURDWAN DEVELOPMENT AUTHORITY: details",
-     "wait_s": 60.0,
-     "attempt": 1,
-     "retry_after": null
-    },
-    {
-     "t": "2026-11-19T23:14:50Z",
-     "kind": "503",
-     "since_prev_s": null,
-     "requests_since_prev": 13,
-     "pace_gap_s": 1.07,
-     "headers": {
-      "server": "Server"
-     },
-     "retry_after": null,
-     "body": "<b>Problem in accessing the portal, It is suggested that you may close the Browser window and reopen the browser for accessing the portal. Inconvenience caused is regretted.</b>",
-     "spacing_s": 1.6
-    },
-    {
-     "t": "2026-11-19T23:15:10Z",
-     "kind": "wait",
-     "what": "BURDWAN DEVELOPMENT AUTHORITY: details",
-     "wait_s": 120.0,
-     "attempt": 2,
-     "retry_after": null
-    },
-    {
-     "t": "2026-11-19T23:17:23Z",
-     "kind": "recovered",
-     "what": "BURDWAN DEVELOPMENT AUTHORITY: details",
-     "waited_s": 180,
-     "attempts": 2
-    }
-   ]
-  },
-  {
    "started": "2026-11-27T00:44:25Z",
    "recoveries_s": [
     180
@@ -111,6 +67,28 @@
      "what": "organisation list",
      "waited_s": 420,
      "attempts": 3
+    }
+   ]
+  },
+  {
+   "started": "2026-12-16T07:45:57Z",
+   "recoveries_s": [],
+   "events": [
+    {
+     "t": "2026-12-16T07:46:24Z",
+     "kind": "wait",
+     "what": "organisation list",
+     "wait_s": 60.0,
+     "attempt": 1,
+     "retry_after": null
+    },
+    {
+     "t": "2026-12-16T07:47:52Z",
+     "kind": "wait",
+     "what": "organisation list",
+     "wait_s": 120.0,
+     "attempt": 2,
+     "retry_after": null
     }
    ]
   }

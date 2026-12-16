@@ -2,7 +2,7 @@
  "slug": "lakshadweep",
  "name": "Lakshadweep",
  "ok": false,
- "started": "2026-12-15T12:55:53Z",
+ "started": "2026-12-16T07:50:00Z",
  "orgs": 0,
  "orgs_skipped": 0,
  "orgs_failed": 1,
@@ -18,6 +18,6 @@
  "errors": [
   "organisation list: Failed to perform, curl: (35) Recv failure: Connection reset by peer. See https://curl.se/libcurl/c/libcurl-errors.html first for more details."
  ],
- "finished": "2026-12-15T13:59:34Z",
+ "finished": "2026-12-16T08:54:20Z",
  "requests": 0
 }

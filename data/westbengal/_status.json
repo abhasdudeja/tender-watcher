@@ -2,7 +2,7 @@
  "slug": "westbengal",
  "name": "West Bengal",
  "ok": false,
- "started": "2026-12-15T12:55:51Z",
+ "started": "2026-12-16T07:45:57Z",
  "orgs": 0,
  "orgs_skipped": 0,
  "orgs_failed": 1,
@@ -12,14 +12,12 @@
  "changed": 0,
  "details_failed": 0,
  "details_fetched": 0,
- "throttled": 0,
+ "throttled": 2,
  "throttle_recoveries": [],
  "gave_up": false,
  "errors": [
-  "organisation list parsed empty"
+  "organisation list: Failed to perform, curl: (28) Connection timed out after 40001 milliseconds. See https://curl.se/libcurl/c/libcurl-errors.html first for more details."
  ],
- "deactivated": 0,
- "active": 2186,
- "finished": "2026-12-15T12:55:53Z",
- "requests": 1
+ "finished": "2026-12-16T07:50:55Z",
+ "requests": 0
 }
