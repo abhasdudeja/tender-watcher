@@ -1,37 +1,6 @@
 {
  "runs": [
   {
-   "started": "2026-11-27T00:44:25Z",
-   "recoveries_s": [
-    180
-   ],
-   "events": [
-    {
-     "t": "2026-11-27T00:46:40Z",
-     "kind": "wait",
-     "what": "organisation list",
-     "wait_s": 60.0,
-     "attempt": 1,
-     "retry_after": null
-    },
-    {
-     "t": "2026-11-27T00:49:55Z",
-     "kind": "wait",
-     "what": "organisation list",
-     "wait_s": 120.0,
-     "attempt": 2,
-     "retry_after": null
-    },
-    {
-     "t": "2026-11-27T00:53:32Z",
-     "kind": "recovered",
-     "what": "organisation list",
-     "waited_s": 180,
-     "attempts": 2
-    }
-   ]
-  },
-  {
    "started": "2026-12-04T23:26:08Z",
    "recoveries_s": [
     420
@@ -88,6 +57,68 @@
      "what": "organisation list",
      "wait_s": 120.0,
      "attempt": 2,
+     "retry_after": null
+    }
+   ]
+  },
+  {
+   "started": "2026-12-16T23:11:05Z",
+   "recoveries_s": [],
+   "events": [
+    {
+     "t": "2026-12-16T23:11:32Z",
+     "kind": "wait",
+     "what": "organisation list",
+     "wait_s": 60.0,
+     "attempt": 1,
+     "retry_after": null
+    },
+    {
+     "t": "2026-12-16T23:12:59Z",
+     "kind": "wait",
+     "what": "organisation list",
+     "wait_s": 120.0,
+     "attempt": 2,
+     "retry_after": null
+    },
+    {
+     "t": "2026-12-16T23:15:26Z",
+     "kind": "wait",
+     "what": "organisation list",
+     "wait_s": 240.0,
+     "attempt": 3,
+     "retry_after": null
+    },
+    {
+     "t": "2026-12-16T23:19:53Z",
+     "kind": "wait",
+     "what": "organisation list",
+     "wait_s": 480.0,
+     "attempt": 4,
+     "retry_after": null
+    },
+    {
+     "t": "2026-12-16T23:28:20Z",
+     "kind": "wait",
+     "what": "organisation list",
+     "wait_s": 900.0,
+     "attempt": 5,
+     "retry_after": null
+    },
+    {
+     "t": "2026-12-16T23:43:47Z",
+     "kind": "wait",
+     "what": "organisation list",
+     "wait_s": 900.0,
+     "attempt": 6,
+     "retry_after": null
+    },
+    {
+     "t": "2026-12-16T23:59:14Z",
+     "kind": "wait",
+     "what": "organisation list",
+     "wait_s": 900.0,
+     "attempt": 7,
      "retry_after": null
     }
    ]
