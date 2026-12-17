@@ -1,23 +1,23 @@
 {
  "slug": "dnhdd",
  "name": "DNH & DD",
- "ok": false,
- "started": "2026-12-17T00:15:25Z",
- "orgs": 0,
+ "ok": true,
+ "started": "2026-12-17T06:16:49Z",
+ "orgs": 1,
  "orgs_skipped": 0,
- "orgs_failed": 1,
+ "orgs_failed": 0,
  "orgs_unreachable": 0,
- "listed": 0,
- "new": 0,
- "changed": 0,
+ "listed": 32,
+ "new": 28,
+ "changed": 4,
  "details_failed": 0,
- "details_fetched": 0,
- "throttled": 7,
+ "details_fetched": 32,
+ "throttled": 0,
  "throttle_recoveries": [],
  "gave_up": false,
- "errors": [
-  "organisation list: Failed to perform, curl: (35) Recv failure: Connection reset by peer. See https://curl.se/libcurl/c/libcurl-errors.html first for more details."
- ],
- "finished": "2026-12-17T01:19:05Z",
- "requests": 0
+ "errors": [],
+ "deactivated": 10,
+ "active": 32,
+ "finished": "2026-12-17T06:17:25Z",
+ "requests": 34
 }

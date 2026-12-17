@@ -1,23 +1,25 @@
 {
  "slug": "karnataka",
  "name": "Karnataka",
- "ok": false,
- "started": "2026-12-17T00:15:30Z",
- "orgs": 0,
+ "ok": true,
+ "started": "2026-12-17T06:16:49Z",
+ "orgs": 205,
  "orgs_skipped": 0,
- "orgs_failed": 1,
+ "orgs_failed": 0,
  "orgs_unreachable": 0,
- "listed": 0,
- "new": 0,
- "changed": 0,
- "details_failed": 0,
- "details_fetched": 0,
- "throttled": 7,
+ "listed": 5414,
+ "new": 5099,
+ "changed": 92,
+ "details_failed": 1,
+ "details_fetched": 4000,
+ "throttled": 0,
  "throttle_recoveries": [],
  "gave_up": false,
  "errors": [
-  "organisation list: Failed to perform, curl: (28) Failed to connect to kppp.karnataka.gov.in:443 after 133358 ms: Could not connect to server. See https://curl.se/libcurl/c/libcurl-errors.html first for more details."
+  "detail W348650: RequestException: HTTP 500"
  ],
- "finished": "2026-12-17T02:11:46Z",
- "requests": 0
+ "deactivated": 5485,
+ "active": 5414,
+ "finished": "2026-12-17T07:24:46Z",
+ "requests": 4065
 }
