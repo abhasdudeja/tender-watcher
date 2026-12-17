@@ -3,9 +3,10 @@
   Crawl some sources from THIS machine (an Indian IP) and publish the result to the repo.
 
 .DESCRIPTION
-  For portals that refuse GitHub's cloud IPs (Gujarat, the Mizoram notice board, Andhra Pradesh, Chhattisgarh, and
-  the two GeM CPPP lists). Those are marked enabled: false in sources.yaml, so the GitHub crawl skips them; a source named here runs even when
-  disabled. Steps:
+  For portals that refuse GitHub's cloud IPs (Gujarat, the Mizoram notice board, Andhra Pradesh, Chhattisgarh, the
+  two GeM CPPP lists and, since 26-11-2026, the NIC GePNIC portals, CPPP and Karnataka's KPPP: every source except
+  Bihar and Telangana). Those are marked enabled: false in sources.yaml, so the GitHub crawl skips them; a source named
+  here runs even when disabled. Steps:
     1. refuse to start unless the working tree is clean and we are on master; fast-forward to origin/master (never a
        merge, never a force). If an earlier run committed but could not push (network, login), that one "crawl (local)"
        commit is not thrown away: its sources' data is carried on top of origin/master and published with this run;
@@ -21,12 +22,17 @@
   stopped on a git fetch/push failure.
 
   Run:   powershell -NoProfile -ExecutionPolicy Bypass -File tools\local_crawl.ps1
-         ... -Slugs gujarat,mizoram-etender,andhrapradesh,chhattisgarh,gemcppp,gemcppp-state   (the default)
+         ... -Slugs gujarat,andhrapradesh          (only these; the default is every local-only source)
          ... -NoPush                          (commit locally only)
   Logs:  logs\local-crawl-<timestamp>.log (the crawler's own log), logs\local-crawl-history.csv (one row per source per run)
 #>
 param(
-  [string[]]$Slugs = @("gujarat", "mizoram-etender", "andhrapradesh", "chhattisgarh", "gemcppp", "gemcppp-state"),   # the sources set to enabled: false in sources.yaml
+  # the sources set to enabled: false in sources.yaml (tests/test_local_crawl_list.py keeps the two lists in step)
+  [string[]]$Slugs = @("gujarat", "mizoram-etender", "andhrapradesh", "chhattisgarh", "gemcppp", "gemcppp-state",
+    "kerala", "govIndia", "maharashtra", "madhyapradesh", "rajasthan", "uttarpradesh", "punjab", "haryana", "jk",
+    "uttrakhand", "himachal", "chandigarh", "delhi", "assam", "sikkim", "meghalaya", "arunachalpradesh", "nagaland",
+    "manipur", "tripura", "westbengal", "jharkhand", "odhisha", "karnataka", "goa", "tamilnadu", "pondicherry",
+    "ladakh", "andamannicobar", "dnhdd", "lakshadweep"),
   [switch]$NoPush,
   [int]$MaxPushTries = 3,
   [int]$StaleRuns = 3,            # warn when a source found no new tenders in this many runs in a row ...

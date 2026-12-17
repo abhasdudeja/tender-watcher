@@ -426,14 +426,15 @@ be clicked, and a tile-grid style is the phone, keyboard and screen-reader alter
 
 Some portals refuse GitHub's cloud addresses: **Gujarat**, **Andhra Pradesh** and **Chhattisgarh** (the connection
 times out), the **Mizoram notice board** (HTTP 403) and the two **GeM CPPP lists** (`gem.gov.in`: the connection
-fails). They are set to `enabled: false` in `sources.yaml` (with a "local only" comment), so the Actions crawl skips them and keeps their last good data. `enabled: false` does not stop a
+fails). Since 26-11-2026 the NIC GePNIC portals (every state and UT on `nicgep`, plus CPPP) reset the connection and
+Karnataka's KPPP times out as well, so only **Bihar** and **Telangana** are still crawled by Actions. They are set to `enabled: false` in `sources.yaml` (with a "local only" comment), so the Actions crawl skips them and keeps their last good data. `enabled: false` does not stop a
 local run: a source named with `--source` always runs. Crawl them from a machine on an Indian connection with
 `tools/local_crawl.ps1` (a Windows Task Scheduler task named "TenderWatch local crawl" runs it daily at 11:11 through `tools\scheduled_crawl.ps1`, without a Claude session; its output goes to `logs\scheduler.log`; a plain `python -m crawler.run` skips disabled
 sources, so name them: `--source gujarat --source andhrapradesh ...`). To move a source back to the cloud, set it to
 `enabled: true` and (optionally) remove it from the script's default list.
 
 ```powershell
-powershell -NoProfile -ExecutionPolicy Bypass -File tools\local_crawl.ps1                 # the six local-only sources
+powershell -NoProfile -ExecutionPolicy Bypass -File tools\local_crawl.ps1                 # every local-only source
 powershell -NoProfile -ExecutionPolicy Bypass -File tools\local_crawl.ps1 -Slugs sikkim -NoPush
 ```
 

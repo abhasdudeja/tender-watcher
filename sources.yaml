@@ -48,7 +48,7 @@ sources:
     state: IN-KL
     type: gepnic
     base_url: https://etenders.kerala.gov.in/nicgep/app
-    enabled: true
+    enabled: false         # local only: refuses GitHub's cloud addresses since 26-11-2026; crawled by tools/local_crawl.ps1
     fetch_details: true
     max_detail_fetches: 8000
     refresh_after_hours: 48   # re-list an organisation at most this often
@@ -77,7 +77,7 @@ sources:
     state: central
     type: gepnic
     base_url: https://etenders.gov.in/eprocure/app
-    enabled: true
+    enabled: false         # local only: refuses GitHub's cloud addresses since 26-11-2026; crawled by tools/local_crawl.ps1
     ignore_robots: true
     fetch_details: true
     max_detail_fetches: 6000
@@ -91,7 +91,7 @@ sources:
     state: IN-MH
     type: gepnic
     base_url: https://mahatenders.gov.in/nicgep/app
-    enabled: true
+    enabled: false         # local only: refuses GitHub's cloud addresses since 26-11-2026; crawled by tools/local_crawl.ps1
     ignore_robots: true
     fetch_details: true
     max_detail_fetches: 6000
@@ -105,7 +105,7 @@ sources:
     state: IN-MP
     type: gepnic
     base_url: https://mptenders.gov.in/nicgep/app
-    enabled: true
+    enabled: false         # local only: refuses GitHub's cloud addresses since 26-11-2026; crawled by tools/local_crawl.ps1
     ignore_robots: true
     fetch_details: true
     max_detail_fetches: 6000
@@ -119,7 +119,7 @@ sources:
     state: IN-RJ
     type: gepnic
     base_url: https://eproc.rajasthan.gov.in/nicgep/app
-    enabled: true
+    enabled: false         # local only: refuses GitHub's cloud addresses since 26-11-2026; crawled by tools/local_crawl.ps1
     ignore_robots: true
     fetch_details: true
     max_detail_fetches: 6000
@@ -133,7 +133,7 @@ sources:
     state: IN-UP
     type: gepnic
     base_url: https://etender.up.nic.in/nicgep/app
-    enabled: true
+    enabled: false         # local only: refuses GitHub's cloud addresses since 26-11-2026; crawled by tools/local_crawl.ps1
     ignore_robots: true
     fetch_details: true
     max_detail_fetches: 6000
@@ -147,7 +147,7 @@ sources:
     state: IN-PB
     type: gepnic
     base_url: https://eproc.punjab.gov.in/nicgep/app
-    enabled: true
+    enabled: false         # local only: refuses GitHub's cloud addresses since 26-11-2026; crawled by tools/local_crawl.ps1
     ignore_robots: true
     fetch_details: true
     max_detail_fetches: 6000
@@ -161,7 +161,7 @@ sources:
     state: IN-HR
     type: gepnic
     base_url: http://etenders.hry.nic.in/nicgep/app
-    enabled: true
+    enabled: false         # local only: refuses GitHub's cloud addresses since 26-11-2026; crawled by tools/local_crawl.ps1
     ignore_robots: true
     fetch_details: true
     max_detail_fetches: 6000
@@ -175,7 +175,7 @@ sources:
     state: IN-JK
     type: gepnic
     base_url: https://jktenders.gov.in/nicgep/app
-    enabled: true
+    enabled: false         # local only: refuses GitHub's cloud addresses since 26-11-2026; crawled by tools/local_crawl.ps1
     ignore_robots: true
     fetch_details: true
     max_detail_fetches: 6000
@@ -189,7 +189,7 @@ sources:
     state: IN-UT
     type: gepnic
     base_url: https://uktenders.gov.in/nicgep/app
-    enabled: true
+    enabled: false         # local only: refuses GitHub's cloud addresses since 26-11-2026; crawled by tools/local_crawl.ps1
     ignore_robots: true
     fetch_details: true
     max_detail_fetches: 6000
@@ -203,7 +203,7 @@ sources:
     state: IN-HP
     type: gepnic
     base_url: https://hptenders.gov.in/nicgep/app
-    enabled: true
+    enabled: false         # local only: refuses GitHub's cloud addresses since 26-11-2026; crawled by tools/local_crawl.ps1
     ignore_robots: true
     fetch_details: true
     max_detail_fetches: 6000
@@ -217,7 +217,7 @@ sources:
     state: IN-CH
     type: gepnic
     base_url: https://etenders.chd.nic.in/nicgep/app
-    enabled: true
+    enabled: false         # local only: refuses GitHub's cloud addresses since 26-11-2026; crawled by tools/local_crawl.ps1
     ignore_robots: true
     fetch_details: true
     max_detail_fetches: 6000
@@ -231,7 +231,7 @@ sources:
     state: IN-DL
     type: gepnic
     base_url: https://govtprocurement.delhi.gov.in/nicgep/app
-    enabled: true
+    enabled: false         # local only: refuses GitHub's cloud addresses since 26-11-2026; crawled by tools/local_crawl.ps1
     ignore_robots: true
     fetch_details: true
     max_detail_fetches: 6000
@@ -260,7 +260,7 @@ sources:
     state: IN-AS
     type: gepnic
     base_url: https://assamtenders.gov.in/nicgep/app
-    enabled: true
+    enabled: false         # local only: refuses GitHub's cloud addresses since 26-11-2026; crawled by tools/local_crawl.ps1
     ignore_robots: true
     fetch_details: true
     max_detail_fetches: 6000
@@ -274,7 +274,7 @@ sources:
     state: IN-SK
     type: gepnic
     base_url: https://sikkimtender.gov.in/nicgep/app
-    enabled: true
+    enabled: false         # local only: refuses GitHub's cloud addresses since 26-11-2026; crawled by tools/local_crawl.ps1
     ignore_robots: true
     fetch_details: true
     max_detail_fetches: 6000
@@ -288,7 +288,7 @@ sources:
     state: IN-ML
     type: gepnic2
     base_url: https://meghalayatenders.gov.in/nicgep/app
-    enabled: true
+    enabled: false         # local only: refuses GitHub's cloud addresses since 26-11-2026; crawled by tools/local_crawl.ps1
     ignore_robots: true
     fetch_details: true
     max_detail_fetches: 6000
@@ -302,7 +302,7 @@ sources:
     state: IN-AR
     type: gepnic2
     base_url: https://arunachaltenders.gov.in/nicgep/app
-    enabled: true
+    enabled: false         # local only: refuses GitHub's cloud addresses since 26-11-2026; crawled by tools/local_crawl.ps1
     ignore_robots: true
     fetch_details: true
     max_detail_fetches: 6000
@@ -316,7 +316,7 @@ sources:
     state: IN-NL
     type: gepnic2
     base_url: https://nagalandtenders.gov.in/nicgep/app
-    enabled: true
+    enabled: false         # local only: refuses GitHub's cloud addresses since 26-11-2026; crawled by tools/local_crawl.ps1
     ignore_robots: true
     fetch_details: true
     max_detail_fetches: 6000
@@ -330,7 +330,7 @@ sources:
     state: IN-MN
     type: gepnic2
     base_url: https://manipurtenders.gov.in/nicgep/app
-    enabled: true
+    enabled: false         # local only: refuses GitHub's cloud addresses since 26-11-2026; crawled by tools/local_crawl.ps1
     ignore_robots: true
     fetch_details: true
     max_detail_fetches: 6000
@@ -344,7 +344,7 @@ sources:
     state: IN-TR
     type: gepnic
     base_url: https://tripuratenders.gov.in/nicgep/app
-    enabled: true
+    enabled: false         # local only: refuses GitHub's cloud addresses since 26-11-2026; crawled by tools/local_crawl.ps1
     ignore_robots: true
     fetch_details: true
     max_detail_fetches: 6000
@@ -374,7 +374,7 @@ sources:
     state: IN-WB
     type: gepnic
     base_url: https://wbtenders.gov.in/nicgep/app
-    enabled: true
+    enabled: false         # local only: refuses GitHub's cloud addresses since 26-11-2026; crawled by tools/local_crawl.ps1
     ignore_robots: true
     fetch_details: true
     max_detail_fetches: 6000
@@ -399,7 +399,7 @@ sources:
     state: IN-JH
     type: gepnic
     base_url: https://jharkhandtenders.gov.in/nicgep/app
-    enabled: true
+    enabled: false         # local only: refuses GitHub's cloud addresses since 26-11-2026; crawled by tools/local_crawl.ps1
     ignore_robots: false
     fetch_details: true
     refresh_after_hours: 48
@@ -411,7 +411,7 @@ sources:
     type: gepnic
     base_url: https://tendersodisha.gov.in/nicgep/app
     max_detail_fetches: 4000
-    enabled: true
+    enabled: false         # local only: refuses GitHub's cloud addresses since 26-11-2026; crawled by tools/local_crawl.ps1
     ignore_robots: false
     fetch_details: true
     refresh_after_hours: 48
@@ -448,7 +448,7 @@ sources:
     state: IN-KA
     type: kppp
     base_url: https://kppp.karnataka.gov.in
-    enabled: true
+    enabled: false         # local only: refuses GitHub's cloud addresses since 26-11-2026; crawled by tools/local_crawl.ps1
     ignore_robots: false
     fetch_details: true
     max_detail_fetches: 4000
@@ -462,7 +462,7 @@ sources:
     state: IN-GA
     type: gepnic
     base_url: https://eprocure.goa.gov.in/nicgep/app
-    enabled: true
+    enabled: false         # local only: refuses GitHub's cloud addresses since 26-11-2026; crawled by tools/local_crawl.ps1
     ignore_robots: false
     fetch_details: true
     max_detail_fetches: 4000
@@ -474,7 +474,7 @@ sources:
     state: IN-TN
     type: gepnic
     base_url: https://tntenders.gov.in/nicgep/app
-    enabled: true
+    enabled: false         # local only: refuses GitHub's cloud addresses since 26-11-2026; crawled by tools/local_crawl.ps1
     ignore_robots: false
     max_detail_fetches: 4000
     fetch_details: true
@@ -486,7 +486,7 @@ sources:
     state: IN-PY
     type: gepnic
     base_url: https://pudutenders.gov.in/nicgep/app
-    enabled: true
+    enabled: false         # local only: refuses GitHub's cloud addresses since 26-11-2026; crawled by tools/local_crawl.ps1
     ignore_robots: false
     fetch_details: true
     max_detail_fetches: 4000
@@ -498,7 +498,7 @@ sources:
     state: IN-LA
     type: gepnic
     base_url: https://tenders.ladakh.gov.in/nicgep/app
-    enabled: true
+    enabled: false         # local only: refuses GitHub's cloud addresses since 26-11-2026; crawled by tools/local_crawl.ps1
     ignore_robots: false
     fetch_details: true
     max_detail_fetches: 4000
@@ -510,7 +510,7 @@ sources:
     state: IN-AN
     type: gepnic2
     base_url: https://eprocure.andamannicobar.gov.in/nicgep/app
-    enabled: true
+    enabled: false         # local only: refuses GitHub's cloud addresses since 26-11-2026; crawled by tools/local_crawl.ps1
     ignore_robots: false
     fetch_details: true
     max_detail_fetches: 4000
@@ -535,7 +535,7 @@ sources:
     type: gepnic2
     base_url: https://dnhtenders.gov.in/nicgep/app
     max_detail_fetches: 4000
-    enabled: true
+    enabled: false         # local only: refuses GitHub's cloud addresses since 26-11-2026; crawled by tools/local_crawl.ps1
     ignore_robots: false
     fetch_details: true
     refresh_after_hours: 48
@@ -571,7 +571,7 @@ sources:
     state: IN-LD
     type: gepnic
     base_url: https://tendersutl.gov.in/nicgep/app
-    enabled: true
+    enabled: false         # local only: refuses GitHub's cloud addresses since 26-11-2026; crawled by tools/local_crawl.ps1
     ignore_robots: false
     fetch_details: true
     refresh_after_hours: 12
