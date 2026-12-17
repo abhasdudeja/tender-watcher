@@ -10,6 +10,7 @@ logs/
 
 # transient crawl state - never commit
 data/.crawl.lock
+data/*/.stop
 data/*.migrating/
 docs/data/progress.json
 docs/data/progress/

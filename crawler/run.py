@@ -6,6 +6,11 @@ portals, so they are crawled in parallel (one thread each, each polite at its ow
 docs/data/ (site index, status) is rebuilt - also after Ctrl-C or a crash. Exit code 1 if any
 source reported problems, 2 if another crawl holds the data directory.
 
+To stop ONE source of a running crawl, create data/<slug>/.stop (any content): that source finishes its current
+request, saves what it has and ends (the others carry on); the crawler then deletes the file. Its tenders are not
+marked closed, and the next run picks up where it stopped: finished organisations are skipped as fresh and the
+detail pages already fetched are not fetched again.
+
   --index-only      rebuild the site index from data/ without crawling (read-only on the data; alias --build-only)
   --no-index        crawl only, don't touch docs/data (CI matrix jobs; a publish job indexes)
   --show-progress   print the live per-source progress (docs/data/progress/<slug>.json) of a crawl running
@@ -38,6 +43,7 @@ CRAWLERS = {"gepnic": gepnic.crawl_source, "gepnic2": gepnic2.crawl_source, "npr
             "cheps": cheps.crawl_source, "gemcppp": gemcppp.crawl_source}
 PROGRESS_FILE = "progress.json"     # the old single-file layout (still read, never written)
 STALE_AFTER_SECONDS = 600           # a running source with no update for this long is flagged
+STOP_FILE = ".stop"                 # data/<slug>/.stop: stop that one source of a running crawl
 STATUS_FILE = "_status.json"      # last crawl status of a source, kept next to its data
 THROTTLE_FILE = "_throttle.json"  # what each portal said when it throttled us (last few runs; not published)
 
@@ -198,14 +204,36 @@ def rebuild_index(stores: Dict[str, dict], sources: List[dict], data_dir: Path, 
 
 
 # ------------------------------------------------------------------ crawling
+class SourceStop:
+    """The stop signal one source's crawl sees: the run-wide one (Ctrl-C) or its own data/<slug>/.stop file.
+    Looks like a threading.Event to the crawlers (they only call is_set())."""
+
+    def __init__(self, run_stop: threading.Event, path: Path, slug: str):
+        self.run_stop, self.path, self.slug = run_stop, path, slug
+        self.by_file = False
+
+    def is_set(self) -> bool:
+        if self.run_stop.is_set():
+            return True
+        if not self.by_file and self.path.exists():
+            self.by_file = True
+            log.warning("%s: %s found - stopping this source after its current request", self.slug, self.path)
+        return self.by_file
+
+
 def _crawl_one(src: dict, st: store.SourceStore, args, sink, stop: threading.Event, data_dir: Path) -> dict:
     """Runs in its own thread: crawl one source, checkpointing its store; never raises."""
     slug = src["slug"]
     fn = CRAWLERS[src["type"]]
     checkpoint = lambda org=None: st.save(org)  # noqa: E731  (per-org shard while crawling, full save with no arg)
+    stop_path = data_dir / slug / STOP_FILE
+    if stop_path.exists():                             # left over from an earlier run: it only stops a running crawl
+        log.warning("%s: removing a leftover %s", slug, stop_path)
+        stop_path.unlink(missing_ok=True)
+    src_stop = SourceStop(stop, stop_path, slug)
     kwargs = dict(limit_orgs=args.limit_orgs, only_orgs=args.org or None, no_details=args.no_details,
                   dump_dir=args.dump_html, checkpoint=checkpoint, progress=sink,
-                  force_refresh=args.force_refresh, stop=stop)
+                  force_refresh=args.force_refresh, stop=src_stop)
     try:
         result = fn(src, st, **kwargs)
     except NotImplementedError as e:
@@ -214,6 +242,10 @@ def _crawl_one(src: dict, st: store.SourceStore, args, sink, stop: threading.Eve
     except Exception as e:  # noqa: BLE001
         log.exception("%s: crawler crashed", slug)
         result = {"slug": slug, "name": src.get("name", slug), "ok": False, "errors": [f"crashed: {e}"]}
+    if src_stop.by_file:
+        stop_path.unlink(missing_ok=True)
+        result["ok"] = False                           # partial: never deactivate; the next run carries on
+        result.setdefault("errors", []).insert(0, f"stopped early by {STOP_FILE}; the next run picks up from here")
     try:
         checkpoint()                                   # full save: also persists deactivations across orgs
         write_source_status(data_dir, slug, result)

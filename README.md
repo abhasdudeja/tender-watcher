@@ -439,6 +439,13 @@ powershell -NoProfile -ExecutionPolicy Bypass -File tools\local_crawl.ps1       
 powershell -NoProfile -ExecutionPolicy Bypass -File tools\local_crawl.ps1 -Slugs sikkim -NoPush
 ```
 
+To stop **one** source of a running crawl and keep what it has gathered, create an empty `.stop` file in its data folder,
+for example `New-Item data\uttarpradesh\.stop`. That source finishes its current request, saves and ends, and the crawler
+deletes the file. The other sources carry on, and `local_crawl.ps1` publishes everything as usual (the stopped source shows a
+`WARN:` line). Its tenders are not marked closed, and the next run picks up where it stopped: organisations finished in
+the last 48 hours are skipped and detail pages already fetched are not fetched again. A `.stop` file left from before a run
+is removed when that source starts, so it never blocks a later crawl. It is ignored by git.
+
 To follow a running crawl live (the crawler writes to `logs\local-crawl-<time>.log`, so a scheduled run shows nothing on screen),
 run `powershell -NoProfile -ExecutionPolicy Bypass -File tools\watch_crawl.ps1`: it redraws every few seconds with the lock and
 process state, the progress of each unfinished source, the crawler's log tail and the last lines of `logs\scheduler.log`. It only

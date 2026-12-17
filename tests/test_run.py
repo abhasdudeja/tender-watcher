@@ -143,3 +143,55 @@ def test_unimplemented_source_type_reports_cleanly_and_does_not_crash_the_run(tm
     status = json.loads((tmp_path / "data" / "a" / run.STATUS_FILE).read_text())
     assert status["ok"] is False and "not written yet" in status["errors"][0]
     assert (tmp_path / "site" / "index.json").exists()           # the rest of the pipeline still ran
+
+
+def test_a_stop_file_stops_only_its_own_source_and_is_removed(tmp_path, monkeypatch):
+    """data/<slug>/.stop ends that source early (saved, not ok, file deleted); the other source runs to the end."""
+    started = threading.Event()
+
+    def crawl(src, st, checkpoint=None, progress=None, stop=None, **kw):
+        slug = src["slug"]
+        st[f"{slug}1"] = {"id": f"{slug}1", "source": slug, "org": "Org " + slug, "title": "t", "active": True,
+                          "status": "active", "close": "2999-01-01T00:00"}
+        checkpoint("Org " + slug)
+        if slug == "a":
+            started.set()
+            deadline = time.time() + 10
+            while not stop.is_set():                     # a long crawl that only ends when told to
+                assert time.time() < deadline, "the stop file was not noticed"
+                time.sleep(0.02)
+            return {"slug": slug, "name": slug.upper(), "ok": False, "listed": 1,
+                    "errors": ["interrupted before all organisations were crawled"]}
+        started.wait(timeout=10)
+        time.sleep(0.2)                                  # still running when a is stopped
+        return {"slug": slug, "name": slug.upper(), "ok": True, "listed": 1, "errors": []}
+
+    monkeypatch.setitem(run.CRAWLERS, "fake", crawl)
+    argv = make_env(tmp_path)
+    stop_file = tmp_path / "data" / "a" / run.STOP_FILE
+
+    def drop_stop_file():
+        started.wait(timeout=10)
+        stop_file.write_text("")
+
+    t = threading.Thread(target=drop_stop_file)
+    t.start()
+    rc = run.main(argv)
+    t.join()
+    assert rc == 1                                       # a source did not finish: not a clean run, not Ctrl-C (130)
+    a = json.loads((tmp_path / "data" / "a" / run.STATUS_FILE).read_text())
+    b = json.loads((tmp_path / "data" / "b" / run.STATUS_FILE).read_text())
+    assert a["ok"] is False and "stopped early" in a["errors"][0]
+    assert b["ok"] is True
+    assert list((tmp_path / "data" / "a").glob("*.parquet"))     # what a gathered is saved
+    assert not stop_file.exists()
+
+
+def test_a_leftover_stop_file_is_removed_and_does_not_stop_the_next_run(tmp_path, monkeypatch):
+    monkeypatch.setitem(run.CRAWLERS, "fake", fake_crawler())
+    argv = make_env(tmp_path, slugs=("a",))
+    leftover = tmp_path / "data" / "a" / run.STOP_FILE
+    leftover.parent.mkdir(parents=True)
+    leftover.write_text("")
+    assert run.main(argv) == 0
+    assert not leftover.exists()
