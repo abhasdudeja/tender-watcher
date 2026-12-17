@@ -104,7 +104,8 @@ box takes it.
 ### GePNIC portals on NIC's new front end (`type: gepnic2`)
 
 In November 2026 some state GePNIC portals (Meghalaya, Nagaland, Manipur, Arunachal Pradesh, Andaman & Nicobar,
-DNH & DD) moved to NIC's new single-page front end. The old `FrontEnd*` pages now answer "Unauthorised Access", and
+DNH & DD) moved to NIC's new single-page front end; by 17-12-2026 every other GePNIC source had followed (CPPP and all
+the state and UT portals except the retired Mizoram board). The old `FrontEnd*` pages now answer "Unauthorised Access", and
 the new **Active Tenders** and **Tenders by Organisation** lists need a CAPTCHA. `crawler/gepnic2.py` does not use
 those. It reads the CAPTCHA-free organisation-wise page that departments link to from their own websites
 (`#/FrontEndLatestActiveTendersOrgwise?org=<name>`), through the same JSON calls that page makes under

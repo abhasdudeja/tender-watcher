@@ -46,7 +46,7 @@ sources:
   - slug: kerala
     name: Kerala eTenders
     state: IN-KL
-    type: gepnic
+    type: gepnic2
     base_url: https://etenders.kerala.gov.in/nicgep/app
     enabled: false         # local only: refuses GitHub's cloud addresses since 26-11-2026; crawled by tools/local_crawl.ps1
     fetch_details: true
@@ -75,7 +75,7 @@ sources:
   - slug: govIndia
     name: Govt of India - CPPP
     state: central
-    type: gepnic
+    type: gepnic2
     base_url: https://etenders.gov.in/eprocure/app
     enabled: false         # local only: refuses GitHub's cloud addresses since 26-11-2026; crawled by tools/local_crawl.ps1
     ignore_robots: true
@@ -89,7 +89,7 @@ sources:
   - slug: maharashtra
     name: Maharashtra State PP
     state: IN-MH
-    type: gepnic
+    type: gepnic2
     base_url: https://mahatenders.gov.in/nicgep/app
     enabled: false         # local only: refuses GitHub's cloud addresses since 26-11-2026; crawled by tools/local_crawl.ps1
     ignore_robots: true
@@ -103,7 +103,7 @@ sources:
   - slug: madhyapradesh
     name: Madhya Pradesh
     state: IN-MP
-    type: gepnic
+    type: gepnic2
     base_url: https://mptenders.gov.in/nicgep/app
     enabled: false         # local only: refuses GitHub's cloud addresses since 26-11-2026; crawled by tools/local_crawl.ps1
     ignore_robots: true
@@ -117,7 +117,7 @@ sources:
   - slug: rajasthan
     name: Rajasthan
     state: IN-RJ
-    type: gepnic
+    type: gepnic2
     base_url: https://eproc.rajasthan.gov.in/nicgep/app
     enabled: false         # local only: refuses GitHub's cloud addresses since 26-11-2026; crawled by tools/local_crawl.ps1
     ignore_robots: true
@@ -131,7 +131,7 @@ sources:
   - slug: uttarpradesh
     name: Uttar Pradesh
     state: IN-UP
-    type: gepnic
+    type: gepnic2
     base_url: https://etender.up.nic.in/nicgep/app
     enabled: false         # local only: refuses GitHub's cloud addresses since 26-11-2026; crawled by tools/local_crawl.ps1
     ignore_robots: true
@@ -145,7 +145,7 @@ sources:
   - slug: punjab
     name: Punjab
     state: IN-PB
-    type: gepnic
+    type: gepnic2
     base_url: https://eproc.punjab.gov.in/nicgep/app
     enabled: false         # local only: refuses GitHub's cloud addresses since 26-11-2026; crawled by tools/local_crawl.ps1
     ignore_robots: true
@@ -159,8 +159,8 @@ sources:
   - slug: haryana
     name: Haryana
     state: IN-HR
-    type: gepnic
-    base_url: http://etenders.hry.nic.in/nicgep/app
+    type: gepnic2
+    base_url: https://etenders.hry.nic.in/nicgep/app
     enabled: false         # local only: refuses GitHub's cloud addresses since 26-11-2026; crawled by tools/local_crawl.ps1
     ignore_robots: true
     fetch_details: true
@@ -173,7 +173,7 @@ sources:
   - slug: jk
     name: Jammu & Kashmir
     state: IN-JK
-    type: gepnic
+    type: gepnic2
     base_url: https://jktenders.gov.in/nicgep/app
     enabled: false         # local only: refuses GitHub's cloud addresses since 26-11-2026; crawled by tools/local_crawl.ps1
     ignore_robots: true
@@ -187,7 +187,7 @@ sources:
   - slug: uttrakhand
     name: Uttrakhand
     state: IN-UT
-    type: gepnic
+    type: gepnic2
     base_url: https://uktenders.gov.in/nicgep/app
     enabled: false         # local only: refuses GitHub's cloud addresses since 26-11-2026; crawled by tools/local_crawl.ps1
     ignore_robots: true
@@ -201,7 +201,7 @@ sources:
   - slug: himachal
     name: Himachal Pradesh
     state: IN-HP
-    type: gepnic
+    type: gepnic2
     base_url: https://hptenders.gov.in/nicgep/app
     enabled: false         # local only: refuses GitHub's cloud addresses since 26-11-2026; crawled by tools/local_crawl.ps1
     ignore_robots: true
@@ -215,7 +215,7 @@ sources:
   - slug: chandigarh
     name: Chandigarh
     state: IN-CH
-    type: gepnic
+    type: gepnic2
     base_url: https://etenders.chd.nic.in/nicgep/app
     enabled: false         # local only: refuses GitHub's cloud addresses since 26-11-2026; crawled by tools/local_crawl.ps1
     ignore_robots: true
@@ -229,7 +229,7 @@ sources:
   - slug: delhi
     name: NCT of Delhi
     state: IN-DL
-    type: gepnic
+    type: gepnic2
     base_url: https://govtprocurement.delhi.gov.in/nicgep/app
     enabled: false         # local only: refuses GitHub's cloud addresses since 26-11-2026; crawled by tools/local_crawl.ps1
     ignore_robots: true
@@ -258,7 +258,7 @@ sources:
   - slug: assam
     name: Assam
     state: IN-AS
-    type: gepnic
+    type: gepnic2
     base_url: https://assamtenders.gov.in/nicgep/app
     enabled: false         # local only: refuses GitHub's cloud addresses since 26-11-2026; crawled by tools/local_crawl.ps1
     ignore_robots: true
@@ -272,7 +272,7 @@ sources:
   - slug: sikkim
     name: Sikkin
     state: IN-SK
-    type: gepnic
+    type: gepnic2
     base_url: https://sikkimtender.gov.in/nicgep/app
     enabled: false         # local only: refuses GitHub's cloud addresses since 26-11-2026; crawled by tools/local_crawl.ps1
     ignore_robots: true
@@ -342,7 +342,7 @@ sources:
   - slug: tripura
     name: Tripura
     state: IN-TR
-    type: gepnic
+    type: gepnic2
     base_url: https://tripuratenders.gov.in/nicgep/app
     enabled: false         # local only: refuses GitHub's cloud addresses since 26-11-2026; crawled by tools/local_crawl.ps1
     ignore_robots: true
@@ -372,7 +372,7 @@ sources:
   - slug: westbengal
     name: West Bengal
     state: IN-WB
-    type: gepnic
+    type: gepnic2
     base_url: https://wbtenders.gov.in/nicgep/app
     enabled: false         # local only: refuses GitHub's cloud addresses since 26-11-2026; crawled by tools/local_crawl.ps1
     ignore_robots: true
@@ -397,7 +397,7 @@ sources:
   - slug: jharkhand
     name: Jharkhand
     state: IN-JH
-    type: gepnic
+    type: gepnic2
     base_url: https://jharkhandtenders.gov.in/nicgep/app
     enabled: false         # local only: refuses GitHub's cloud addresses since 26-11-2026; crawled by tools/local_crawl.ps1
     ignore_robots: false
@@ -408,7 +408,7 @@ sources:
   - slug: odhisha
     name: Odhisha
     state: IN-OR
-    type: gepnic
+    type: gepnic2
     base_url: https://tendersodisha.gov.in/nicgep/app
     max_detail_fetches: 4000
     enabled: false         # local only: refuses GitHub's cloud addresses since 26-11-2026; crawled by tools/local_crawl.ps1
@@ -460,7 +460,7 @@ sources:
   - slug: goa
     name: Goa
     state: IN-GA
-    type: gepnic
+    type: gepnic2
     base_url: https://eprocure.goa.gov.in/nicgep/app
     enabled: false         # local only: refuses GitHub's cloud addresses since 26-11-2026; crawled by tools/local_crawl.ps1
     ignore_robots: false
@@ -472,7 +472,7 @@ sources:
   - slug: tamilnadu
     name: Tamil Nadu
     state: IN-TN
-    type: gepnic
+    type: gepnic2
     base_url: https://tntenders.gov.in/nicgep/app
     enabled: false         # local only: refuses GitHub's cloud addresses since 26-11-2026; crawled by tools/local_crawl.ps1
     ignore_robots: false
@@ -484,7 +484,7 @@ sources:
   - slug: pondicherry
     name: Pondicherry
     state: IN-PY
-    type: gepnic
+    type: gepnic2
     base_url: https://pudutenders.gov.in/nicgep/app
     enabled: false         # local only: refuses GitHub's cloud addresses since 26-11-2026; crawled by tools/local_crawl.ps1
     ignore_robots: false
@@ -496,7 +496,7 @@ sources:
   - slug: ladakh
     name: Ladakh
     state: IN-LA
-    type: gepnic
+    type: gepnic2
     base_url: https://tenders.ladakh.gov.in/nicgep/app
     enabled: false         # local only: refuses GitHub's cloud addresses since 26-11-2026; crawled by tools/local_crawl.ps1
     ignore_robots: false
@@ -569,7 +569,7 @@ sources:
   - slug: lakshadweep
     name: Lakshadweep
     state: IN-LD
-    type: gepnic
+    type: gepnic2
     base_url: https://tendersutl.gov.in/nicgep/app
     enabled: false         # local only: refuses GitHub's cloud addresses since 26-11-2026; crawled by tools/local_crawl.ps1
     ignore_robots: false

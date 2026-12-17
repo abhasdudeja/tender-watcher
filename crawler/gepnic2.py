@@ -1,7 +1,8 @@
 """NIC GePNIC portals on NIC's new front end ("GePNIC 2X Home UI", JSON API under /nggepnic_home_service).
 
 From November 2026 several state GePNIC portals (Meghalaya, Nagaland, Manipur, Arunachal Pradesh, Andaman & Nicobar,
-DNH & DD) replaced the old /nicgep/app?page=FrontEnd... pages with a single-page app. Its full tender lists
+DNH & DD) replaced the old /nicgep/app?page=FrontEnd... pages with a single-page app; by 17-12-2026 every other
+GePNIC source (CPPP and the remaining state and UT portals) had done the same. Its full tender lists
 (Active Tenders, Tenders by Organisation) need a CAPTCHA. This crawler does not touch those. It reads the portal's
 public organisation-wise page instead: the one departments link to from their own websites as
 #/FrontEndLatestActiveTendersOrgwise?org=<organisation>, which needs no CAPTCHA, login or cookie.
