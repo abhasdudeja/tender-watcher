@@ -22,7 +22,8 @@
   stopped on a git fetch/push failure.
 
   Run:   powershell -NoProfile -ExecutionPolicy Bypass -File tools\local_crawl.ps1
-         ... -Slugs gujarat,andhrapradesh          (only these; the default is every local-only source)
+         ... -Slugs gujarat,andhrapradesh          (only these; the default is every local-only source. Commas work with
+                                                    -File too; a name not in sources.yaml stops the run before it starts)
          ... -NoPush                          (commit locally only)
   Logs:  logs\local-crawl-<timestamp>.log (the crawler's own log), logs\local-crawl-history.csv (one row per source per run)
 #>
@@ -48,6 +49,9 @@ $py = Join-Path (Get-Location) ".venv\Scripts\python.exe"
 $remote = "origin/master"
 $gitLog = "logs\git-sync.log"
 $historyFile = "logs\local-crawl-history.csv"
+# "powershell -File local_crawl.ps1 -Slugs a,b" hands the script ONE string "a,b" (only -Command and calls from PowerShell
+# make an array), so split every entry on commas and spaces here: both forms then mean the same two sources.
+$Slugs = @($Slugs | ForEach-Object { $_ -split '[,\s]+' } | Where-Object { $_ } | Select-Object -Unique)
 $Published = @($Slugs)                   # the sources this run's commit carries (plus those of a carried-over commit)
 $warnings = @()
 
@@ -113,6 +117,11 @@ function Warn($msg) { $script:warnings += $msg; Write-Output "WARN: $msg" }
 
 # ---- 1. preconditions
 if (-not (Test-Path $py)) { Abort "no virtualenv at $py" }
+if (-not $Slugs.Count) { Abort "no sources given (-Slugs is empty)" }
+$known = @(& $py -X utf8 -c "import yaml; print('\n'.join(s['slug'] for s in yaml.safe_load(open('sources.yaml', encoding='utf-8'))['sources']))")
+if ($LASTEXITCODE -ne 0 -or -not $known) { Abort "could not read the source list from sources.yaml" }
+$unknown = @($Slugs | Where-Object { $known -cnotcontains $_ })
+if ($unknown) { Abort "not in sources.yaml: $($unknown -join ', ') (slugs are case-sensitive)" }
 if (Test-Path data\.crawl.lock) { Abort "data\.crawl.lock exists: a crawl is running here (or died and left its lock)" }
 if ((git rev-parse --abbrev-ref HEAD) -ne "master") { Abort "not on master" }
 $dirty = git status --porcelain
