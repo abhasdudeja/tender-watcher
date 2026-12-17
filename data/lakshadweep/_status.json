@@ -1,25 +1,23 @@
 {
  "slug": "lakshadweep",
  "name": "Lakshadweep",
- "ok": false,
- "started": "2026-12-17T06:16:49Z",
- "orgs": 0,
+ "ok": true,
+ "started": "2026-12-17T10:42:14Z",
+ "orgs": 1,
  "orgs_skipped": 0,
- "orgs_failed": 1,
+ "orgs_failed": 0,
  "orgs_unreachable": 0,
- "listed": 0,
- "new": 0,
- "changed": 0,
+ "listed": 30,
+ "new": 21,
+ "changed": 9,
  "details_failed": 0,
- "details_fetched": 0,
+ "details_fetched": 30,
  "throttled": 0,
  "throttle_recoveries": [],
  "gave_up": false,
- "errors": [
-  "organisation list parsed empty"
- ],
- "deactivated": 0,
- "active": 20,
- "finished": "2026-12-17T06:16:51Z",
- "requests": 1
+ "errors": [],
+ "deactivated": 11,
+ "active": 30,
+ "finished": "2026-12-17T10:42:45Z",
+ "requests": 32
 }

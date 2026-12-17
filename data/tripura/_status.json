@@ -1,25 +1,23 @@
 {
  "slug": "tripura",
  "name": "Tripura",
- "ok": false,
- "started": "2026-12-17T06:16:49Z",
- "orgs": 0,
+ "ok": true,
+ "started": "2026-12-17T10:42:14Z",
+ "orgs": 23,
  "orgs_skipped": 0,
- "orgs_failed": 1,
+ "orgs_failed": 0,
  "orgs_unreachable": 0,
- "listed": 0,
- "new": 0,
- "changed": 0,
+ "listed": 404,
+ "new": 378,
+ "changed": 22,
  "details_failed": 0,
- "details_fetched": 0,
+ "details_fetched": 404,
  "throttled": 0,
  "throttle_recoveries": [],
  "gave_up": false,
- "errors": [
-  "organisation list parsed empty"
- ],
- "deactivated": 0,
- "active": 164,
- "finished": "2026-12-17T06:16:49Z",
- "requests": 1
+ "errors": [],
+ "deactivated": 138,
+ "active": 404,
+ "finished": "2026-12-17T10:49:26Z",
+ "requests": 432
 }
