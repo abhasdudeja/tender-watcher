@@ -566,6 +566,12 @@ page, raw. (`value` is absent when the portal says `NA`/`0`.)
   and use it for *Open portal* / *Open notice*; or add a source for an uncovered portal (state-only GeM tenders are
   mostly West Bengal organisations). `fetch_details` is `true` for both sources, but their adapter ignores it. The
   status page's *Details stored* column shows a dash for them.
+- **Indian Railways tenders (parked, 18-12-2026)**: since GeM stopped adding to its CPPP lists (newest central entry
+  published 26-10-2026, see `crawler/gemcppp.py`), no source carries new Railways tenders. IREPS (`www.ireps.gov.in`)
+  cannot be crawled: its robots.txt is `Disallow: /`, and both its tender search (`epsn/guestLogin.do`) and the old
+  login-free search (`epsn/anonymSearch.do`) now show a guest login that needs a mobile number, an OTP and a CAPTCHA.
+  The routes left are to ask IREPS / CRIS for a data feed or permission (as KPPP agreed to API access), or to find
+  another public source that republishes Railways tenders.
 - Alerts: a saved search → email/Telegram on new matches (another scheduled workflow).
 
 ## Being a good citizen
