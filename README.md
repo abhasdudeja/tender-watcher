@@ -469,8 +469,10 @@ the `DONE:` line then says how many warnings there were.
 The scheduled task runs `tools\scheduled_crawl.ps1`, which runs `local_crawl.ps1`, timestamps its output into
 `logs\scheduler.log` and, when the run stopped on a git fetch/push failure (or another crawl held the data), tries again
 after 30 minutes, at most twice (`-Retries`, `-WaitMinutes`). It exits with the crawl's exit code, so the task's
-*Last Run Result* is 0 only when the run published (or had nothing to publish). The task does not wake the computer:
-a run missed while it sleeps starts as soon as it is awake again.
+*Last Run Result* is 0 only when the run published (or had nothing to publish). The task does not wake the computer,
+and it runs only while you are logged on (a missed run that Windows tries before you log on is dropped), so it has a
+second trigger 5 minutes after logon; a run then stops at once if `logs\scheduler.log` already has a `DONE:` line from today
+(`-Force` runs anyway). Its time limit is 3 hours.
 
 ## Sharing a tender
 

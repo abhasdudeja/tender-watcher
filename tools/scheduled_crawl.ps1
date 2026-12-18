@@ -12,11 +12,17 @@
   The exit code is local_crawl.ps1's last one, so the task's "Last Run Result" is 0 when the run published (or had
   nothing to publish) and 0x1 when it stopped; the last ABORT line in logs\scheduler.log says why.
 
-  Run:   powershell -NoProfile -ExecutionPolicy Bypass -File tools\scheduled_crawl.ps1 [-Retries 2] [-WaitMinutes 30]
+  The task has two triggers: daily at 11:11, and at logon (5 minutes after), so that a run missed while the computer was
+  asleep or nobody was logged on happens at the next logon. To keep the logon trigger from crawling at every logon, a run
+  stops straight away (exit 0) when logs\scheduler.log already has a DONE line from today, i.e. a scheduled or wrapper run
+  published (or had nothing to publish) today. -Force runs anyway. A run of local_crawl.ps1 on its own is not counted.
+
+  Run:   powershell -NoProfile -ExecutionPolicy Bypass -File tools\scheduled_crawl.ps1 [-Retries 2] [-WaitMinutes 30] [-Force]
 #>
 param(
   [int]$Retries = 2,
-  [int]$WaitMinutes = 30
+  [int]$WaitMinutes = 30,
+  [switch]$Force                  # run even if a run already published today
 )
 
 Set-Location (Split-Path -Parent $PSScriptRoot)
@@ -30,6 +36,13 @@ function Write-Log([string]$line) {
   $stamped = "{0} {1}" -f (Get-Date -Format s), $line
   Add-Content -Path $schedLog -Value $stamped -Encoding UTF8
   $stamped
+}
+
+$today = Get-Date -Format "yyyy-MM-dd"
+if (-not $Force -and (Test-Path $schedLog) -and
+    (Select-String -Path $schedLog -Pattern "^${today}T\S+ DONE:" -Quiet)) {
+  Write-Log "scheduled_crawl: a run already finished today (DONE in $schedLog); skipping (-Force runs anyway)" | Out-Null
+  exit 0
 }
 
 $code = 1
