@@ -2,24 +2,24 @@
  "slug": "maharashtra",
  "name": "Maharashtra State PP",
  "ok": false,
- "started": "2026-12-17T06:16:49Z",
- "orgs": 0,
- "orgs_skipped": 0,
+ "started": "2026-12-18T14:14:49Z",
+ "orgs": 161,
+ "orgs_skipped": 20,
  "orgs_failed": 1,
  "orgs_unreachable": 0,
- "listed": 0,
- "new": 0,
- "changed": 0,
+ "listed": 7478,
+ "new": 3273,
+ "changed": 132,
  "details_failed": 0,
- "details_fetched": 0,
+ "details_fetched": 3940,
  "throttled": 0,
  "throttle_recoveries": [],
  "gave_up": false,
  "errors": [
-  "organisation list parsed empty"
+  "Commissioner Women and Child Development Maharashtra State Pune: listed by the portal, but its tender list came back empty (name mismatch or a portal fault); its stored tenders are kept"
  ],
  "deactivated": 0,
- "active": 6078,
- "finished": "2026-12-17T06:16:49Z",
- "requests": 1
+ "active": 14469,
+ "finished": "2026-12-18T15:25:59Z",
+ "requests": 4219
 }
