@@ -2,9 +2,9 @@
  "slug": "arunachalpradesh",
  "name": "Arunachal Pradesh",
  "ok": true,
- "started": "2026-12-18T14:14:49Z",
+ "started": "2026-12-19T05:39:46Z",
  "orgs": 5,
- "orgs_skipped": 5,
+ "orgs_skipped": 0,
  "orgs_failed": 0,
  "orgs_unreachable": 0,
  "listed": 10,
@@ -16,8 +16,8 @@
  "throttle_recoveries": [],
  "gave_up": false,
  "errors": [],
- "deactivated": 1,
+ "deactivated": 0,
  "active": 10,
- "finished": "2026-12-18T14:14:57Z",
+ "finished": "2026-12-19T05:39:51Z",
  "requests": 6
 }

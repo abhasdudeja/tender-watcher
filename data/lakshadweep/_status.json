@@ -2,7 +2,7 @@
  "slug": "lakshadweep",
  "name": "Lakshadweep",
  "ok": true,
- "started": "2026-12-18T14:14:49Z",
+ "started": "2026-12-19T05:39:46Z",
  "orgs": 1,
  "orgs_skipped": 0,
  "orgs_failed": 0,
@@ -16,8 +16,8 @@
  "throttle_recoveries": [],
  "gave_up": false,
  "errors": [],
- "deactivated": 3,
+ "deactivated": 0,
  "active": 27,
- "finished": "2026-12-18T14:14:50Z",
+ "finished": "2026-12-19T05:39:48Z",
  "requests": 2
 }
