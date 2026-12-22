@@ -461,7 +461,10 @@ login (Git Credential Manager); it never asks for a password and never changes c
 
 If an earlier run committed but could not push, the next run does not stop on that commit: it carries that commit's
 sources' data on top of `origin/master` and publishes it together with its own crawl (any other unpushed commit still
-stops it). After the crawl it prints one line per source, appends it to `logs\local-crawl-history.csv`, and prints a
+stops it). A run that was cut off (a shutdown mid-crawl) is handled the same way: its `data\.crawl.lock` names a process
+that is gone, so the lock is removed and the data it had saved is published with the next run. If a saved file is damaged,
+that source goes back to its last published data; if anything outside `data/` and `docs/data/` was edited too, the script
+stops and changes nothing. After the crawl it prints one line per source, appends it to `logs\local-crawl-history.csv`, and prints a
 `WARN:` line for a source that reported problems, found no new tenders in its last 3 runs (when it lists 50 or more),
 or lists over 30% fewer tenders than the median of its last 5 runs (`-StaleRuns`, `-StaleMinListed`, `-DropShare`);
 the `DONE:` line then says how many warnings there were.
