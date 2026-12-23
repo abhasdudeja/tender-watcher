@@ -1,68 +1,6 @@
 {
  "runs": [
   {
-   "started": "2026-12-15T12:55:45Z",
-   "recoveries_s": [],
-   "events": [
-    {
-     "t": "2026-12-15T12:56:17Z",
-     "kind": "wait",
-     "what": "organisation list",
-     "wait_s": 60.0,
-     "attempt": 1,
-     "retry_after": null
-    },
-    {
-     "t": "2026-12-15T12:57:44Z",
-     "kind": "wait",
-     "what": "organisation list",
-     "wait_s": 120.0,
-     "attempt": 2,
-     "retry_after": null
-    },
-    {
-     "t": "2026-12-15T13:00:11Z",
-     "kind": "wait",
-     "what": "organisation list",
-     "wait_s": 240.0,
-     "attempt": 3,
-     "retry_after": null
-    },
-    {
-     "t": "2026-12-15T13:04:38Z",
-     "kind": "wait",
-     "what": "organisation list",
-     "wait_s": 480.0,
-     "attempt": 4,
-     "retry_after": null
-    },
-    {
-     "t": "2026-12-15T13:13:05Z",
-     "kind": "wait",
-     "what": "organisation list",
-     "wait_s": 900.0,
-     "attempt": 5,
-     "retry_after": null
-    },
-    {
-     "t": "2026-12-15T13:28:33Z",
-     "kind": "wait",
-     "what": "organisation list",
-     "wait_s": 900.0,
-     "attempt": 6,
-     "retry_after": null
-    },
-    {
-     "t": "2026-12-15T13:44:00Z",
-     "kind": "wait",
-     "what": "organisation list",
-     "wait_s": 900.0,
-     "attempt": 7,
-     "retry_after": null
-    }
-   ]
-  },
-  {
    "started": "2026-12-16T08:50:36Z",
    "recoveries_s": [],
    "events": [
@@ -183,6 +121,29 @@
      "wait_s": 900.0,
      "attempt": 7,
      "retry_after": null
+    }
+   ]
+  },
+  {
+   "started": "2026-12-23T04:48:38Z",
+   "recoveries_s": [
+    60
+   ],
+   "events": [
+    {
+     "t": "2026-12-23T05:06:11Z",
+     "kind": "wait",
+     "what": "PWD: detail 2026_PWD_744163_1",
+     "wait_s": 60.0,
+     "attempt": 1,
+     "retry_after": null
+    },
+    {
+     "t": "2026-12-23T05:07:43Z",
+     "kind": "recovered",
+     "what": "PWD: detail 2026_PWD_744163_1",
+     "waited_s": 60,
+     "attempts": 1
     }
    ]
   }
