@@ -1,4 +1,5 @@
-"""tools/local_crawl.ps1 after a run that was cut off (shutdown, killed): it leaves data/.crawl.lock and uncommitted data.
+"""tools/local_crawl.ps1 after a run that was cut off (shutdown, killed, time limit): it leaves its marker
+(logs/local-crawl.running) and/or the crawler's data/.crawl.lock, and uncommitted data.
 Runs the real script in a throw-away repo with a fake crawler; nothing touches this repo or the network."""
 import json
 import os
@@ -70,6 +71,12 @@ def lock(repo, pid, started=None):
     (repo / "data" / ".crawl.lock").write_text(json.dumps({"pid": pid, "started": started.strftime("%Y-%m-%dT%H:%M:%SZ")}))
 
 
+def mark(repo, pid):
+    (repo / "logs").mkdir(exist_ok=True)
+    (repo / "logs" / "local-crawl.running").write_text(
+        json.dumps({"pid": pid, "started": datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")}))
+
+
 def crawl(repo):
     p = subprocess.run(["powershell", "-NoProfile", "-ExecutionPolicy", "Bypass", "-File", "tools\\local_crawl.ps1",
                         "-Slugs", "a"], cwd=repo, capture_output=True, text=True, timeout=120)
@@ -136,7 +143,26 @@ def offline(repo):
     return first, crawl(repo)
 
 
-SCENARIOS = (offline, dead_lock_with_data, unreadable_lock, reused_number, damaged, running, other_edits, no_lock)
+def cut_off_after_the_crawl(repo):
+    """24-12-2026: the crawler had finished (no lock left) and the index was rebuilt, but nothing was committed."""
+    mark(repo, DEAD_PID)
+    shard(repo / "data" / "b" / "org.parquet", "saved")
+    (repo / "docs" / "data").mkdir(parents=True)
+    (repo / "docs" / "data" / "left.json").write_text("{}")
+    return crawl(repo)
+
+
+def publishing(repo):
+    p = subprocess.Popen(["powershell", "-NoProfile", "-Command", "Start-Sleep 100"])
+    try:
+        mark(repo, p.pid)
+        shard(repo / "data" / "b" / "org.parquet", "about to be committed")
+        return crawl(repo)
+    finally:
+        p.kill()
+
+
+SCENARIOS = (offline, cut_off_after_the_crawl, publishing, dead_lock_with_data, unreadable_lock, reused_number, damaged, running, other_edits, no_lock)
 
 
 @pytest.fixture(scope="module")
@@ -160,6 +186,20 @@ def test_a_dead_lock_is_cleared_and_the_saved_data_is_published(results):
     assert rc == 0 and "DONE: pushed" in out, out
     assert published(repo, "b") == ["saved"] and published(repo, "b", "new.parquet") == ["saved too"]
     assert not (repo / "data" / ".crawl.lock").exists()
+    assert not (repo / "logs" / "local-crawl.running").exists()
+
+
+def test_a_run_cut_off_between_crawling_and_publishing_is_carried_over(results):
+    repo, (rc, out) = results["cut_off_after_the_crawl"]
+    assert rc == 0 and "DONE: pushed" in out, out
+    assert published(repo, "b") == ["saved"]
+    assert not (repo / "logs" / "local-crawl.running").exists()
+
+
+def test_a_run_that_is_still_publishing_is_left_alone(results):
+    repo, (rc, out) = results["publishing"]
+    assert rc == 1 and "another local_crawl.ps1 is running here" in out, out
+    assert pq.read_table(repo / "data" / "b" / "org.parquet")["id"].to_pylist() == ["about to be committed"]
 
 
 def test_an_unreadable_lock_does_not_stop_the_run(results):

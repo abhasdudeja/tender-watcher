@@ -461,8 +461,9 @@ login (Git Credential Manager); it never asks for a password and never changes c
 
 If an earlier run committed but could not push, the next run does not stop on that commit: it carries that commit's
 sources' data on top of `origin/master` and publishes it together with its own crawl (any other unpushed commit still
-stops it). A run that was cut off (a shutdown mid-crawl) is handled the same way: its `data\.crawl.lock` names a process
-that is gone, so the lock is removed and the data it had saved is published with the next run. If a saved file is damaged,
+stops it). A run that was cut off at any point before it published (a shutdown, the task's time limit) is handled the same way:
+it leaves `logs\local-crawl.running` or `data\.crawl.lock` naming a process that is gone, so the data it had saved is
+published with the next run. If a saved file is damaged,
 that source goes back to its last published data; if anything outside `data/` and `docs/data/` was edited too, the script
 stops and changes nothing. After the crawl it prints one line per source, appends it to `logs\local-crawl-history.csv`, and prints a
 `WARN:` line for a source that reported problems, found no new tenders in its last 3 runs (when it lists 50 or more),
@@ -475,7 +476,7 @@ after 30 minutes, at most twice (`-Retries`, `-WaitMinutes`). It exits with the 
 *Last Run Result* is 0 only when the run published (or had nothing to publish). The task does not wake the computer,
 and it runs only while you are logged on (a missed run that Windows tries before you log on is dropped), so it has a
 second trigger 5 minutes after logon; a run then stops at once if `logs\scheduler.log` already has a `DONE:` line from today
-(`-Force` runs anyway). Its time limit is 3 hours.
+(`-Force` runs anyway). Its time limit is 6 hours.
 
 ## Sharing a tender
 

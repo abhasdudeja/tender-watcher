@@ -10,8 +10,9 @@
     1. refuse to start unless the working tree is clean and we are on master; fast-forward to origin/master (never a
        merge, never a force). If an earlier run committed but could not push (network, login), that one "crawl (local)"
        commit is not thrown away: its sources' data is carried on top of origin/master and published with this run;
-       any other unpushed commit stops the run. The same goes for a run that was cut off (shutdown, killed): its
-       data\.crawl.lock names a process that is gone, so the lock is removed and the data it had saved is carried
+       any other unpushed commit stops the run. The same goes for a run that was cut off at any point before it published
+       (shutdown, killed, time limit): it leaves logs\local-crawl.running (this script's marker) or data\.crawl.lock
+       (the crawler's), naming a process that is gone, so that file is removed and the data it had saved is carried
        over - unless something outside data/ and docs/data/ was changed too, which stops the run;
     2. crawl the given sources (--no-index), then rebuild docs/data from data/;
     3. report each source, record it in logs\local-crawl-history.csv and print a WARN line for a source that reported
@@ -51,15 +52,22 @@ $py = Join-Path (Get-Location) ".venv\Scripts\python.exe"
 $remote = "origin/master"
 $gitLog = "logs\git-sync.log"
 $historyFile = "logs\local-crawl-history.csv"
+$marker = "logs\local-crawl.running"     # there from just before this script changes anything until it has published
+$marked = $false                         # this run wrote it
 # "powershell -File local_crawl.ps1 -Slugs a,b" hands the script ONE string "a,b" (only -Command and calls from PowerShell
 # make an array), so split every entry on commas and spaces here: both forms then mean the same two sources.
 $Slugs = @($Slugs | ForEach-Object { $_ -split '[,\s]+' } | Where-Object { $_ } | Select-Object -Unique)
 $Published = @($Slugs)                   # the sources this run's commit carries (plus those of a carried-over commit)
 $warnings = @()
 
-function Abort($msg) { Write-Output "ABORT: $msg"; exit 1 }
+function Abort($msg) {
+  # Uncommitted data stays marked, so that the next run knows it is ours and carries it over.
+  if ($script:marked -and -not (git status --porcelain)) { Remove-Item $marker -Force -ErrorAction SilentlyContinue }
+  Write-Output "ABORT: $msg"; exit 1
+}
 function Done($msg) {
   if ($warnings.Count) { $msg += " - $($warnings.Count) warning(s), see the WARN lines above" }
+  Remove-Item $marker -Force -ErrorAction SilentlyContinue
   Write-Output "DONE: $msg"; exit 0
 }
 function Run-Index {
@@ -115,19 +123,19 @@ function Median([double[]]$xs) {
   if ($n % 2) { return $xs[($n - 1) / 2] }
   return ($xs[$n / 2 - 1] + $xs[$n / 2]) / 2
 }
-function Test-CrawlLockLive {
-  # Is the crawl named in data\.crawl.lock still running? Not if its process is gone, or if Windows has given the number
-  # to something else since (not Python, or started after the lock was written). An unreadable lock counts as dead,
+function Test-OwnerLive([string]$Path, [string]$Program) {
+  # Is the process named in this lock or marker still running? Not if it is gone, or if Windows has given the number to
+  # something else since (another program, or started after the file was written). An unreadable file counts as dead,
   # as it does for the crawler (crawler/store.py).
   try {
-    $lock = Get-Content data\.crawl.lock -Raw -Encoding UTF8 -ErrorAction Stop | ConvertFrom-Json -ErrorAction Stop
+    $lock = Get-Content $Path -Raw -Encoding UTF8 -ErrorAction Stop | ConvertFrom-Json -ErrorAction Stop
     $lockPid = [int]$lock.pid
   } catch { return $false }
   if ($lockPid -le 0) { return $false }
   $proc = Get-Process -Id $lockPid -ErrorAction SilentlyContinue
-  if (-not $proc -or $proc.ProcessName -notlike "python*") { return $false }
+  if (-not $proc -or $proc.ProcessName -notlike $Program) { return $false }
   try { return $proc.StartTime.ToUniversalTime() -le ([datetimeoffset]::Parse("$($lock.started)")).UtcDateTime.AddSeconds(5) }
-  catch { return $true }                 # cannot tell: leave a running Python process alone
+  catch { return $true }                 # cannot tell: leave a running process alone
 }
 function Get-ReadableSources([string[]]$Names) {
   # Of these sources, the ones whose stored files can all be read (a power cut can leave a damaged file behind).
@@ -150,17 +158,21 @@ $known = @(& $py -X utf8 -c "import yaml; print('\n'.join(s['slug'] for s in yam
 if ($LASTEXITCODE -ne 0 -or -not $known) { Abort "could not read the source list from sources.yaml" }
 $unknown = @($Slugs | Where-Object { $known -cnotcontains $_ })
 if ($unknown) { Abort "not in sources.yaml: $($unknown -join ', ') (slugs are case-sensitive)" }
-$deadLock = $false
+$cutOff = $false                         # an earlier run did not get as far as publishing
 if (Test-Path data\.crawl.lock) {
-  if (Test-CrawlLockLive) { Abort "data\.crawl.lock exists: a crawl is running here" }
-  $deadLock = $true
+  if (Test-OwnerLive "data\.crawl.lock" "python*") { Abort "data\.crawl.lock exists: a crawl is running here" }
+  $cutOff = $true
+}
+if (Test-Path $marker) {
+  if (Test-OwnerLive $marker "powershell*") { Abort "$marker exists: another local_crawl.ps1 is running here" }
+  $cutOff = $true
 }
 if ((git rev-parse --abbrev-ref HEAD) -ne "master") { Abort "not on master" }
 $dirty = @(git status --porcelain --untracked-files=all)
 $leftover = @()                          # sources whose data a cut-off run had saved but not committed
 if ($dirty) {
   $foreign = @($dirty | Where-Object { $_.Substring(3) -notmatch '^"?(data/[^/]+/|docs/data/)' -or $_ -match ' -> ' })
-  if (-not $deadLock -or $foreign) { Abort "working tree is not clean:`n$($dirty -join "`n")" }
+  if (-not $cutOff -or $foreign) { Abort "working tree is not clean:`n$($dirty -join "`n")" }
   $leftover = @($dirty | ForEach-Object { if ($_.Substring(3) -match '^"?data/([^/]+)/') { $Matches[1] } } | Select-Object -Unique)
 }
 New-Item -ItemType Directory -Force logs | Out-Null
@@ -169,7 +181,9 @@ Write-Output "git fetch origin (verbose, logging to $gitLog)"
 Git-Logged @("fetch","origin","-v","--progress")
 if ($script:GitCode -ne 0) { Abort "git fetch failed (offline? not logged in? see $gitLog): $(Last-GitError)" }
 Write-Output "git fetch done: origin/master = $(git rev-parse --short origin/master)"
-if ($deadLock) { Write-Output "an earlier crawl was cut off and left its lock (its process is gone)" }
+if ($cutOff) { Write-Output "an earlier crawl was cut off before it published (its process is gone)" }
+@{ pid = $PID; started = (Get-Date).ToUniversalTime().ToString("yyyy-MM-ddTHH:mm:ssZ") } | ConvertTo-Json | Set-Content $marker -Encoding ASCII
+$marked = $true
 if ($leftover) {
   $readable = @(Get-ReadableSources $leftover)
   $damaged = @($leftover | Where-Object { $readable -cnotcontains $_ })
@@ -199,7 +213,7 @@ if ($ahead -ne 0) {
   if ($script:GitCode -ne 0) { Abort "could not fast-forward to $remote (see $gitLog): $(Last-GitError)" }
 }
 
-if ($deadLock) { Remove-Item data\.crawl.lock -Force -ErrorAction SilentlyContinue }    # only now: a run stopped above (offline) must still see it
+if ($cutOff) { Remove-Item data\.crawl.lock -Force -ErrorAction SilentlyContinue }      # only now: a run stopped above (offline) must still see it
 
 # ---- 2. crawl, then rebuild the index
 $log = "logs\local-crawl-$(Get-Date -Format 'yyyyMMdd-HHmm').log"
