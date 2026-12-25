@@ -1,68 +1,6 @@
 {
  "runs": [
   {
-   "started": "2026-12-15T12:56:21Z",
-   "recoveries_s": [],
-   "events": [
-    {
-     "t": "2026-12-15T13:03:59Z",
-     "kind": "wait",
-     "what": "organisation list",
-     "wait_s": 60.0,
-     "attempt": 1,
-     "retry_after": null
-    },
-    {
-     "t": "2026-12-15T13:11:54Z",
-     "kind": "wait",
-     "what": "organisation list",
-     "wait_s": 120.0,
-     "attempt": 2,
-     "retry_after": null
-    },
-    {
-     "t": "2026-12-15T13:20:50Z",
-     "kind": "wait",
-     "what": "organisation list",
-     "wait_s": 240.0,
-     "attempt": 3,
-     "retry_after": null
-    },
-    {
-     "t": "2026-12-15T13:31:46Z",
-     "kind": "wait",
-     "what": "organisation list",
-     "wait_s": 480.0,
-     "attempt": 4,
-     "retry_after": null
-    },
-    {
-     "t": "2026-12-15T13:46:43Z",
-     "kind": "wait",
-     "what": "organisation list",
-     "wait_s": 900.0,
-     "attempt": 5,
-     "retry_after": null
-    },
-    {
-     "t": "2026-12-15T14:08:42Z",
-     "kind": "wait",
-     "what": "organisation list",
-     "wait_s": 900.0,
-     "attempt": 6,
-     "retry_after": null
-    },
-    {
-     "t": "2026-12-15T14:30:40Z",
-     "kind": "wait",
-     "what": "organisation list",
-     "wait_s": 900.0,
-     "attempt": 7,
-     "retry_after": null
-    }
-   ]
-  },
-  {
    "started": "2026-12-16T07:53:02Z",
    "recoveries_s": [],
    "events": [
@@ -183,6 +121,651 @@
      "wait_s": 900.0,
      "attempt": 7,
      "retry_after": null
+    }
+   ]
+  },
+  {
+   "started": "2026-12-24T04:49:10Z",
+   "recoveries_s": [
+    60,
+    180,
+    180,
+    60,
+    60,
+    1800,
+    900,
+    1800,
+    60
+   ],
+   "events": [
+    {
+     "t": "2026-12-24T05:20:37Z",
+     "kind": "wait",
+     "what": "Cauvery Neeravari Nigam Limited: details",
+     "wait_s": 60.0,
+     "attempt": 1,
+     "retry_after": null
+    },
+    {
+     "t": "2026-12-24T05:24:49Z",
+     "kind": "recovered",
+     "what": "Cauvery Neeravari Nigam Limited: details",
+     "waited_s": 60,
+     "attempts": 1
+    },
+    {
+     "t": "2026-12-24T05:29:13Z",
+     "kind": "wait",
+     "what": "Department Of Health And Family Welfare Services: details",
+     "wait_s": 60.0,
+     "attempt": 1,
+     "retry_after": null
+    },
+    {
+     "t": "2026-12-24T05:34:05Z",
+     "kind": "503",
+     "since_prev_s": null,
+     "requests_since_prev": 178,
+     "pace_gap_s": 8.49,
+     "headers": {
+      "server": "istio-envoy"
+     },
+     "retry_after": null,
+     "body": "",
+     "spacing_s": 12.0
+    },
+    {
+     "t": "2026-12-24T05:35:08Z",
+     "kind": "wait",
+     "what": "Department Of Health And Family Welfare Services: details",
+     "wait_s": 120.0,
+     "attempt": 2,
+     "retry_after": null
+    },
+    {
+     "t": "2026-12-24T05:37:09Z",
+     "kind": "recovered",
+     "what": "Department Of Health And Family Welfare Services: details",
+     "waited_s": 180,
+     "attempts": 2
+    },
+    {
+     "t": "2026-12-24T05:39:48Z",
+     "kind": "wait",
+     "what": "Department Of Tourism: details",
+     "wait_s": 60.0,
+     "attempt": 1,
+     "retry_after": null
+    },
+    {
+     "t": "2026-12-24T05:43:51Z",
+     "kind": "wait",
+     "what": "Department Of Tourism: details",
+     "wait_s": 120.0,
+     "attempt": 2,
+     "retry_after": null
+    },
+    {
+     "t": "2026-12-24T05:46:36Z",
+     "kind": "recovered",
+     "what": "Department Of Tourism: details",
+     "waited_s": 180,
+     "attempts": 2
+    },
+    {
+     "t": "2026-12-24T05:50:17Z",
+     "kind": "wait",
+     "what": "Department of Medical Education: details",
+     "wait_s": 60.0,
+     "attempt": 1,
+     "retry_after": null
+    },
+    {
+     "t": "2026-12-24T05:52:52Z",
+     "kind": "recovered",
+     "what": "Department of Medical Education: details",
+     "waited_s": 60,
+     "attempts": 1
+    },
+    {
+     "t": "2026-12-24T05:55:31Z",
+     "kind": "wait",
+     "what": "Department of Public Instruction: details",
+     "wait_s": 60.0,
+     "attempt": 1,
+     "retry_after": null
+    },
+    {
+     "t": "2026-12-24T05:57:17Z",
+     "kind": "recovered",
+     "what": "Department of Public Instruction: details",
+     "waited_s": 60,
+     "attempts": 1
+    },
+    {
+     "t": "2026-12-24T06:02:32Z",
+     "kind": "wait",
+     "what": "Directorate of Municipal Administration: details",
+     "wait_s": 60.0,
+     "attempt": 1,
+     "retry_after": null
+    },
+    {
+     "t": "2026-12-24T06:09:59Z",
+     "kind": "wait",
+     "what": "Directorate of Municipal Administration: details",
+     "wait_s": 120.0,
+     "attempt": 2,
+     "retry_after": null
+    },
+    {
+     "t": "2026-12-24T06:15:56Z",
+     "kind": "wait",
+     "what": "Directorate of Municipal Administration: details",
+     "wait_s": 240.0,
+     "attempt": 3,
+     "retry_after": null
+    },
+    {
+     "t": "2026-12-24T06:23:53Z",
+     "kind": "wait",
+     "what": "Directorate of Municipal Administration: details",
+     "wait_s": 480.0,
+     "attempt": 4,
+     "retry_after": null
+    },
+    {
+     "t": "2026-12-24T06:34:37Z",
+     "kind": "wait",
+     "what": "Directorate of Municipal Administration: details",
+     "wait_s": 900.0,
+     "attempt": 5,
+     "retry_after": null
+    },
+    {
+     "t": "2026-12-24T06:53:24Z",
+     "kind": "recovered",
+     "what": "Directorate of Municipal Administration: details",
+     "waited_s": 1800,
+     "attempts": 5
+    },
+    {
+     "t": "2026-12-24T07:01:52Z",
+     "kind": "wait",
+     "what": "Engineering Wing of Health and Family Welfare Department: details",
+     "wait_s": 60.0,
+     "attempt": 1,
+     "retry_after": null
+    },
+    {
+     "t": "2026-12-24T07:05:28Z",
+     "kind": "wait",
+     "what": "Engineering Wing of Health and Family Welfare Department: details",
+     "wait_s": 120.0,
+     "attempt": 2,
+     "retry_after": null
+    },
+    {
+     "t": "2026-12-24T07:08:16Z",
+     "kind": "503",
+     "since_prev_s": 5651.2,
+     "requests_since_prev": 97,
+     "pace_gap_s": 3.89,
+     "headers": {
+      "server": "istio-envoy"
+     },
+     "retry_after": null,
+     "body": "",
+     "spacing_s": 5.8
+    },
+    {
+     "t": "2026-12-24T07:09:18Z",
+     "kind": "wait",
+     "what": "Engineering Wing of Health and Family Welfare Department: details",
+     "wait_s": 240.0,
+     "attempt": 3,
+     "retry_after": null
+    },
+    {
+     "t": "2026-12-24T07:13:24Z",
+     "kind": "503",
+     "since_prev_s": 307.6,
+     "requests_since_prev": 1,
+     "pace_gap_s": 6.4,
+     "headers": {
+      "server": "istio-envoy"
+     },
+     "retry_after": null,
+     "body": "",
+     "spacing_s": 9.6
+    },
+    {
+     "t": "2026-12-24T07:14:12Z",
+     "kind": "503",
+     "since_prev_s": 48.3,
+     "requests_since_prev": 2,
+     "pace_gap_s": 7.04,
+     "headers": {
+      "server": "istio-envoy"
+     },
+     "retry_after": null,
+     "body": "",
+     "spacing_s": 9.6
+    },
+    {
+     "t": "2026-12-24T07:15:03Z",
+     "kind": "wait",
+     "what": "Engineering Wing of Health and Family Welfare Department: details",
+     "wait_s": 480.0,
+     "attempt": 4,
+     "retry_after": null
+    },
+    {
+     "t": "2026-12-24T07:23:03Z",
+     "kind": "recovered",
+     "what": "Engineering Wing of Health and Family Welfare Department: details",
+     "waited_s": 900,
+     "attempts": 4
+    },
+    {
+     "t": "2026-12-24T07:23:24Z",
+     "kind": "503",
+     "since_prev_s": 551.8,
+     "requests_since_prev": 3,
+     "pace_gap_s": 8.76,
+     "headers": {
+      "server": "istio-envoy"
+     },
+     "retry_after": null,
+     "body": "",
+     "spacing_s": 12.0
+    },
+    {
+     "t": "2026-12-24T07:24:46Z",
+     "kind": "503",
+     "since_prev_s": 81.9,
+     "requests_since_prev": 2,
+     "pace_gap_s": 9.93,
+     "headers": {
+      "server": "istio-envoy"
+     },
+     "retry_after": null,
+     "body": "",
+     "spacing_s": 12.0
+    },
+    {
+     "t": "2026-12-24T07:27:41Z",
+     "kind": "503",
+     "since_prev_s": 175.2,
+     "requests_since_prev": 6,
+     "pace_gap_s": 11.74,
+     "headers": {
+      "server": "istio-envoy"
+     },
+     "retry_after": null,
+     "body": "",
+     "spacing_s": 12.0
+    },
+    {
+     "t": "2026-12-24T07:31:14Z",
+     "kind": "503",
+     "since_prev_s": 212.4,
+     "requests_since_prev": 7,
+     "pace_gap_s": 11.96,
+     "headers": {
+      "server": "istio-envoy"
+     },
+     "retry_after": null,
+     "body": "",
+     "spacing_s": 12.0
+    },
+    {
+     "t": "2026-12-24T07:32:52Z",
+     "kind": "503",
+     "since_prev_s": 98.3,
+     "requests_since_prev": 2,
+     "pace_gap_s": 17.86,
+     "headers": {
+      "server": "istio-envoy"
+     },
+     "retry_after": null,
+     "body": "",
+     "spacing_s": 12.0
+    },
+    {
+     "t": "2026-12-24T07:33:53Z",
+     "kind": "wait",
+     "what": "Karnataka Forest Department: details",
+     "wait_s": 60.0,
+     "attempt": 1,
+     "retry_after": null
+    },
+    {
+     "t": "2026-12-24T07:35:18Z",
+     "kind": "503",
+     "since_prev_s": 146.3,
+     "requests_since_prev": 2,
+     "pace_gap_s": 16.54,
+     "headers": {
+      "server": "istio-envoy"
+     },
+     "retry_after": null,
+     "body": "",
+     "spacing_s": 12.0
+    },
+    {
+     "t": "2026-12-24T07:35:32Z",
+     "kind": "503",
+     "since_prev_s": 13.7,
+     "requests_since_prev": 1,
+     "pace_gap_s": 15.63,
+     "headers": {
+      "server": "istio-envoy"
+     },
+     "retry_after": null,
+     "body": "",
+     "spacing_s": 12.0
+    },
+    {
+     "t": "2026-12-24T07:36:05Z",
+     "kind": "503",
+     "since_prev_s": 32.5,
+     "requests_since_prev": 2,
+     "pace_gap_s": 13.86,
+     "headers": {
+      "server": "istio-envoy"
+     },
+     "retry_after": null,
+     "body": "",
+     "spacing_s": 12.0
+    },
+    {
+     "t": "2026-12-24T07:36:07Z",
+     "kind": "503",
+     "since_prev_s": 2.5,
+     "requests_since_prev": 1,
+     "pace_gap_s": 13.86,
+     "headers": {
+      "server": "istio-envoy"
+     },
+     "retry_after": null,
+     "body": "",
+     "spacing_s": 12.0
+    },
+    {
+     "t": "2026-12-24T07:37:07Z",
+     "kind": "wait",
+     "what": "Karnataka Forest Department: details",
+     "wait_s": 120.0,
+     "attempt": 2,
+     "retry_after": null
+    },
+    {
+     "t": "2026-12-24T07:40:17Z",
+     "kind": "503",
+     "since_prev_s": 250.4,
+     "requests_since_prev": 4,
+     "pace_gap_s": 12.76,
+     "headers": {
+      "server": "istio-envoy"
+     },
+     "retry_after": null,
+     "body": "",
+     "spacing_s": 12.0
+    },
+    {
+     "t": "2026-12-24T07:41:31Z",
+     "kind": "wait",
+     "what": "Karnataka Forest Department: details",
+     "wait_s": 240.0,
+     "attempt": 3,
+     "retry_after": null
+    },
+    {
+     "t": "2026-12-24T07:49:11Z",
+     "kind": "503",
+     "since_prev_s": 533.3,
+     "requests_since_prev": 11,
+     "pace_gap_s": 14.43,
+     "headers": {
+      "server": "istio-envoy"
+     },
+     "retry_after": null,
+     "body": "",
+     "spacing_s": 12.0
+    },
+    {
+     "t": "2026-12-24T07:49:42Z",
+     "kind": "503",
+     "since_prev_s": 31.1,
+     "requests_since_prev": 2,
+     "pace_gap_s": 13.24,
+     "headers": {
+      "server": "istio-envoy"
+     },
+     "retry_after": null,
+     "body": "",
+     "spacing_s": 12.0
+    },
+    {
+     "t": "2026-12-24T07:50:40Z",
+     "kind": "wait",
+     "what": "Karnataka Forest Department: details",
+     "wait_s": 480.0,
+     "attempt": 4,
+     "retry_after": null
+    },
+    {
+     "t": "2026-12-24T07:58:52Z",
+     "kind": "503",
+     "since_prev_s": 549.8,
+     "requests_since_prev": 3,
+     "pace_gap_s": 12.64,
+     "headers": {
+      "server": "istio-envoy"
+     },
+     "retry_after": null,
+     "body": "",
+     "spacing_s": 12.0
+    },
+    {
+     "t": "2026-12-24T07:59:04Z",
+     "kind": "503",
+     "since_prev_s": 12.0,
+     "requests_since_prev": 1,
+     "pace_gap_s": 12.51,
+     "headers": {
+      "server": "istio-envoy"
+     },
+     "retry_after": null,
+     "body": "",
+     "spacing_s": 12.0
+    },
+    {
+     "t": "2026-12-24T07:59:16Z",
+     "kind": "503",
+     "since_prev_s": 12.0,
+     "requests_since_prev": 1,
+     "pace_gap_s": 12.41,
+     "headers": {
+      "server": "istio-envoy"
+     },
+     "retry_after": null,
+     "body": "",
+     "spacing_s": 12.0
+    },
+    {
+     "t": "2026-12-24T08:00:07Z",
+     "kind": "503",
+     "since_prev_s": 50.9,
+     "requests_since_prev": 1,
+     "pace_gap_s": 12.33,
+     "headers": {
+      "server": "istio-envoy"
+     },
+     "retry_after": null,
+     "body": "",
+     "spacing_s": 12.0
+    },
+    {
+     "t": "2026-12-24T08:00:08Z",
+     "kind": "wait",
+     "what": "Karnataka Forest Department: details",
+     "wait_s": 900.0,
+     "attempt": 5,
+     "retry_after": null
+    },
+    {
+     "t": "2026-12-24T08:15:41Z",
+     "kind": "recovered",
+     "what": "Karnataka Forest Department: details",
+     "waited_s": 1800,
+     "attempts": 5
+    },
+    {
+     "t": "2026-12-24T08:39:45Z",
+     "kind": "503",
+     "since_prev_s": 2378.3,
+     "requests_since_prev": 265,
+     "pace_gap_s": 3.56,
+     "headers": {
+      "server": "istio-envoy"
+     },
+     "retry_after": null,
+     "body": "",
+     "spacing_s": 5.3
+    },
+    {
+     "t": "2026-12-24T08:39:56Z",
+     "kind": "503",
+     "since_prev_s": 10.7,
+     "requests_since_prev": 2,
+     "pace_gap_s": 4.2,
+     "headers": {
+      "server": "istio-envoy"
+     },
+     "retry_after": null,
+     "body": "",
+     "spacing_s": 5.3
+    },
+    {
+     "t": "2026-12-24T08:39:56Z",
+     "kind": "503",
+     "since_prev_s": 0.4,
+     "requests_since_prev": 1,
+     "pace_gap_s": 4.2,
+     "headers": {
+      "server": "istio-envoy"
+     },
+     "retry_after": null,
+     "body": "",
+     "spacing_s": 5.3
+    },
+    {
+     "t": "2026-12-24T08:40:01Z",
+     "kind": "503",
+     "since_prev_s": 5.2,
+     "requests_since_prev": 1,
+     "pace_gap_s": 4.42,
+     "headers": {
+      "server": "istio-envoy"
+     },
+     "retry_after": null,
+     "body": "",
+     "spacing_s": 5.3
+    },
+    {
+     "t": "2026-12-24T08:40:07Z",
+     "kind": "503",
+     "since_prev_s": 5.5,
+     "requests_since_prev": 1,
+     "pace_gap_s": 4.61,
+     "headers": {
+      "server": "istio-envoy"
+     },
+     "retry_after": null,
+     "body": "",
+     "spacing_s": 5.3
+    },
+    {
+     "t": "2026-12-24T08:40:12Z",
+     "kind": "503",
+     "since_prev_s": 5.2,
+     "requests_since_prev": 1,
+     "pace_gap_s": 4.75,
+     "headers": {
+      "server": "istio-envoy"
+     },
+     "retry_after": null,
+     "body": "",
+     "spacing_s": 5.3
+    },
+    {
+     "t": "2026-12-24T08:40:12Z",
+     "kind": "wait",
+     "what": "Rural Development and Panchayat Raj Department: details",
+     "wait_s": 60.0,
+     "attempt": 1,
+     "retry_after": null
+    },
+    {
+     "t": "2026-12-24T08:42:16Z",
+     "kind": "503",
+     "since_prev_s": 124.4,
+     "requests_since_prev": 12,
+     "pace_gap_s": 5.29,
+     "headers": {
+      "server": "istio-envoy"
+     },
+     "retry_after": null,
+     "body": "",
+     "spacing_s": 7.9
+    },
+    {
+     "t": "2026-12-24T08:42:25Z",
+     "kind": "recovered",
+     "what": "Rural Development and Panchayat Raj Department: details",
+     "waited_s": 60,
+     "attempts": 1
+    },
+    {
+     "t": "2026-12-24T08:42:40Z",
+     "kind": "503",
+     "since_prev_s": 23.8,
+     "requests_since_prev": 3,
+     "pace_gap_s": 6.59,
+     "headers": {
+      "server": "istio-envoy"
+     },
+     "retry_after": null,
+     "body": "",
+     "spacing_s": 7.9
+    },
+    {
+     "t": "2026-12-24T08:42:40Z",
+     "kind": "503",
+     "since_prev_s": 0.3,
+     "requests_since_prev": 1,
+     "pace_gap_s": 6.59,
+     "headers": {
+      "server": "istio-envoy"
+     },
+     "retry_after": null,
+     "body": "",
+     "spacing_s": 7.9
+    },
+    {
+     "t": "2026-12-24T08:49:02Z",
+     "kind": "503",
+     "since_prev_s": 381.4,
+     "requests_since_prev": 48,
+     "pace_gap_s": 7.94,
+     "headers": {
+      "server": "istio-envoy"
+     },
+     "retry_after": null,
+     "body": "",
+     "spacing_s": 11.9
     }
    ]
   }
