@@ -2,12 +2,12 @@
  "slug": "gemcppp",
  "name": "GeM - CPPP tenders (central)",
  "ok": true,
- "started": "2026-12-24T04:49:09Z",
+ "started": "2026-12-25T13:35:11Z",
  "orgs": 25,
  "orgs_skipped": 0,
  "orgs_failed": 0,
  "orgs_unreachable": 0,
- "listed": 163,
+ "listed": 157,
  "new": 0,
  "changed": 0,
  "details_failed": 0,
@@ -16,8 +16,8 @@
  "throttle_recoveries": [],
  "gave_up": false,
  "errors": [],
- "deactivated": 10,
- "active": 163,
- "finished": "2026-12-24T04:50:10Z",
- "requests": 17
+ "deactivated": 6,
+ "active": 157,
+ "finished": "2026-12-25T13:35:37Z",
+ "requests": 16
 }
