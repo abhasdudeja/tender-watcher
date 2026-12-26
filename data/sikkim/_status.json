@@ -2,9 +2,9 @@
  "slug": "sikkim",
  "name": "Sikkin",
  "ok": true,
- "started": "2026-12-25T13:35:11Z",
+ "started": "2026-12-26T15:40:25Z",
  "orgs": 4,
- "orgs_skipped": 3,
+ "orgs_skipped": 1,
  "orgs_failed": 0,
  "orgs_unreachable": 0,
  "listed": 6,
@@ -16,8 +16,8 @@
  "throttle_recoveries": [],
  "gave_up": false,
  "errors": [],
- "deactivated": 1,
+ "deactivated": 0,
  "active": 6,
- "finished": "2026-12-25T13:35:15Z",
+ "finished": "2026-12-26T15:40:30Z",
  "requests": 5
 }

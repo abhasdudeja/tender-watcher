@@ -1,68 +1,6 @@
 {
  "runs": [
   {
-   "started": "2026-12-17T00:15:30Z",
-   "recoveries_s": [],
-   "events": [
-    {
-     "t": "2026-12-17T00:23:05Z",
-     "kind": "wait",
-     "what": "organisation list",
-     "wait_s": 60.0,
-     "attempt": 1,
-     "retry_after": null
-    },
-    {
-     "t": "2026-12-17T00:31:01Z",
-     "kind": "wait",
-     "what": "organisation list",
-     "wait_s": 120.0,
-     "attempt": 2,
-     "retry_after": null
-    },
-    {
-     "t": "2026-12-17T00:39:57Z",
-     "kind": "wait",
-     "what": "organisation list",
-     "wait_s": 240.0,
-     "attempt": 3,
-     "retry_after": null
-    },
-    {
-     "t": "2026-12-17T00:50:52Z",
-     "kind": "wait",
-     "what": "organisation list",
-     "wait_s": 480.0,
-     "attempt": 4,
-     "retry_after": null
-    },
-    {
-     "t": "2026-12-17T01:05:49Z",
-     "kind": "wait",
-     "what": "organisation list",
-     "wait_s": 900.0,
-     "attempt": 5,
-     "retry_after": null
-    },
-    {
-     "t": "2026-12-17T01:27:48Z",
-     "kind": "wait",
-     "what": "organisation list",
-     "wait_s": 900.0,
-     "attempt": 6,
-     "retry_after": null
-    },
-    {
-     "t": "2026-12-17T01:49:47Z",
-     "kind": "wait",
-     "what": "organisation list",
-     "wait_s": 900.0,
-     "attempt": 7,
-     "retry_after": null
-    }
-   ]
-  },
-  {
    "started": "2026-12-24T04:49:10Z",
    "recoveries_s": [
     60,
@@ -1325,6 +1263,3800 @@
      "retry_after": null,
      "body": "",
      "spacing_s": 5.3
+    }
+   ]
+  },
+  {
+   "started": "2026-12-26T15:40:25Z",
+   "recoveries_s": [
+    60,
+    60,
+    180,
+    60,
+    180,
+    60,
+    180,
+    180,
+    60,
+    60,
+    180,
+    420,
+    60,
+    1800,
+    420,
+    180,
+    900
+   ],
+   "events": [
+    {
+     "t": "2026-12-26T15:40:38Z",
+     "kind": "503",
+     "since_prev_s": null,
+     "requests_since_prev": 1,
+     "pace_gap_s": null,
+     "headers": {
+      "server": "istio-envoy"
+     },
+     "retry_after": null,
+     "body": "",
+     "spacing_s": 1.5
+    },
+    {
+     "t": "2026-12-26T15:41:03Z",
+     "kind": "503",
+     "since_prev_s": 25.1,
+     "requests_since_prev": 9,
+     "pace_gap_s": 4.24,
+     "headers": {
+      "server": "istio-envoy"
+     },
+     "retry_after": null,
+     "body": "",
+     "spacing_s": 1.5
+    },
+    {
+     "t": "2026-12-26T15:41:24Z",
+     "kind": "503",
+     "since_prev_s": 20.8,
+     "requests_since_prev": 3,
+     "pace_gap_s": 4.39,
+     "headers": {
+      "server": "istio-envoy"
+     },
+     "retry_after": null,
+     "body": "",
+     "spacing_s": 1.5
+    },
+    {
+     "t": "2026-12-26T15:41:38Z",
+     "kind": "503",
+     "since_prev_s": 14.2,
+     "requests_since_prev": 2,
+     "pace_gap_s": 6.06,
+     "headers": {
+      "server": "istio-envoy"
+     },
+     "retry_after": null,
+     "body": "",
+     "spacing_s": 9.1
+    },
+    {
+     "t": "2026-12-26T15:42:44Z",
+     "kind": "503",
+     "since_prev_s": 65.6,
+     "requests_since_prev": 5,
+     "pace_gap_s": 11.02,
+     "headers": {
+      "server": "istio-envoy"
+     },
+     "retry_after": null,
+     "body": "",
+     "spacing_s": 12.0
+    },
+    {
+     "t": "2026-12-26T15:43:00Z",
+     "kind": "503",
+     "since_prev_s": 15.5,
+     "requests_since_prev": 1,
+     "pace_gap_s": 11.22,
+     "headers": {
+      "server": "istio-envoy"
+     },
+     "retry_after": null,
+     "body": "",
+     "spacing_s": 12.0
+    },
+    {
+     "t": "2026-12-26T15:48:07Z",
+     "kind": "503",
+     "since_prev_s": 307.6,
+     "requests_since_prev": 6,
+     "pace_gap_s": 12.12,
+     "headers": {
+      "server": "istio-envoy"
+     },
+     "retry_after": null,
+     "body": "",
+     "spacing_s": 12.0
+    },
+    {
+     "t": "2026-12-26T15:48:30Z",
+     "kind": "503",
+     "since_prev_s": 22.8,
+     "requests_since_prev": 2,
+     "pace_gap_s": 12.1,
+     "headers": {
+      "server": "istio-envoy"
+     },
+     "retry_after": null,
+     "body": "",
+     "spacing_s": 12.0
+    },
+    {
+     "t": "2026-12-26T15:48:41Z",
+     "kind": "503",
+     "since_prev_s": 10.9,
+     "requests_since_prev": 1,
+     "pace_gap_s": 12.08,
+     "headers": {
+      "server": "istio-envoy"
+     },
+     "retry_after": null,
+     "body": "",
+     "spacing_s": 12.0
+    },
+    {
+     "t": "2026-12-26T15:49:20Z",
+     "kind": "503",
+     "since_prev_s": 39.1,
+     "requests_since_prev": 2,
+     "pace_gap_s": 12.46,
+     "headers": {
+      "server": "istio-envoy"
+     },
+     "retry_after": null,
+     "body": "",
+     "spacing_s": 12.0
+    },
+    {
+     "t": "2026-12-26T15:49:44Z",
+     "kind": "503",
+     "since_prev_s": 24.1,
+     "requests_since_prev": 2,
+     "pace_gap_s": 13.92,
+     "headers": {
+      "server": "istio-envoy"
+     },
+     "retry_after": null,
+     "body": "",
+     "spacing_s": 12.0
+    },
+    {
+     "t": "2026-12-26T15:51:40Z",
+     "kind": "503",
+     "since_prev_s": 115.5,
+     "requests_since_prev": 7,
+     "pace_gap_s": 12.51,
+     "headers": {
+      "server": "istio-envoy"
+     },
+     "retry_after": null,
+     "body": "",
+     "spacing_s": 12.0
+    },
+    {
+     "t": "2026-12-26T15:52:05Z",
+     "kind": "503",
+     "since_prev_s": 25.0,
+     "requests_since_prev": 2,
+     "pace_gap_s": 13.06,
+     "headers": {
+      "server": "istio-envoy"
+     },
+     "retry_after": null,
+     "body": "",
+     "spacing_s": 12.0
+    },
+    {
+     "t": "2026-12-26T15:52:41Z",
+     "kind": "503",
+     "since_prev_s": 36.6,
+     "requests_since_prev": 3,
+     "pace_gap_s": 12.67,
+     "headers": {
+      "server": "istio-envoy"
+     },
+     "retry_after": null,
+     "body": "",
+     "spacing_s": 12.0
+    },
+    {
+     "t": "2026-12-26T15:53:02Z",
+     "kind": "503",
+     "since_prev_s": 20.4,
+     "requests_since_prev": 2,
+     "pace_gap_s": 12.53,
+     "headers": {
+      "server": "istio-envoy"
+     },
+     "retry_after": null,
+     "body": "",
+     "spacing_s": 12.0
+    },
+    {
+     "t": "2026-12-26T15:53:21Z",
+     "kind": "503",
+     "since_prev_s": 19.7,
+     "requests_since_prev": 1,
+     "pace_gap_s": 12.42,
+     "headers": {
+      "server": "istio-envoy"
+     },
+     "retry_after": null,
+     "body": "",
+     "spacing_s": 12.0
+    },
+    {
+     "t": "2026-12-26T15:53:51Z",
+     "kind": "503",
+     "since_prev_s": 29.4,
+     "requests_since_prev": 2,
+     "pace_gap_s": 13.73,
+     "headers": {
+      "server": "istio-envoy"
+     },
+     "retry_after": null,
+     "body": "",
+     "spacing_s": 12.0
+    },
+    {
+     "t": "2026-12-26T15:54:04Z",
+     "kind": "503",
+     "since_prev_s": 13.0,
+     "requests_since_prev": 1,
+     "pace_gap_s": 13.47,
+     "headers": {
+      "server": "istio-envoy"
+     },
+     "retry_after": null,
+     "body": "",
+     "spacing_s": 12.0
+    },
+    {
+     "t": "2026-12-26T15:55:19Z",
+     "kind": "503",
+     "since_prev_s": 74.8,
+     "requests_since_prev": 4,
+     "pace_gap_s": 13.52,
+     "headers": {
+      "server": "istio-envoy"
+     },
+     "retry_after": null,
+     "body": "",
+     "spacing_s": 12.0
+    },
+    {
+     "t": "2026-12-26T15:58:00Z",
+     "kind": "503",
+     "since_prev_s": 161.9,
+     "requests_since_prev": 10,
+     "pace_gap_s": 12.21,
+     "headers": {
+      "server": "istio-envoy"
+     },
+     "retry_after": null,
+     "body": "",
+     "spacing_s": 12.0
+    },
+    {
+     "t": "2026-12-26T15:58:40Z",
+     "kind": "503",
+     "since_prev_s": 39.5,
+     "requests_since_prev": 3,
+     "pace_gap_s": 12.56,
+     "headers": {
+      "server": "istio-envoy"
+     },
+     "retry_after": null,
+     "body": "",
+     "spacing_s": 12.0
+    },
+    {
+     "t": "2026-12-26T15:59:26Z",
+     "kind": "503",
+     "since_prev_s": 46.3,
+     "requests_since_prev": 4,
+     "pace_gap_s": 12.59,
+     "headers": {
+      "server": "istio-envoy"
+     },
+     "retry_after": null,
+     "body": "",
+     "spacing_s": 12.0
+    },
+    {
+     "t": "2026-12-26T15:59:43Z",
+     "kind": "503",
+     "since_prev_s": 17.1,
+     "requests_since_prev": 1,
+     "pace_gap_s": 12.47,
+     "headers": {
+      "server": "istio-envoy"
+     },
+     "retry_after": null,
+     "body": "",
+     "spacing_s": 12.0
+    },
+    {
+     "t": "2026-12-26T16:00:13Z",
+     "kind": "503",
+     "since_prev_s": 29.4,
+     "requests_since_prev": 2,
+     "pace_gap_s": 13.64,
+     "headers": {
+      "server": "istio-envoy"
+     },
+     "retry_after": null,
+     "body": "",
+     "spacing_s": 12.0
+    },
+    {
+     "t": "2026-12-26T16:00:39Z",
+     "kind": "503",
+     "since_prev_s": 26.2,
+     "requests_since_prev": 2,
+     "pace_gap_s": 13.11,
+     "headers": {
+      "server": "istio-envoy"
+     },
+     "retry_after": null,
+     "body": "",
+     "spacing_s": 12.0
+    },
+    {
+     "t": "2026-12-26T16:01:03Z",
+     "kind": "503",
+     "since_prev_s": 23.7,
+     "requests_since_prev": 2,
+     "pace_gap_s": 13.09,
+     "headers": {
+      "server": "istio-envoy"
+     },
+     "retry_after": null,
+     "body": "",
+     "spacing_s": 12.0
+    },
+    {
+     "t": "2026-12-26T16:01:25Z",
+     "kind": "503",
+     "since_prev_s": 22.4,
+     "requests_since_prev": 2,
+     "pace_gap_s": 12.7,
+     "headers": {
+      "server": "istio-envoy"
+     },
+     "retry_after": null,
+     "body": "",
+     "spacing_s": 12.0
+    },
+    {
+     "t": "2026-12-26T16:02:45Z",
+     "kind": "503",
+     "since_prev_s": 79.5,
+     "requests_since_prev": 6,
+     "pace_gap_s": 12.21,
+     "headers": {
+      "server": "istio-envoy"
+     },
+     "retry_after": null,
+     "body": "",
+     "spacing_s": 12.0
+    },
+    {
+     "t": "2026-12-26T16:03:34Z",
+     "kind": "503",
+     "since_prev_s": 49.9,
+     "requests_since_prev": 4,
+     "pace_gap_s": 12.61,
+     "headers": {
+      "server": "istio-envoy"
+     },
+     "retry_after": null,
+     "body": "",
+     "spacing_s": 12.0
+    },
+    {
+     "t": "2026-12-26T16:04:03Z",
+     "kind": "503",
+     "since_prev_s": 29.0,
+     "requests_since_prev": 2,
+     "pace_gap_s": 12.55,
+     "headers": {
+      "server": "istio-envoy"
+     },
+     "retry_after": null,
+     "body": "",
+     "spacing_s": 12.0
+    },
+    {
+     "t": "2026-12-26T16:04:39Z",
+     "kind": "503",
+     "since_prev_s": 36.0,
+     "requests_since_prev": 3,
+     "pace_gap_s": 12.28,
+     "headers": {
+      "server": "istio-envoy"
+     },
+     "retry_after": null,
+     "body": "",
+     "spacing_s": 12.0
+    },
+    {
+     "t": "2026-12-26T16:05:03Z",
+     "kind": "503",
+     "since_prev_s": 24.0,
+     "requests_since_prev": 2,
+     "pace_gap_s": 12.18,
+     "headers": {
+      "server": "istio-envoy"
+     },
+     "retry_after": null,
+     "body": "",
+     "spacing_s": 12.0
+    },
+    {
+     "t": "2026-12-26T16:05:08Z",
+     "kind": "503",
+     "since_prev_s": 4.7,
+     "requests_since_prev": 1,
+     "pace_gap_s": 12.18,
+     "headers": {
+      "server": "istio-envoy"
+     },
+     "retry_after": null,
+     "body": "",
+     "spacing_s": 12.0
+    },
+    {
+     "t": "2026-12-26T16:05:16Z",
+     "kind": "wait",
+     "what": "Bangalore Electricity Supply Company Limited: details",
+     "wait_s": 60.0,
+     "attempt": 1,
+     "retry_after": null
+    },
+    {
+     "t": "2026-12-26T16:06:40Z",
+     "kind": "503",
+     "since_prev_s": 92.0,
+     "requests_since_prev": 3,
+     "pace_gap_s": 12.09,
+     "headers": {
+      "server": "istio-envoy"
+     },
+     "retry_after": null,
+     "body": "",
+     "spacing_s": 12.0
+    },
+    {
+     "t": "2026-12-26T16:07:16Z",
+     "kind": "503",
+     "since_prev_s": 36.0,
+     "requests_since_prev": 3,
+     "pace_gap_s": 12.05,
+     "headers": {
+      "server": "istio-envoy"
+     },
+     "retry_after": null,
+     "body": "",
+     "spacing_s": 12.0
+    },
+    {
+     "t": "2026-12-26T16:08:16Z",
+     "kind": "503",
+     "since_prev_s": 60.0,
+     "requests_since_prev": 5,
+     "pace_gap_s": 12.02,
+     "headers": {
+      "server": "istio-envoy"
+     },
+     "retry_after": null,
+     "body": "",
+     "spacing_s": 12.0
+    },
+    {
+     "t": "2026-12-26T16:08:52Z",
+     "kind": "503",
+     "since_prev_s": 36.0,
+     "requests_since_prev": 3,
+     "pace_gap_s": 12.01,
+     "headers": {
+      "server": "istio-envoy"
+     },
+     "retry_after": null,
+     "body": "",
+     "spacing_s": 12.0
+    },
+    {
+     "t": "2026-12-26T16:09:04Z",
+     "kind": "503",
+     "since_prev_s": 12.0,
+     "requests_since_prev": 1,
+     "pace_gap_s": 12.01,
+     "headers": {
+      "server": "istio-envoy"
+     },
+     "retry_after": null,
+     "body": "",
+     "spacing_s": 12.0
+    },
+    {
+     "t": "2026-12-26T16:10:16Z",
+     "kind": "503",
+     "since_prev_s": 72.0,
+     "requests_since_prev": 6,
+     "pace_gap_s": 12.0,
+     "headers": {
+      "server": "istio-envoy"
+     },
+     "retry_after": null,
+     "body": "",
+     "spacing_s": 12.0
+    },
+    {
+     "t": "2026-12-26T16:11:12Z",
+     "kind": "503",
+     "since_prev_s": 55.9,
+     "requests_since_prev": 5,
+     "pace_gap_s": 12.0,
+     "headers": {
+      "server": "istio-envoy"
+     },
+     "retry_after": null,
+     "body": "",
+     "spacing_s": 12.0
+    },
+    {
+     "t": "2026-12-26T16:11:18Z",
+     "kind": "recovered",
+     "what": "Bangalore Electricity Supply Company Limited: details",
+     "waited_s": 60,
+     "attempts": 1
+    },
+    {
+     "t": "2026-12-26T16:12:05Z",
+     "kind": "503",
+     "since_prev_s": 53.0,
+     "requests_since_prev": 4,
+     "pace_gap_s": 12.07,
+     "headers": {
+      "server": "istio-envoy"
+     },
+     "retry_after": null,
+     "body": "",
+     "spacing_s": 12.0
+    },
+    {
+     "t": "2026-12-26T16:12:37Z",
+     "kind": "503",
+     "since_prev_s": 32.2,
+     "requests_since_prev": 3,
+     "pace_gap_s": 12.05,
+     "headers": {
+      "server": "istio-envoy"
+     },
+     "retry_after": null,
+     "body": "",
+     "spacing_s": 12.0
+    },
+    {
+     "t": "2026-12-26T16:12:56Z",
+     "kind": "503",
+     "since_prev_s": 18.4,
+     "requests_since_prev": 1,
+     "pace_gap_s": 13.28,
+     "headers": {
+      "server": "istio-envoy"
+     },
+     "retry_after": null,
+     "body": "",
+     "spacing_s": 12.0
+    },
+    {
+     "t": "2026-12-26T16:12:56Z",
+     "kind": "wait",
+     "what": "Bangalore Metropolitan Transport Corporation: details",
+     "wait_s": 60.0,
+     "attempt": 1,
+     "retry_after": null
+    },
+    {
+     "t": "2026-12-26T16:13:57Z",
+     "kind": "recovered",
+     "what": "Bangalore Metropolitan Transport Corporation: details",
+     "waited_s": 60,
+     "attempts": 1
+    },
+    {
+     "t": "2026-12-26T16:15:08Z",
+     "kind": "503",
+     "since_prev_s": 132.2,
+     "requests_since_prev": 6,
+     "pace_gap_s": 12.34,
+     "headers": {
+      "server": "istio-envoy"
+     },
+     "retry_after": null,
+     "body": "",
+     "spacing_s": 12.0
+    },
+    {
+     "t": "2026-12-26T16:15:20Z",
+     "kind": "503",
+     "since_prev_s": 12.0,
+     "requests_since_prev": 1,
+     "pace_gap_s": 12.27,
+     "headers": {
+      "server": "istio-envoy"
+     },
+     "retry_after": null,
+     "body": "",
+     "spacing_s": 12.0
+    },
+    {
+     "t": "2026-12-26T16:15:56Z",
+     "kind": "503",
+     "since_prev_s": 36.0,
+     "requests_since_prev": 3,
+     "pace_gap_s": 12.14,
+     "headers": {
+      "server": "istio-envoy"
+     },
+     "retry_after": null,
+     "body": "",
+     "spacing_s": 12.0
+    },
+    {
+     "t": "2026-12-26T16:16:32Z",
+     "kind": "503",
+     "since_prev_s": 36.0,
+     "requests_since_prev": 3,
+     "pace_gap_s": 12.07,
+     "headers": {
+      "server": "istio-envoy"
+     },
+     "retry_after": null,
+     "body": "",
+     "spacing_s": 12.0
+    },
+    {
+     "t": "2026-12-26T16:16:56Z",
+     "kind": "503",
+     "since_prev_s": 24.0,
+     "requests_since_prev": 2,
+     "pace_gap_s": 12.05,
+     "headers": {
+      "server": "istio-envoy"
+     },
+     "retry_after": null,
+     "body": "",
+     "spacing_s": 12.0
+    },
+    {
+     "t": "2026-12-26T16:16:57Z",
+     "kind": "503",
+     "since_prev_s": 1.2,
+     "requests_since_prev": 1,
+     "pace_gap_s": 12.05,
+     "headers": {
+      "server": "istio-envoy"
+     },
+     "retry_after": null,
+     "body": "",
+     "spacing_s": 12.0
+    },
+    {
+     "t": "2026-12-26T16:17:44Z",
+     "kind": "503",
+     "since_prev_s": 46.9,
+     "requests_since_prev": 3,
+     "pace_gap_s": 12.02,
+     "headers": {
+      "server": "istio-envoy"
+     },
+     "retry_after": null,
+     "body": "",
+     "spacing_s": 12.0
+    },
+    {
+     "t": "2026-12-26T16:17:56Z",
+     "kind": "503",
+     "since_prev_s": 12.0,
+     "requests_since_prev": 1,
+     "pace_gap_s": 12.02,
+     "headers": {
+      "server": "istio-envoy"
+     },
+     "retry_after": null,
+     "body": "",
+     "spacing_s": 12.0
+    },
+    {
+     "t": "2026-12-26T16:18:08Z",
+     "kind": "503",
+     "since_prev_s": 12.0,
+     "requests_since_prev": 1,
+     "pace_gap_s": 12.01,
+     "headers": {
+      "server": "istio-envoy"
+     },
+     "retry_after": null,
+     "body": "",
+     "spacing_s": 12.0
+    },
+    {
+     "t": "2026-12-26T16:18:09Z",
+     "kind": "503",
+     "since_prev_s": 1.5,
+     "requests_since_prev": 1,
+     "pace_gap_s": 12.01,
+     "headers": {
+      "server": "istio-envoy"
+     },
+     "retry_after": null,
+     "body": "",
+     "spacing_s": 12.0
+    },
+    {
+     "t": "2026-12-26T16:18:42Z",
+     "kind": "503",
+     "since_prev_s": 32.9,
+     "requests_since_prev": 2,
+     "pace_gap_s": 12.01,
+     "headers": {
+      "server": "istio-envoy"
+     },
+     "retry_after": null,
+     "body": "",
+     "spacing_s": 12.0
+    },
+    {
+     "t": "2026-12-26T16:18:42Z",
+     "kind": "wait",
+     "what": "Bengaluru Central City Corporation: details",
+     "wait_s": 60.0,
+     "attempt": 1,
+     "retry_after": null
+    },
+    {
+     "t": "2026-12-26T16:19:53Z",
+     "kind": "503",
+     "since_prev_s": 70.8,
+     "requests_since_prev": 1,
+     "pace_gap_s": 12.01,
+     "headers": {
+      "server": "istio-envoy"
+     },
+     "retry_after": null,
+     "body": "",
+     "spacing_s": 12.0
+    },
+    {
+     "t": "2026-12-26T16:20:06Z",
+     "kind": "503",
+     "since_prev_s": 12.4,
+     "requests_since_prev": 1,
+     "pace_gap_s": 12.72,
+     "headers": {
+      "server": "istio-envoy"
+     },
+     "retry_after": null,
+     "body": "",
+     "spacing_s": 12.0
+    },
+    {
+     "t": "2026-12-26T16:20:19Z",
+     "kind": "503",
+     "since_prev_s": 13.3,
+     "requests_since_prev": 1,
+     "pace_gap_s": 13.66,
+     "headers": {
+      "server": "istio-envoy"
+     },
+     "retry_after": null,
+     "body": "",
+     "spacing_s": 12.0
+    },
+    {
+     "t": "2026-12-26T16:20:19Z",
+     "kind": "wait",
+     "what": "Bengaluru Central City Corporation: details",
+     "wait_s": 120.0,
+     "attempt": 2,
+     "retry_after": null
+    },
+    {
+     "t": "2026-12-26T16:22:20Z",
+     "kind": "recovered",
+     "what": "Bengaluru Central City Corporation: details",
+     "waited_s": 180,
+     "attempts": 2
+    },
+    {
+     "t": "2026-12-26T16:23:13Z",
+     "kind": "503",
+     "since_prev_s": 174.6,
+     "requests_since_prev": 5,
+     "pace_gap_s": 12.68,
+     "headers": {
+      "server": "istio-envoy"
+     },
+     "retry_after": null,
+     "body": "",
+     "spacing_s": 12.0
+    },
+    {
+     "t": "2026-12-26T16:24:53Z",
+     "kind": "503",
+     "since_prev_s": 99.7,
+     "requests_since_prev": 6,
+     "pace_gap_s": 12.18,
+     "headers": {
+      "server": "istio-envoy"
+     },
+     "retry_after": null,
+     "body": "",
+     "spacing_s": 12.0
+    },
+    {
+     "t": "2026-12-26T16:24:56Z",
+     "kind": "503",
+     "since_prev_s": 3.0,
+     "requests_since_prev": 1,
+     "pace_gap_s": 12.18,
+     "headers": {
+      "server": "istio-envoy"
+     },
+     "retry_after": null,
+     "body": "",
+     "spacing_s": 12.0
+    },
+    {
+     "t": "2026-12-26T16:25:37Z",
+     "kind": "503",
+     "since_prev_s": 41.1,
+     "requests_since_prev": 3,
+     "pace_gap_s": 12.09,
+     "headers": {
+      "server": "istio-envoy"
+     },
+     "retry_after": null,
+     "body": "",
+     "spacing_s": 12.0
+    },
+    {
+     "t": "2026-12-26T16:25:48Z",
+     "kind": "503",
+     "since_prev_s": 10.8,
+     "requests_since_prev": 1,
+     "pace_gap_s": 12.31,
+     "headers": {
+      "server": "istio-envoy"
+     },
+     "retry_after": null,
+     "body": "",
+     "spacing_s": 12.0
+    },
+    {
+     "t": "2026-12-26T16:26:03Z",
+     "kind": "503",
+     "since_prev_s": 15.0,
+     "requests_since_prev": 1,
+     "pace_gap_s": 13.0,
+     "headers": {
+      "server": "istio-envoy"
+     },
+     "retry_after": null,
+     "body": "",
+     "spacing_s": 12.0
+    },
+    {
+     "t": "2026-12-26T16:26:03Z",
+     "kind": "wait",
+     "what": "Bengaluru Water Supply And Sewerage Board: details",
+     "wait_s": 60.0,
+     "attempt": 1,
+     "retry_after": null
+    },
+    {
+     "t": "2026-12-26T16:27:13Z",
+     "kind": "503",
+     "since_prev_s": 69.8,
+     "requests_since_prev": 1,
+     "pace_gap_s": 13.0,
+     "headers": {
+      "server": "istio-envoy"
+     },
+     "retry_after": null,
+     "body": "",
+     "spacing_s": 12.0
+    },
+    {
+     "t": "2026-12-26T16:27:18Z",
+     "kind": "recovered",
+     "what": "Bengaluru Water Supply And Sewerage Board: details",
+     "waited_s": 60,
+     "attempts": 1
+    },
+    {
+     "t": "2026-12-26T16:27:54Z",
+     "kind": "503",
+     "since_prev_s": 41.1,
+     "requests_since_prev": 3,
+     "pace_gap_s": 12.68,
+     "headers": {
+      "server": "istio-envoy"
+     },
+     "retry_after": null,
+     "body": "",
+     "spacing_s": 12.0
+    },
+    {
+     "t": "2026-12-26T16:28:06Z",
+     "kind": "503",
+     "since_prev_s": 12.0,
+     "requests_since_prev": 1,
+     "pace_gap_s": 12.54,
+     "headers": {
+      "server": "istio-envoy"
+     },
+     "retry_after": null,
+     "body": "",
+     "spacing_s": 12.0
+    },
+    {
+     "t": "2026-12-26T16:29:06Z",
+     "kind": "503",
+     "since_prev_s": 60.0,
+     "requests_since_prev": 5,
+     "pace_gap_s": 12.18,
+     "headers": {
+      "server": "istio-envoy"
+     },
+     "retry_after": null,
+     "body": "",
+     "spacing_s": 12.0
+    },
+    {
+     "t": "2026-12-26T16:29:42Z",
+     "kind": "503",
+     "since_prev_s": 36.0,
+     "requests_since_prev": 3,
+     "pace_gap_s": 12.09,
+     "headers": {
+      "server": "istio-envoy"
+     },
+     "retry_after": null,
+     "body": "",
+     "spacing_s": 12.0
+    },
+    {
+     "t": "2026-12-26T16:30:06Z",
+     "kind": "503",
+     "since_prev_s": 24.0,
+     "requests_since_prev": 2,
+     "pace_gap_s": 12.06,
+     "headers": {
+      "server": "istio-envoy"
+     },
+     "retry_after": null,
+     "body": "",
+     "spacing_s": 12.0
+    },
+    {
+     "t": "2026-12-26T16:30:18Z",
+     "kind": "503",
+     "since_prev_s": 12.0,
+     "requests_since_prev": 1,
+     "pace_gap_s": 12.05,
+     "headers": {
+      "server": "istio-envoy"
+     },
+     "retry_after": null,
+     "body": "",
+     "spacing_s": 12.0
+    },
+    {
+     "t": "2026-12-26T16:30:18Z",
+     "kind": "wait",
+     "what": "Bengaluru West City Corporation: details",
+     "wait_s": 60.0,
+     "attempt": 1,
+     "retry_after": null
+    },
+    {
+     "t": "2026-12-26T16:31:55Z",
+     "kind": "503",
+     "since_prev_s": 96.8,
+     "requests_since_prev": 4,
+     "pace_gap_s": 12.03,
+     "headers": {
+      "server": "istio-envoy"
+     },
+     "retry_after": null,
+     "body": "",
+     "spacing_s": 12.0
+    },
+    {
+     "t": "2026-12-26T16:32:07Z",
+     "kind": "503",
+     "since_prev_s": 12.0,
+     "requests_since_prev": 1,
+     "pace_gap_s": 12.02,
+     "headers": {
+      "server": "istio-envoy"
+     },
+     "retry_after": null,
+     "body": "",
+     "spacing_s": 12.0
+    },
+    {
+     "t": "2026-12-26T16:32:31Z",
+     "kind": "503",
+     "since_prev_s": 24.0,
+     "requests_since_prev": 2,
+     "pace_gap_s": 12.01,
+     "headers": {
+      "server": "istio-envoy"
+     },
+     "retry_after": null,
+     "body": "",
+     "spacing_s": 12.0
+    },
+    {
+     "t": "2026-12-26T16:32:43Z",
+     "kind": "503",
+     "since_prev_s": 12.0,
+     "requests_since_prev": 1,
+     "pace_gap_s": 12.01,
+     "headers": {
+      "server": "istio-envoy"
+     },
+     "retry_after": null,
+     "body": "",
+     "spacing_s": 12.0
+    },
+    {
+     "t": "2026-12-26T16:33:19Z",
+     "kind": "503",
+     "since_prev_s": 36.0,
+     "requests_since_prev": 3,
+     "pace_gap_s": 12.01,
+     "headers": {
+      "server": "istio-envoy"
+     },
+     "retry_after": null,
+     "body": "",
+     "spacing_s": 12.0
+    },
+    {
+     "t": "2026-12-26T16:33:19Z",
+     "kind": "wait",
+     "what": "Bengaluru West City Corporation: details",
+     "wait_s": 120.0,
+     "attempt": 2,
+     "retry_after": null
+    },
+    {
+     "t": "2026-12-26T16:36:31Z",
+     "kind": "503",
+     "since_prev_s": 192.6,
+     "requests_since_prev": 7,
+     "pace_gap_s": 12.0,
+     "headers": {
+      "server": "istio-envoy"
+     },
+     "retry_after": null,
+     "body": "",
+     "spacing_s": 12.0
+    },
+    {
+     "t": "2026-12-26T16:37:19Z",
+     "kind": "503",
+     "since_prev_s": 48.0,
+     "requests_since_prev": 4,
+     "pace_gap_s": 12.0,
+     "headers": {
+      "server": "istio-envoy"
+     },
+     "retry_after": null,
+     "body": "",
+     "spacing_s": 12.0
+    },
+    {
+     "t": "2026-12-26T16:38:19Z",
+     "kind": "503",
+     "since_prev_s": 60.0,
+     "requests_since_prev": 5,
+     "pace_gap_s": 12.0,
+     "headers": {
+      "server": "istio-envoy"
+     },
+     "retry_after": null,
+     "body": "",
+     "spacing_s": 12.0
+    },
+    {
+     "t": "2026-12-26T16:38:31Z",
+     "kind": "503",
+     "since_prev_s": 12.0,
+     "requests_since_prev": 1,
+     "pace_gap_s": 12.0,
+     "headers": {
+      "server": "istio-envoy"
+     },
+     "retry_after": null,
+     "body": "",
+     "spacing_s": 12.0
+    },
+    {
+     "t": "2026-12-26T16:38:43Z",
+     "kind": "503",
+     "since_prev_s": 12.0,
+     "requests_since_prev": 1,
+     "pace_gap_s": 12.0,
+     "headers": {
+      "server": "istio-envoy"
+     },
+     "retry_after": null,
+     "body": "",
+     "spacing_s": 12.0
+    },
+    {
+     "t": "2026-12-26T16:38:55Z",
+     "kind": "503",
+     "since_prev_s": 12.0,
+     "requests_since_prev": 1,
+     "pace_gap_s": 12.0,
+     "headers": {
+      "server": "istio-envoy"
+     },
+     "retry_after": null,
+     "body": "",
+     "spacing_s": 12.0
+    },
+    {
+     "t": "2026-12-26T16:40:30Z",
+     "kind": "503",
+     "since_prev_s": 94.5,
+     "requests_since_prev": 8,
+     "pace_gap_s": 12.0,
+     "headers": {
+      "server": "istio-envoy"
+     },
+     "retry_after": null,
+     "body": "",
+     "spacing_s": 12.0
+    },
+    {
+     "t": "2026-12-26T16:40:36Z",
+     "kind": "recovered",
+     "what": "Bengaluru West City Corporation: details",
+     "waited_s": 180,
+     "attempts": 2
+    },
+    {
+     "t": "2026-12-26T16:41:11Z",
+     "kind": "503",
+     "since_prev_s": 41.0,
+     "requests_since_prev": 3,
+     "pace_gap_s": 12.36,
+     "headers": {
+      "server": "istio-envoy"
+     },
+     "retry_after": null,
+     "body": "",
+     "spacing_s": 12.0
+    },
+    {
+     "t": "2026-12-26T16:41:47Z",
+     "kind": "503",
+     "since_prev_s": 36.0,
+     "requests_since_prev": 3,
+     "pace_gap_s": 12.19,
+     "headers": {
+      "server": "istio-envoy"
+     },
+     "retry_after": null,
+     "body": "",
+     "spacing_s": 12.0
+    },
+    {
+     "t": "2026-12-26T16:42:49Z",
+     "kind": "503",
+     "since_prev_s": 62.2,
+     "requests_since_prev": 6,
+     "pace_gap_s": 12.09,
+     "headers": {
+      "server": "istio-envoy"
+     },
+     "retry_after": null,
+     "body": "",
+     "spacing_s": 12.0
+    },
+    {
+     "t": "2026-12-26T16:43:27Z",
+     "kind": "503",
+     "since_prev_s": 38.3,
+     "requests_since_prev": 1,
+     "pace_gap_s": 12.07,
+     "headers": {
+      "server": "istio-envoy"
+     },
+     "retry_after": null,
+     "body": "",
+     "spacing_s": 12.0
+    },
+    {
+     "t": "2026-12-26T16:44:01Z",
+     "kind": "503",
+     "since_prev_s": 34.0,
+     "requests_since_prev": 2,
+     "pace_gap_s": 12.04,
+     "headers": {
+      "server": "istio-envoy"
+     },
+     "retry_after": null,
+     "body": "",
+     "spacing_s": 12.0
+    },
+    {
+     "t": "2026-12-26T16:45:13Z",
+     "kind": "503",
+     "since_prev_s": 72.0,
+     "requests_since_prev": 6,
+     "pace_gap_s": 12.01,
+     "headers": {
+      "server": "istio-envoy"
+     },
+     "retry_after": null,
+     "body": "",
+     "spacing_s": 12.0
+    },
+    {
+     "t": "2026-12-26T16:45:25Z",
+     "kind": "503",
+     "since_prev_s": 12.0,
+     "requests_since_prev": 1,
+     "pace_gap_s": 12.01,
+     "headers": {
+      "server": "istio-envoy"
+     },
+     "retry_after": null,
+     "body": "",
+     "spacing_s": 12.0
+    },
+    {
+     "t": "2026-12-26T16:45:30Z",
+     "kind": "503",
+     "since_prev_s": 4.8,
+     "requests_since_prev": 1,
+     "pace_gap_s": 12.01,
+     "headers": {
+      "server": "istio-envoy"
+     },
+     "retry_after": null,
+     "body": "",
+     "spacing_s": 12.0
+    },
+    {
+     "t": "2026-12-26T16:46:25Z",
+     "kind": "503",
+     "since_prev_s": 55.2,
+     "requests_since_prev": 4,
+     "pace_gap_s": 12.0,
+     "headers": {
+      "server": "istio-envoy"
+     },
+     "retry_after": null,
+     "body": "",
+     "spacing_s": 12.0
+    },
+    {
+     "t": "2026-12-26T16:47:37Z",
+     "kind": "503",
+     "since_prev_s": 72.0,
+     "requests_since_prev": 6,
+     "pace_gap_s": 12.0,
+     "headers": {
+      "server": "istio-envoy"
+     },
+     "retry_after": null,
+     "body": "",
+     "spacing_s": 12.0
+    },
+    {
+     "t": "2026-12-26T16:48:22Z",
+     "kind": "503",
+     "since_prev_s": 44.7,
+     "requests_since_prev": 4,
+     "pace_gap_s": 12.0,
+     "headers": {
+      "server": "istio-envoy"
+     },
+     "retry_after": null,
+     "body": "",
+     "spacing_s": 12.0
+    },
+    {
+     "t": "2026-12-26T16:48:29Z",
+     "kind": "503",
+     "since_prev_s": 7.1,
+     "requests_since_prev": 1,
+     "pace_gap_s": 12.35,
+     "headers": {
+      "server": "istio-envoy"
+     },
+     "retry_after": null,
+     "body": "",
+     "spacing_s": 12.0
+    },
+    {
+     "t": "2026-12-26T16:49:15Z",
+     "kind": "503",
+     "since_prev_s": 46.0,
+     "requests_since_prev": 3,
+     "pace_gap_s": 12.16,
+     "headers": {
+      "server": "istio-envoy"
+     },
+     "retry_after": null,
+     "body": "",
+     "spacing_s": 12.0
+    },
+    {
+     "t": "2026-12-26T16:49:20Z",
+     "kind": "503",
+     "since_prev_s": 4.4,
+     "requests_since_prev": 1,
+     "pace_gap_s": 12.16,
+     "headers": {
+      "server": "istio-envoy"
+     },
+     "retry_after": null,
+     "body": "",
+     "spacing_s": 12.0
+    },
+    {
+     "t": "2026-12-26T16:50:03Z",
+     "kind": "503",
+     "since_prev_s": 43.6,
+     "requests_since_prev": 3,
+     "pace_gap_s": 12.06,
+     "headers": {
+      "server": "istio-envoy"
+     },
+     "retry_after": null,
+     "body": "",
+     "spacing_s": 12.0
+    },
+    {
+     "t": "2026-12-26T16:50:39Z",
+     "kind": "503",
+     "since_prev_s": 36.0,
+     "requests_since_prev": 3,
+     "pace_gap_s": 12.03,
+     "headers": {
+      "server": "istio-envoy"
+     },
+     "retry_after": null,
+     "body": "",
+     "spacing_s": 12.0
+    },
+    {
+     "t": "2026-12-26T16:50:59Z",
+     "kind": "503",
+     "since_prev_s": 20.0,
+     "requests_since_prev": 2,
+     "pace_gap_s": 12.03,
+     "headers": {
+      "server": "istio-envoy"
+     },
+     "retry_after": null,
+     "body": "",
+     "spacing_s": 12.0
+    },
+    {
+     "t": "2026-12-26T16:50:59Z",
+     "kind": "wait",
+     "what": "Department of Medical Education: details",
+     "wait_s": 60.0,
+     "attempt": 1,
+     "retry_after": null
+    },
+    {
+     "t": "2026-12-26T16:52:00Z",
+     "kind": "recovered",
+     "what": "Department of Medical Education: details",
+     "waited_s": 60,
+     "attempts": 1
+    },
+    {
+     "t": "2026-12-26T16:53:00Z",
+     "kind": "503",
+     "since_prev_s": 120.2,
+     "requests_since_prev": 5,
+     "pace_gap_s": 12.01,
+     "headers": {
+      "server": "istio-envoy"
+     },
+     "retry_after": null,
+     "body": "",
+     "spacing_s": 12.0
+    },
+    {
+     "t": "2026-12-26T16:53:03Z",
+     "kind": "503",
+     "since_prev_s": 3.2,
+     "requests_since_prev": 1,
+     "pace_gap_s": 12.01,
+     "headers": {
+      "server": "istio-envoy"
+     },
+     "retry_after": null,
+     "body": "",
+     "spacing_s": 12.0
+    },
+    {
+     "t": "2026-12-26T16:53:35Z",
+     "kind": "503",
+     "since_prev_s": 32.8,
+     "requests_since_prev": 2,
+     "pace_gap_s": 12.01,
+     "headers": {
+      "server": "istio-envoy"
+     },
+     "retry_after": null,
+     "body": "",
+     "spacing_s": 12.0
+    },
+    {
+     "t": "2026-12-26T16:53:59Z",
+     "kind": "503",
+     "since_prev_s": 24.0,
+     "requests_since_prev": 2,
+     "pace_gap_s": 12.0,
+     "headers": {
+      "server": "istio-envoy"
+     },
+     "retry_after": null,
+     "body": "",
+     "spacing_s": 12.0
+    },
+    {
+     "t": "2026-12-26T16:55:36Z",
+     "kind": "503",
+     "since_prev_s": 96.0,
+     "requests_since_prev": 8,
+     "pace_gap_s": 12.0,
+     "headers": {
+      "server": "istio-envoy"
+     },
+     "retry_after": null,
+     "body": "",
+     "spacing_s": 12.0
+    },
+    {
+     "t": "2026-12-26T16:55:40Z",
+     "kind": "503",
+     "since_prev_s": 4.2,
+     "requests_since_prev": 1,
+     "pace_gap_s": 12.0,
+     "headers": {
+      "server": "istio-envoy"
+     },
+     "retry_after": null,
+     "body": "",
+     "spacing_s": 12.0
+    },
+    {
+     "t": "2026-12-26T16:56:12Z",
+     "kind": "503",
+     "since_prev_s": 31.8,
+     "requests_since_prev": 2,
+     "pace_gap_s": 12.0,
+     "headers": {
+      "server": "istio-envoy"
+     },
+     "retry_after": null,
+     "body": "",
+     "spacing_s": 12.0
+    },
+    {
+     "t": "2026-12-26T16:56:13Z",
+     "kind": "503",
+     "since_prev_s": 1.6,
+     "requests_since_prev": 1,
+     "pace_gap_s": 12.0,
+     "headers": {
+      "server": "istio-envoy"
+     },
+     "retry_after": null,
+     "body": "",
+     "spacing_s": 12.0
+    },
+    {
+     "t": "2026-12-26T16:57:48Z",
+     "kind": "503",
+     "since_prev_s": 94.4,
+     "requests_since_prev": 7,
+     "pace_gap_s": 12.0,
+     "headers": {
+      "server": "istio-envoy"
+     },
+     "retry_after": null,
+     "body": "",
+     "spacing_s": 12.0
+    },
+    {
+     "t": "2026-12-26T16:58:36Z",
+     "kind": "503",
+     "since_prev_s": 48.0,
+     "requests_since_prev": 4,
+     "pace_gap_s": 12.0,
+     "headers": {
+      "server": "istio-envoy"
+     },
+     "retry_after": null,
+     "body": "",
+     "spacing_s": 12.0
+    },
+    {
+     "t": "2026-12-26T16:58:48Z",
+     "kind": "503",
+     "since_prev_s": 12.0,
+     "requests_since_prev": 1,
+     "pace_gap_s": 12.0,
+     "headers": {
+      "server": "istio-envoy"
+     },
+     "retry_after": null,
+     "body": "",
+     "spacing_s": 12.0
+    },
+    {
+     "t": "2026-12-26T16:58:52Z",
+     "kind": "503",
+     "since_prev_s": 4.9,
+     "requests_since_prev": 1,
+     "pace_gap_s": 12.0,
+     "headers": {
+      "server": "istio-envoy"
+     },
+     "retry_after": null,
+     "body": "",
+     "spacing_s": 12.0
+    },
+    {
+     "t": "2026-12-26T16:59:50Z",
+     "kind": "503",
+     "since_prev_s": 57.1,
+     "requests_since_prev": 4,
+     "pace_gap_s": 12.0,
+     "headers": {
+      "server": "istio-envoy"
+     },
+     "retry_after": null,
+     "body": "",
+     "spacing_s": 12.0
+    },
+    {
+     "t": "2026-12-26T17:00:00Z",
+     "kind": "503",
+     "since_prev_s": 10.0,
+     "requests_since_prev": 1,
+     "pace_gap_s": 12.01,
+     "headers": {
+      "server": "istio-envoy"
+     },
+     "retry_after": null,
+     "body": "",
+     "spacing_s": 12.0
+    },
+    {
+     "t": "2026-12-26T17:00:48Z",
+     "kind": "503",
+     "since_prev_s": 48.0,
+     "requests_since_prev": 4,
+     "pace_gap_s": 12.0,
+     "headers": {
+      "server": "istio-envoy"
+     },
+     "retry_after": null,
+     "body": "",
+     "spacing_s": 12.0
+    },
+    {
+     "t": "2026-12-26T17:02:00Z",
+     "kind": "503",
+     "since_prev_s": 72.0,
+     "requests_since_prev": 5,
+     "pace_gap_s": 12.0,
+     "headers": {
+      "server": "istio-envoy"
+     },
+     "retry_after": null,
+     "body": "",
+     "spacing_s": 12.0
+    },
+    {
+     "t": "2026-12-26T17:03:24Z",
+     "kind": "503",
+     "since_prev_s": 84.0,
+     "requests_since_prev": 7,
+     "pace_gap_s": 12.0,
+     "headers": {
+      "server": "istio-envoy"
+     },
+     "retry_after": null,
+     "body": "",
+     "spacing_s": 12.0
+    },
+    {
+     "t": "2026-12-26T17:03:48Z",
+     "kind": "503",
+     "since_prev_s": 24.0,
+     "requests_since_prev": 2,
+     "pace_gap_s": 12.0,
+     "headers": {
+      "server": "istio-envoy"
+     },
+     "retry_after": null,
+     "body": "",
+     "spacing_s": 12.0
+    },
+    {
+     "t": "2026-12-26T17:04:48Z",
+     "kind": "503",
+     "since_prev_s": 60.0,
+     "requests_since_prev": 5,
+     "pace_gap_s": 12.0,
+     "headers": {
+      "server": "istio-envoy"
+     },
+     "retry_after": null,
+     "body": "",
+     "spacing_s": 12.0
+    },
+    {
+     "t": "2026-12-26T17:05:12Z",
+     "kind": "503",
+     "since_prev_s": 24.0,
+     "requests_since_prev": 2,
+     "pace_gap_s": 12.0,
+     "headers": {
+      "server": "istio-envoy"
+     },
+     "retry_after": null,
+     "body": "",
+     "spacing_s": 12.0
+    },
+    {
+     "t": "2026-12-26T17:05:24Z",
+     "kind": "503",
+     "since_prev_s": 12.0,
+     "requests_since_prev": 1,
+     "pace_gap_s": 12.0,
+     "headers": {
+      "server": "istio-envoy"
+     },
+     "retry_after": null,
+     "body": "",
+     "spacing_s": 12.0
+    },
+    {
+     "t": "2026-12-26T17:05:29Z",
+     "kind": "503",
+     "since_prev_s": 5.3,
+     "requests_since_prev": 1,
+     "pace_gap_s": 12.0,
+     "headers": {
+      "server": "istio-envoy"
+     },
+     "retry_after": null,
+     "body": "",
+     "spacing_s": 12.0
+    },
+    {
+     "t": "2026-12-26T17:07:48Z",
+     "kind": "503",
+     "since_prev_s": 138.7,
+     "requests_since_prev": 11,
+     "pace_gap_s": 12.0,
+     "headers": {
+      "server": "istio-envoy"
+     },
+     "retry_after": null,
+     "body": "",
+     "spacing_s": 12.0
+    },
+    {
+     "t": "2026-12-26T17:08:12Z",
+     "kind": "503",
+     "since_prev_s": 24.0,
+     "requests_since_prev": 2,
+     "pace_gap_s": 12.0,
+     "headers": {
+      "server": "istio-envoy"
+     },
+     "retry_after": null,
+     "body": "",
+     "spacing_s": 12.0
+    },
+    {
+     "t": "2026-12-26T17:08:36Z",
+     "kind": "503",
+     "since_prev_s": 24.0,
+     "requests_since_prev": 2,
+     "pace_gap_s": 12.0,
+     "headers": {
+      "server": "istio-envoy"
+     },
+     "retry_after": null,
+     "body": "",
+     "spacing_s": 12.0
+    },
+    {
+     "t": "2026-12-26T17:10:00Z",
+     "kind": "503",
+     "since_prev_s": 84.0,
+     "requests_since_prev": 7,
+     "pace_gap_s": 12.0,
+     "headers": {
+      "server": "istio-envoy"
+     },
+     "retry_after": null,
+     "body": "",
+     "spacing_s": 12.0
+    },
+    {
+     "t": "2026-12-26T17:10:12Z",
+     "kind": "503",
+     "since_prev_s": 12.0,
+     "requests_since_prev": 1,
+     "pace_gap_s": 12.0,
+     "headers": {
+      "server": "istio-envoy"
+     },
+     "retry_after": null,
+     "body": "",
+     "spacing_s": 12.0
+    },
+    {
+     "t": "2026-12-26T17:11:24Z",
+     "kind": "503",
+     "since_prev_s": 72.0,
+     "requests_since_prev": 6,
+     "pace_gap_s": 12.0,
+     "headers": {
+      "server": "istio-envoy"
+     },
+     "retry_after": null,
+     "body": "",
+     "spacing_s": 12.0
+    },
+    {
+     "t": "2026-12-26T17:11:36Z",
+     "kind": "503",
+     "since_prev_s": 12.0,
+     "requests_since_prev": 1,
+     "pace_gap_s": 12.0,
+     "headers": {
+      "server": "istio-envoy"
+     },
+     "retry_after": null,
+     "body": "",
+     "spacing_s": 12.0
+    },
+    {
+     "t": "2026-12-26T17:12:48Z",
+     "kind": "503",
+     "since_prev_s": 72.0,
+     "requests_since_prev": 6,
+     "pace_gap_s": 12.0,
+     "headers": {
+      "server": "istio-envoy"
+     },
+     "retry_after": null,
+     "body": "",
+     "spacing_s": 12.0
+    },
+    {
+     "t": "2026-12-26T17:13:24Z",
+     "kind": "503",
+     "since_prev_s": 36.0,
+     "requests_since_prev": 3,
+     "pace_gap_s": 12.0,
+     "headers": {
+      "server": "istio-envoy"
+     },
+     "retry_after": null,
+     "body": "",
+     "spacing_s": 12.0
+    },
+    {
+     "t": "2026-12-26T17:13:36Z",
+     "kind": "503",
+     "since_prev_s": 12.0,
+     "requests_since_prev": 1,
+     "pace_gap_s": 12.0,
+     "headers": {
+      "server": "istio-envoy"
+     },
+     "retry_after": null,
+     "body": "",
+     "spacing_s": 12.0
+    },
+    {
+     "t": "2026-12-26T17:14:00Z",
+     "kind": "503",
+     "since_prev_s": 24.0,
+     "requests_since_prev": 2,
+     "pace_gap_s": 12.0,
+     "headers": {
+      "server": "istio-envoy"
+     },
+     "retry_after": null,
+     "body": "",
+     "spacing_s": 12.0
+    },
+    {
+     "t": "2026-12-26T17:15:00Z",
+     "kind": "503",
+     "since_prev_s": 60.0,
+     "requests_since_prev": 5,
+     "pace_gap_s": 12.0,
+     "headers": {
+      "server": "istio-envoy"
+     },
+     "retry_after": null,
+     "body": "",
+     "spacing_s": 12.0
+    },
+    {
+     "t": "2026-12-26T17:16:12Z",
+     "kind": "503",
+     "since_prev_s": 72.0,
+     "requests_since_prev": 5,
+     "pace_gap_s": 12.0,
+     "headers": {
+      "server": "istio-envoy"
+     },
+     "retry_after": null,
+     "body": "",
+     "spacing_s": 12.0
+    },
+    {
+     "t": "2026-12-26T17:16:58Z",
+     "kind": "503",
+     "since_prev_s": 46.5,
+     "requests_since_prev": 4,
+     "pace_gap_s": 12.0,
+     "headers": {
+      "server": "istio-envoy"
+     },
+     "retry_after": null,
+     "body": "",
+     "spacing_s": 12.0
+    },
+    {
+     "t": "2026-12-26T17:18:27Z",
+     "kind": "503",
+     "since_prev_s": 89.0,
+     "requests_since_prev": 7,
+     "pace_gap_s": 12.15,
+     "headers": {
+      "server": "istio-envoy"
+     },
+     "retry_after": null,
+     "body": "",
+     "spacing_s": 12.0
+    },
+    {
+     "t": "2026-12-26T17:18:51Z",
+     "kind": "503",
+     "since_prev_s": 24.0,
+     "requests_since_prev": 2,
+     "pace_gap_s": 12.1,
+     "headers": {
+      "server": "istio-envoy"
+     },
+     "retry_after": null,
+     "body": "",
+     "spacing_s": 12.0
+    },
+    {
+     "t": "2026-12-26T17:18:55Z",
+     "kind": "503",
+     "since_prev_s": 3.5,
+     "requests_since_prev": 1,
+     "pace_gap_s": 12.1,
+     "headers": {
+      "server": "istio-envoy"
+     },
+     "retry_after": null,
+     "body": "",
+     "spacing_s": 12.0
+    },
+    {
+     "t": "2026-12-26T17:19:46Z",
+     "kind": "503",
+     "since_prev_s": 51.5,
+     "requests_since_prev": 4,
+     "pace_gap_s": 12.04,
+     "headers": {
+      "server": "istio-envoy"
+     },
+     "retry_after": null,
+     "body": "",
+     "spacing_s": 12.0
+    },
+    {
+     "t": "2026-12-26T17:20:39Z",
+     "kind": "503",
+     "since_prev_s": 53.1,
+     "requests_since_prev": 4,
+     "pace_gap_s": 12.01,
+     "headers": {
+      "server": "istio-envoy"
+     },
+     "retry_after": null,
+     "body": "",
+     "spacing_s": 12.0
+    },
+    {
+     "t": "2026-12-26T17:22:08Z",
+     "kind": "503",
+     "since_prev_s": 88.7,
+     "requests_since_prev": 8,
+     "pace_gap_s": 12.0,
+     "headers": {
+      "server": "istio-envoy"
+     },
+     "retry_after": null,
+     "body": "",
+     "spacing_s": 12.0
+    },
+    {
+     "t": "2026-12-26T17:22:25Z",
+     "kind": "503",
+     "since_prev_s": 16.6,
+     "requests_since_prev": 1,
+     "pace_gap_s": 12.0,
+     "headers": {
+      "server": "istio-envoy"
+     },
+     "retry_after": null,
+     "body": "",
+     "spacing_s": 12.0
+    },
+    {
+     "t": "2026-12-26T17:22:59Z",
+     "kind": "503",
+     "since_prev_s": 34.0,
+     "requests_since_prev": 2,
+     "pace_gap_s": 12.94,
+     "headers": {
+      "server": "istio-envoy"
+     },
+     "retry_after": null,
+     "body": "",
+     "spacing_s": 12.0
+    },
+    {
+     "t": "2026-12-26T17:23:11Z",
+     "kind": "503",
+     "since_prev_s": 12.0,
+     "requests_since_prev": 1,
+     "pace_gap_s": 12.75,
+     "headers": {
+      "server": "istio-envoy"
+     },
+     "retry_after": null,
+     "body": "",
+     "spacing_s": 12.0
+    },
+    {
+     "t": "2026-12-26T17:23:59Z",
+     "kind": "503",
+     "since_prev_s": 48.0,
+     "requests_since_prev": 4,
+     "pace_gap_s": 12.31,
+     "headers": {
+      "server": "istio-envoy"
+     },
+     "retry_after": null,
+     "body": "",
+     "spacing_s": 12.0
+    },
+    {
+     "t": "2026-12-26T17:25:23Z",
+     "kind": "503",
+     "since_prev_s": 84.0,
+     "requests_since_prev": 7,
+     "pace_gap_s": 12.07,
+     "headers": {
+      "server": "istio-envoy"
+     },
+     "retry_after": null,
+     "body": "",
+     "spacing_s": 12.0
+    },
+    {
+     "t": "2026-12-26T17:25:47Z",
+     "kind": "503",
+     "since_prev_s": 24.0,
+     "requests_since_prev": 2,
+     "pace_gap_s": 12.04,
+     "headers": {
+      "server": "istio-envoy"
+     },
+     "retry_after": null,
+     "body": "",
+     "spacing_s": 12.0
+    },
+    {
+     "t": "2026-12-26T17:26:53Z",
+     "kind": "503",
+     "since_prev_s": 66.7,
+     "requests_since_prev": 6,
+     "pace_gap_s": 12.01,
+     "headers": {
+      "server": "istio-envoy"
+     },
+     "retry_after": null,
+     "body": "",
+     "spacing_s": 12.0
+    },
+    {
+     "t": "2026-12-26T17:27:23Z",
+     "kind": "503",
+     "since_prev_s": 29.3,
+     "requests_since_prev": 2,
+     "pace_gap_s": 12.01,
+     "headers": {
+      "server": "istio-envoy"
+     },
+     "retry_after": null,
+     "body": "",
+     "spacing_s": 12.0
+    },
+    {
+     "t": "2026-12-26T17:27:47Z",
+     "kind": "503",
+     "since_prev_s": 24.0,
+     "requests_since_prev": 2,
+     "pace_gap_s": 12.01,
+     "headers": {
+      "server": "istio-envoy"
+     },
+     "retry_after": null,
+     "body": "",
+     "spacing_s": 12.0
+    },
+    {
+     "t": "2026-12-26T17:28:11Z",
+     "kind": "503",
+     "since_prev_s": 24.0,
+     "requests_since_prev": 2,
+     "pace_gap_s": 12.0,
+     "headers": {
+      "server": "istio-envoy"
+     },
+     "retry_after": null,
+     "body": "",
+     "spacing_s": 12.0
+    },
+    {
+     "t": "2026-12-26T17:28:59Z",
+     "kind": "503",
+     "since_prev_s": 48.0,
+     "requests_since_prev": 4,
+     "pace_gap_s": 12.0,
+     "headers": {
+      "server": "istio-envoy"
+     },
+     "retry_after": null,
+     "body": "",
+     "spacing_s": 12.0
+    },
+    {
+     "t": "2026-12-26T17:29:23Z",
+     "kind": "503",
+     "since_prev_s": 24.0,
+     "requests_since_prev": 2,
+     "pace_gap_s": 12.0,
+     "headers": {
+      "server": "istio-envoy"
+     },
+     "retry_after": null,
+     "body": "",
+     "spacing_s": 12.0
+    },
+    {
+     "t": "2026-12-26T17:30:11Z",
+     "kind": "503",
+     "since_prev_s": 48.0,
+     "requests_since_prev": 4,
+     "pace_gap_s": 12.0,
+     "headers": {
+      "server": "istio-envoy"
+     },
+     "retry_after": null,
+     "body": "",
+     "spacing_s": 12.0
+    },
+    {
+     "t": "2026-12-26T17:30:35Z",
+     "kind": "503",
+     "since_prev_s": 24.0,
+     "requests_since_prev": 2,
+     "pace_gap_s": 12.0,
+     "headers": {
+      "server": "istio-envoy"
+     },
+     "retry_after": null,
+     "body": "",
+     "spacing_s": 12.0
+    },
+    {
+     "t": "2026-12-26T17:31:47Z",
+     "kind": "503",
+     "since_prev_s": 72.0,
+     "requests_since_prev": 6,
+     "pace_gap_s": 12.0,
+     "headers": {
+      "server": "istio-envoy"
+     },
+     "retry_after": null,
+     "body": "",
+     "spacing_s": 12.0
+    },
+    {
+     "t": "2026-12-26T17:32:11Z",
+     "kind": "503",
+     "since_prev_s": 24.0,
+     "requests_since_prev": 2,
+     "pace_gap_s": 12.0,
+     "headers": {
+      "server": "istio-envoy"
+     },
+     "retry_after": null,
+     "body": "",
+     "spacing_s": 12.0
+    },
+    {
+     "t": "2026-12-26T17:32:35Z",
+     "kind": "503",
+     "since_prev_s": 24.0,
+     "requests_since_prev": 2,
+     "pace_gap_s": 12.0,
+     "headers": {
+      "server": "istio-envoy"
+     },
+     "retry_after": null,
+     "body": "",
+     "spacing_s": 12.0
+    },
+    {
+     "t": "2026-12-26T17:32:59Z",
+     "kind": "503",
+     "since_prev_s": 24.0,
+     "requests_since_prev": 2,
+     "pace_gap_s": 12.0,
+     "headers": {
+      "server": "istio-envoy"
+     },
+     "retry_after": null,
+     "body": "",
+     "spacing_s": 12.0
+    },
+    {
+     "t": "2026-12-26T17:33:40Z",
+     "kind": "503",
+     "since_prev_s": 41.5,
+     "requests_since_prev": 3,
+     "pace_gap_s": 12.0,
+     "headers": {
+      "server": "istio-envoy"
+     },
+     "retry_after": null,
+     "body": "",
+     "spacing_s": 12.0
+    },
+    {
+     "t": "2026-12-26T17:34:35Z",
+     "kind": "503",
+     "since_prev_s": 54.5,
+     "requests_since_prev": 4,
+     "pace_gap_s": 12.0,
+     "headers": {
+      "server": "istio-envoy"
+     },
+     "retry_after": null,
+     "body": "",
+     "spacing_s": 12.0
+    },
+    {
+     "t": "2026-12-26T17:34:47Z",
+     "kind": "503",
+     "since_prev_s": 12.0,
+     "requests_since_prev": 1,
+     "pace_gap_s": 12.0,
+     "headers": {
+      "server": "istio-envoy"
+     },
+     "retry_after": null,
+     "body": "",
+     "spacing_s": 12.0
+    },
+    {
+     "t": "2026-12-26T17:35:47Z",
+     "kind": "503",
+     "since_prev_s": 60.0,
+     "requests_since_prev": 5,
+     "pace_gap_s": 12.0,
+     "headers": {
+      "server": "istio-envoy"
+     },
+     "retry_after": null,
+     "body": "",
+     "spacing_s": 12.0
+    },
+    {
+     "t": "2026-12-26T17:36:47Z",
+     "kind": "503",
+     "since_prev_s": 60.0,
+     "requests_since_prev": 5,
+     "pace_gap_s": 12.0,
+     "headers": {
+      "server": "istio-envoy"
+     },
+     "retry_after": null,
+     "body": "",
+     "spacing_s": 12.0
+    },
+    {
+     "t": "2026-12-26T17:36:51Z",
+     "kind": "503",
+     "since_prev_s": 4.2,
+     "requests_since_prev": 1,
+     "pace_gap_s": 12.0,
+     "headers": {
+      "server": "istio-envoy"
+     },
+     "retry_after": null,
+     "body": "",
+     "spacing_s": 12.0
+    },
+    {
+     "t": "2026-12-26T17:37:11Z",
+     "kind": "503",
+     "since_prev_s": 19.8,
+     "requests_since_prev": 1,
+     "pace_gap_s": 12.0,
+     "headers": {
+      "server": "istio-envoy"
+     },
+     "retry_after": null,
+     "body": "",
+     "spacing_s": 12.0
+    },
+    {
+     "t": "2026-12-26T17:38:23Z",
+     "kind": "503",
+     "since_prev_s": 72.0,
+     "requests_since_prev": 6,
+     "pace_gap_s": 12.0,
+     "headers": {
+      "server": "istio-envoy"
+     },
+     "retry_after": null,
+     "body": "",
+     "spacing_s": 12.0
+    },
+    {
+     "t": "2026-12-26T17:40:52Z",
+     "kind": "503",
+     "since_prev_s": 149.7,
+     "requests_since_prev": 12,
+     "pace_gap_s": 12.0,
+     "headers": {
+      "server": "istio-envoy"
+     },
+     "retry_after": null,
+     "body": "",
+     "spacing_s": 12.0
+    },
+    {
+     "t": "2026-12-26T17:42:30Z",
+     "kind": "503",
+     "since_prev_s": 97.9,
+     "requests_since_prev": 7,
+     "pace_gap_s": 12.0,
+     "headers": {
+      "server": "istio-envoy"
+     },
+     "retry_after": null,
+     "body": "",
+     "spacing_s": 12.0
+    },
+    {
+     "t": "2026-12-26T17:43:23Z",
+     "kind": "503",
+     "since_prev_s": 53.0,
+     "requests_since_prev": 4,
+     "pace_gap_s": 12.05,
+     "headers": {
+      "server": "istio-envoy"
+     },
+     "retry_after": null,
+     "body": "",
+     "spacing_s": 12.0
+    },
+    {
+     "t": "2026-12-26T17:44:48Z",
+     "kind": "503",
+     "since_prev_s": 85.1,
+     "requests_since_prev": 7,
+     "pace_gap_s": 12.01,
+     "headers": {
+      "server": "istio-envoy"
+     },
+     "retry_after": null,
+     "body": "",
+     "spacing_s": 12.0
+    },
+    {
+     "t": "2026-12-26T17:44:59Z",
+     "kind": "503",
+     "since_prev_s": 10.9,
+     "requests_since_prev": 1,
+     "pace_gap_s": 12.01,
+     "headers": {
+      "server": "istio-envoy"
+     },
+     "retry_after": null,
+     "body": "",
+     "spacing_s": 12.0
+    },
+    {
+     "t": "2026-12-26T17:45:11Z",
+     "kind": "503",
+     "since_prev_s": 12.0,
+     "requests_since_prev": 1,
+     "pace_gap_s": 12.01,
+     "headers": {
+      "server": "istio-envoy"
+     },
+     "retry_after": null,
+     "body": "",
+     "spacing_s": 12.0
+    },
+    {
+     "t": "2026-12-26T17:45:20Z",
+     "kind": "503",
+     "since_prev_s": 8.2,
+     "requests_since_prev": 1,
+     "pace_gap_s": 12.01,
+     "headers": {
+      "server": "istio-envoy"
+     },
+     "retry_after": null,
+     "body": "",
+     "spacing_s": 12.0
+    },
+    {
+     "t": "2026-12-26T17:45:59Z",
+     "kind": "503",
+     "since_prev_s": 39.8,
+     "requests_since_prev": 3,
+     "pace_gap_s": 12.0,
+     "headers": {
+      "server": "istio-envoy"
+     },
+     "retry_after": null,
+     "body": "",
+     "spacing_s": 12.0
+    },
+    {
+     "t": "2026-12-26T17:46:05Z",
+     "kind": "503",
+     "since_prev_s": 5.1,
+     "requests_since_prev": 1,
+     "pace_gap_s": 12.0,
+     "headers": {
+      "server": "istio-envoy"
+     },
+     "retry_after": null,
+     "body": "",
+     "spacing_s": 12.0
+    },
+    {
+     "t": "2026-12-26T17:46:18Z",
+     "kind": "503",
+     "since_prev_s": 13.2,
+     "requests_since_prev": 1,
+     "pace_gap_s": 12.0,
+     "headers": {
+      "server": "istio-envoy"
+     },
+     "retry_after": null,
+     "body": "",
+     "spacing_s": 12.0
+    },
+    {
+     "t": "2026-12-26T17:46:28Z",
+     "kind": "wait",
+     "what": "Karnataka Forest Department: details",
+     "wait_s": 60.0,
+     "attempt": 1,
+     "retry_after": null
+    },
+    {
+     "t": "2026-12-26T17:47:40Z",
+     "kind": "503",
+     "since_prev_s": 82.6,
+     "requests_since_prev": 2,
+     "pace_gap_s": 12.69,
+     "headers": {
+      "server": "istio-envoy"
+     },
+     "retry_after": null,
+     "body": "",
+     "spacing_s": 12.0
+    },
+    {
+     "t": "2026-12-26T17:47:45Z",
+     "kind": "503",
+     "since_prev_s": 4.5,
+     "requests_since_prev": 1,
+     "pace_gap_s": 12.69,
+     "headers": {
+      "server": "istio-envoy"
+     },
+     "retry_after": null,
+     "body": "",
+     "spacing_s": 12.0
+    },
+    {
+     "t": "2026-12-26T17:48:28Z",
+     "kind": "503",
+     "since_prev_s": 43.5,
+     "requests_since_prev": 3,
+     "pace_gap_s": 12.28,
+     "headers": {
+      "server": "istio-envoy"
+     },
+     "retry_after": null,
+     "body": "",
+     "spacing_s": 12.0
+    },
+    {
+     "t": "2026-12-26T17:49:28Z",
+     "kind": "503",
+     "since_prev_s": 60.0,
+     "requests_since_prev": 5,
+     "pace_gap_s": 12.09,
+     "headers": {
+      "server": "istio-envoy"
+     },
+     "retry_after": null,
+     "body": "",
+     "spacing_s": 12.0
+    },
+    {
+     "t": "2026-12-26T17:50:52Z",
+     "kind": "503",
+     "since_prev_s": 84.1,
+     "requests_since_prev": 7,
+     "pace_gap_s": 12.03,
+     "headers": {
+      "server": "istio-envoy"
+     },
+     "retry_after": null,
+     "body": "",
+     "spacing_s": 12.0
+    },
+    {
+     "t": "2026-12-26T17:52:52Z",
+     "kind": "503",
+     "since_prev_s": 120.0,
+     "requests_since_prev": 10,
+     "pace_gap_s": 12.0,
+     "headers": {
+      "server": "istio-envoy"
+     },
+     "retry_after": null,
+     "body": "",
+     "spacing_s": 12.0
+    },
+    {
+     "t": "2026-12-26T17:53:04Z",
+     "kind": "503",
+     "since_prev_s": 12.0,
+     "requests_since_prev": 1,
+     "pace_gap_s": 12.0,
+     "headers": {
+      "server": "istio-envoy"
+     },
+     "retry_after": null,
+     "body": "",
+     "spacing_s": 12.0
+    },
+    {
+     "t": "2026-12-26T17:53:28Z",
+     "kind": "503",
+     "since_prev_s": 24.0,
+     "requests_since_prev": 2,
+     "pace_gap_s": 12.0,
+     "headers": {
+      "server": "istio-envoy"
+     },
+     "retry_after": null,
+     "body": "",
+     "spacing_s": 12.0
+    },
+    {
+     "t": "2026-12-26T17:53:52Z",
+     "kind": "503",
+     "since_prev_s": 24.0,
+     "requests_since_prev": 2,
+     "pace_gap_s": 12.0,
+     "headers": {
+      "server": "istio-envoy"
+     },
+     "retry_after": null,
+     "body": "",
+     "spacing_s": 12.0
+    },
+    {
+     "t": "2026-12-26T17:54:52Z",
+     "kind": "503",
+     "since_prev_s": 60.0,
+     "requests_since_prev": 5,
+     "pace_gap_s": 12.0,
+     "headers": {
+      "server": "istio-envoy"
+     },
+     "retry_after": null,
+     "body": "",
+     "spacing_s": 12.0
+    },
+    {
+     "t": "2026-12-26T17:55:04Z",
+     "kind": "503",
+     "since_prev_s": 12.0,
+     "requests_since_prev": 1,
+     "pace_gap_s": 12.0,
+     "headers": {
+      "server": "istio-envoy"
+     },
+     "retry_after": null,
+     "body": "",
+     "spacing_s": 12.0
+    },
+    {
+     "t": "2026-12-26T17:55:28Z",
+     "kind": "503",
+     "since_prev_s": 24.0,
+     "requests_since_prev": 2,
+     "pace_gap_s": 12.01,
+     "headers": {
+      "server": "istio-envoy"
+     },
+     "retry_after": null,
+     "body": "",
+     "spacing_s": 12.0
+    },
+    {
+     "t": "2026-12-26T17:55:52Z",
+     "kind": "503",
+     "since_prev_s": 24.0,
+     "requests_since_prev": 2,
+     "pace_gap_s": 12.0,
+     "headers": {
+      "server": "istio-envoy"
+     },
+     "retry_after": null,
+     "body": "",
+     "spacing_s": 12.0
+    },
+    {
+     "t": "2026-12-26T17:56:09Z",
+     "kind": "503",
+     "since_prev_s": 16.5,
+     "requests_since_prev": 1,
+     "pace_gap_s": 12.0,
+     "headers": {
+      "server": "istio-envoy"
+     },
+     "retry_after": null,
+     "body": "",
+     "spacing_s": 12.0
+    },
+    {
+     "t": "2026-12-26T17:56:40Z",
+     "kind": "503",
+     "since_prev_s": 31.5,
+     "requests_since_prev": 3,
+     "pace_gap_s": 12.0,
+     "headers": {
+      "server": "istio-envoy"
+     },
+     "retry_after": null,
+     "body": "",
+     "spacing_s": 12.0
+    },
+    {
+     "t": "2026-12-26T17:57:04Z",
+     "kind": "503",
+     "since_prev_s": 24.0,
+     "requests_since_prev": 2,
+     "pace_gap_s": 12.0,
+     "headers": {
+      "server": "istio-envoy"
+     },
+     "retry_after": null,
+     "body": "",
+     "spacing_s": 12.0
+    },
+    {
+     "t": "2026-12-26T17:57:40Z",
+     "kind": "503",
+     "since_prev_s": 36.0,
+     "requests_since_prev": 3,
+     "pace_gap_s": 12.0,
+     "headers": {
+      "server": "istio-envoy"
+     },
+     "retry_after": null,
+     "body": "",
+     "spacing_s": 12.0
+    },
+    {
+     "t": "2026-12-26T17:58:16Z",
+     "kind": "503",
+     "since_prev_s": 36.0,
+     "requests_since_prev": 3,
+     "pace_gap_s": 12.0,
+     "headers": {
+      "server": "istio-envoy"
+     },
+     "retry_after": null,
+     "body": "",
+     "spacing_s": 12.0
+    },
+    {
+     "t": "2026-12-26T17:58:17Z",
+     "kind": "wait",
+     "what": "Karnataka Forest Department: details",
+     "wait_s": 120.0,
+     "attempt": 2,
+     "retry_after": null
+    },
+    {
+     "t": "2026-12-26T18:00:46Z",
+     "kind": "503",
+     "since_prev_s": 149.4,
+     "requests_since_prev": 4,
+     "pace_gap_s": 12.0,
+     "headers": {
+      "server": "istio-envoy"
+     },
+     "retry_after": null,
+     "body": "",
+     "spacing_s": 12.0
+    },
+    {
+     "t": "2026-12-26T18:00:54Z",
+     "kind": "recovered",
+     "what": "Karnataka Forest Department: details",
+     "waited_s": 180,
+     "attempts": 2
+    },
+    {
+     "t": "2026-12-26T18:01:29Z",
+     "kind": "503",
+     "since_prev_s": 43.3,
+     "requests_since_prev": 3,
+     "pace_gap_s": 12.0,
+     "headers": {
+      "server": "istio-envoy"
+     },
+     "retry_after": null,
+     "body": "",
+     "spacing_s": 12.0
+    },
+    {
+     "t": "2026-12-26T18:01:53Z",
+     "kind": "503",
+     "since_prev_s": 24.0,
+     "requests_since_prev": 2,
+     "pace_gap_s": 12.0,
+     "headers": {
+      "server": "istio-envoy"
+     },
+     "retry_after": null,
+     "body": "",
+     "spacing_s": 12.0
+    },
+    {
+     "t": "2026-12-26T18:01:57Z",
+     "kind": "503",
+     "since_prev_s": 3.7,
+     "requests_since_prev": 1,
+     "pace_gap_s": 12.0,
+     "headers": {
+      "server": "istio-envoy"
+     },
+     "retry_after": null,
+     "body": "",
+     "spacing_s": 12.0
+    },
+    {
+     "t": "2026-12-26T18:02:17Z",
+     "kind": "503",
+     "since_prev_s": 20.3,
+     "requests_since_prev": 1,
+     "pace_gap_s": 12.0,
+     "headers": {
+      "server": "istio-envoy"
+     },
+     "retry_after": null,
+     "body": "",
+     "spacing_s": 12.0
+    },
+    {
+     "t": "2026-12-26T18:02:41Z",
+     "kind": "503",
+     "since_prev_s": 24.0,
+     "requests_since_prev": 2,
+     "pace_gap_s": 12.0,
+     "headers": {
+      "server": "istio-envoy"
+     },
+     "retry_after": null,
+     "body": "",
+     "spacing_s": 12.0
+    },
+    {
+     "t": "2026-12-26T18:03:29Z",
+     "kind": "503",
+     "since_prev_s": 48.0,
+     "requests_since_prev": 4,
+     "pace_gap_s": 12.0,
+     "headers": {
+      "server": "istio-envoy"
+     },
+     "retry_after": null,
+     "body": "",
+     "spacing_s": 12.0
+    },
+    {
+     "t": "2026-12-26T18:04:29Z",
+     "kind": "503",
+     "since_prev_s": 60.0,
+     "requests_since_prev": 5,
+     "pace_gap_s": 12.0,
+     "headers": {
+      "server": "istio-envoy"
+     },
+     "retry_after": null,
+     "body": "",
+     "spacing_s": 12.0
+    },
+    {
+     "t": "2026-12-26T18:05:41Z",
+     "kind": "503",
+     "since_prev_s": 72.0,
+     "requests_since_prev": 6,
+     "pace_gap_s": 12.0,
+     "headers": {
+      "server": "istio-envoy"
+     },
+     "retry_after": null,
+     "body": "",
+     "spacing_s": 12.0
+    },
+    {
+     "t": "2026-12-26T18:06:05Z",
+     "kind": "503",
+     "since_prev_s": 24.0,
+     "requests_since_prev": 2,
+     "pace_gap_s": 12.0,
+     "headers": {
+      "server": "istio-envoy"
+     },
+     "retry_after": null,
+     "body": "",
+     "spacing_s": 12.0
+    },
+    {
+     "t": "2026-12-26T18:06:08Z",
+     "kind": "503",
+     "since_prev_s": 3.0,
+     "requests_since_prev": 1,
+     "pace_gap_s": 12.0,
+     "headers": {
+      "server": "istio-envoy"
+     },
+     "retry_after": null,
+     "body": "",
+     "spacing_s": 12.0
+    },
+    {
+     "t": "2026-12-26T18:06:53Z",
+     "kind": "503",
+     "since_prev_s": 45.0,
+     "requests_since_prev": 3,
+     "pace_gap_s": 12.0,
+     "headers": {
+      "server": "istio-envoy"
+     },
+     "retry_after": null,
+     "body": "",
+     "spacing_s": 12.0
+    },
+    {
+     "t": "2026-12-26T18:06:54Z",
+     "kind": "wait",
+     "what": "Karnataka Forest Department: details",
+     "wait_s": 60.0,
+     "attempt": 1,
+     "retry_after": null
+    },
+    {
+     "t": "2026-12-26T18:08:18Z",
+     "kind": "503",
+     "since_prev_s": 84.6,
+     "requests_since_prev": 3,
+     "pace_gap_s": 12.0,
+     "headers": {
+      "server": "istio-envoy"
+     },
+     "retry_after": null,
+     "body": "",
+     "spacing_s": 12.0
+    },
+    {
+     "t": "2026-12-26T18:09:06Z",
+     "kind": "503",
+     "since_prev_s": 48.0,
+     "requests_since_prev": 4,
+     "pace_gap_s": 12.0,
+     "headers": {
+      "server": "istio-envoy"
+     },
+     "retry_after": null,
+     "body": "",
+     "spacing_s": 12.0
+    },
+    {
+     "t": "2026-12-26T18:09:18Z",
+     "kind": "503",
+     "since_prev_s": 12.0,
+     "requests_since_prev": 1,
+     "pace_gap_s": 12.0,
+     "headers": {
+      "server": "istio-envoy"
+     },
+     "retry_after": null,
+     "body": "",
+     "spacing_s": 12.0
+    },
+    {
+     "t": "2026-12-26T18:09:30Z",
+     "kind": "503",
+     "since_prev_s": 12.0,
+     "requests_since_prev": 1,
+     "pace_gap_s": 12.0,
+     "headers": {
+      "server": "istio-envoy"
+     },
+     "retry_after": null,
+     "body": "",
+     "spacing_s": 12.0
+    },
+    {
+     "t": "2026-12-26T18:10:06Z",
+     "kind": "503",
+     "since_prev_s": 36.0,
+     "requests_since_prev": 3,
+     "pace_gap_s": 12.0,
+     "headers": {
+      "server": "istio-envoy"
+     },
+     "retry_after": null,
+     "body": "",
+     "spacing_s": 12.0
+    },
+    {
+     "t": "2026-12-26T18:10:06Z",
+     "kind": "wait",
+     "what": "Karnataka Forest Department: details",
+     "wait_s": 120.0,
+     "attempt": 2,
+     "retry_after": null
+    },
+    {
+     "t": "2026-12-26T18:14:30Z",
+     "kind": "503",
+     "since_prev_s": 264.6,
+     "requests_since_prev": 12,
+     "pace_gap_s": 12.0,
+     "headers": {
+      "server": "istio-envoy"
+     },
+     "retry_after": null,
+     "body": "",
+     "spacing_s": 12.0
+    },
+    {
+     "t": "2026-12-26T18:15:20Z",
+     "kind": "503",
+     "since_prev_s": 49.7,
+     "requests_since_prev": 4,
+     "pace_gap_s": 12.0,
+     "headers": {
+      "server": "istio-envoy"
+     },
+     "retry_after": null,
+     "body": "",
+     "spacing_s": 12.0
+    },
+    {
+     "t": "2026-12-26T18:15:22Z",
+     "kind": "503",
+     "since_prev_s": 1.8,
+     "requests_since_prev": 1,
+     "pace_gap_s": 12.0,
+     "headers": {
+      "server": "istio-envoy"
+     },
+     "retry_after": null,
+     "body": "",
+     "spacing_s": 12.0
+    },
+    {
+     "t": "2026-12-26T18:17:30Z",
+     "kind": "503",
+     "since_prev_s": 128.4,
+     "requests_since_prev": 10,
+     "pace_gap_s": 12.0,
+     "headers": {
+      "server": "istio-envoy"
+     },
+     "retry_after": null,
+     "body": "",
+     "spacing_s": 12.0
+    },
+    {
+     "t": "2026-12-26T18:17:43Z",
+     "kind": "recovered",
+     "what": "Karnataka Forest Department: details",
+     "waited_s": 180,
+     "attempts": 2
+    },
+    {
+     "t": "2026-12-26T18:19:30Z",
+     "kind": "503",
+     "since_prev_s": 120.0,
+     "requests_since_prev": 10,
+     "pace_gap_s": 12.0,
+     "headers": {
+      "server": "istio-envoy"
+     },
+     "retry_after": null,
+     "body": "",
+     "spacing_s": 12.0
+    },
+    {
+     "t": "2026-12-26T18:20:13Z",
+     "kind": "503",
+     "since_prev_s": 42.7,
+     "requests_since_prev": 4,
+     "pace_gap_s": 12.0,
+     "headers": {
+      "server": "istio-envoy"
+     },
+     "retry_after": null,
+     "body": "",
+     "spacing_s": 12.0
+    },
+    {
+     "t": "2026-12-26T18:20:48Z",
+     "kind": "503",
+     "since_prev_s": 34.9,
+     "requests_since_prev": 2,
+     "pace_gap_s": 12.0,
+     "headers": {
+      "server": "istio-envoy"
+     },
+     "retry_after": null,
+     "body": "",
+     "spacing_s": 12.0
+    },
+    {
+     "t": "2026-12-26T18:20:50Z",
+     "kind": "503",
+     "since_prev_s": 1.6,
+     "requests_since_prev": 1,
+     "pace_gap_s": 12.0,
+     "headers": {
+      "server": "istio-envoy"
+     },
+     "retry_after": null,
+     "body": "",
+     "spacing_s": 12.0
+    },
+    {
+     "t": "2026-12-26T18:21:06Z",
+     "kind": "503",
+     "since_prev_s": 16.8,
+     "requests_since_prev": 1,
+     "pace_gap_s": 12.0,
+     "headers": {
+      "server": "istio-envoy"
+     },
+     "retry_after": null,
+     "body": "",
+     "spacing_s": 12.0
+    },
+    {
+     "t": "2026-12-26T18:21:13Z",
+     "kind": "503",
+     "since_prev_s": 7.1,
+     "requests_since_prev": 1,
+     "pace_gap_s": 12.0,
+     "headers": {
+      "server": "istio-envoy"
+     },
+     "retry_after": null,
+     "body": "",
+     "spacing_s": 12.0
+    },
+    {
+     "t": "2026-12-26T18:21:42Z",
+     "kind": "503",
+     "since_prev_s": 28.9,
+     "requests_since_prev": 2,
+     "pace_gap_s": 12.0,
+     "headers": {
+      "server": "istio-envoy"
+     },
+     "retry_after": null,
+     "body": "",
+     "spacing_s": 12.0
+    },
+    {
+     "t": "2026-12-26T18:22:06Z",
+     "kind": "503",
+     "since_prev_s": 24.0,
+     "requests_since_prev": 2,
+     "pace_gap_s": 12.0,
+     "headers": {
+      "server": "istio-envoy"
+     },
+     "retry_after": null,
+     "body": "",
+     "spacing_s": 12.0
+    },
+    {
+     "t": "2026-12-26T18:23:18Z",
+     "kind": "503",
+     "since_prev_s": 72.0,
+     "requests_since_prev": 6,
+     "pace_gap_s": 12.0,
+     "headers": {
+      "server": "istio-envoy"
+     },
+     "retry_after": null,
+     "body": "",
+     "spacing_s": 12.0
+    },
+    {
+     "t": "2026-12-26T18:24:46Z",
+     "kind": "503",
+     "since_prev_s": 87.7,
+     "requests_since_prev": 7,
+     "pace_gap_s": 12.0,
+     "headers": {
+      "server": "istio-envoy"
+     },
+     "retry_after": null,
+     "body": "",
+     "spacing_s": 12.0
+    },
+    {
+     "t": "2026-12-26T18:25:18Z",
+     "kind": "503",
+     "since_prev_s": 32.3,
+     "requests_since_prev": 2,
+     "pace_gap_s": 12.0,
+     "headers": {
+      "server": "istio-envoy"
+     },
+     "retry_after": null,
+     "body": "",
+     "spacing_s": 12.0
+    },
+    {
+     "t": "2026-12-26T18:25:42Z",
+     "kind": "503",
+     "since_prev_s": 24.0,
+     "requests_since_prev": 2,
+     "pace_gap_s": 12.0,
+     "headers": {
+      "server": "istio-envoy"
+     },
+     "retry_after": null,
+     "body": "",
+     "spacing_s": 12.0
+    },
+    {
+     "t": "2026-12-26T18:27:30Z",
+     "kind": "503",
+     "since_prev_s": 108.0,
+     "requests_since_prev": 9,
+     "pace_gap_s": 12.0,
+     "headers": {
+      "server": "istio-envoy"
+     },
+     "retry_after": null,
+     "body": "",
+     "spacing_s": 12.0
+    },
+    {
+     "t": "2026-12-26T18:27:42Z",
+     "kind": "503",
+     "since_prev_s": 12.0,
+     "requests_since_prev": 1,
+     "pace_gap_s": 12.0,
+     "headers": {
+      "server": "istio-envoy"
+     },
+     "retry_after": null,
+     "body": "",
+     "spacing_s": 12.0
+    },
+    {
+     "t": "2026-12-26T18:28:06Z",
+     "kind": "503",
+     "since_prev_s": 24.0,
+     "requests_since_prev": 2,
+     "pace_gap_s": 12.0,
+     "headers": {
+      "server": "istio-envoy"
+     },
+     "retry_after": null,
+     "body": "",
+     "spacing_s": 12.0
+    },
+    {
+     "t": "2026-12-26T18:28:18Z",
+     "kind": "503",
+     "since_prev_s": 12.0,
+     "requests_since_prev": 1,
+     "pace_gap_s": 12.0,
+     "headers": {
+      "server": "istio-envoy"
+     },
+     "retry_after": null,
+     "body": "",
+     "spacing_s": 12.0
+    },
+    {
+     "t": "2026-12-26T18:28:30Z",
+     "kind": "503",
+     "since_prev_s": 12.0,
+     "requests_since_prev": 1,
+     "pace_gap_s": 12.0,
+     "headers": {
+      "server": "istio-envoy"
+     },
+     "retry_after": null,
+     "body": "",
+     "spacing_s": 12.0
+    },
+    {
+     "t": "2026-12-26T18:28:54Z",
+     "kind": "503",
+     "since_prev_s": 24.0,
+     "requests_since_prev": 2,
+     "pace_gap_s": 12.0,
+     "headers": {
+      "server": "istio-envoy"
+     },
+     "retry_after": null,
+     "body": "",
+     "spacing_s": 12.0
+    },
+    {
+     "t": "2026-12-26T18:29:06Z",
+     "kind": "503",
+     "since_prev_s": 12.0,
+     "requests_since_prev": 1,
+     "pace_gap_s": 12.0,
+     "headers": {
+      "server": "istio-envoy"
+     },
+     "retry_after": null,
+     "body": "",
+     "spacing_s": 12.0
+    },
+    {
+     "t": "2026-12-26T18:29:07Z",
+     "kind": "wait",
+     "what": "Karnataka Neeravari Nigam Limited: details",
+     "wait_s": 60.0,
+     "attempt": 1,
+     "retry_after": null
+    },
+    {
+     "t": "2026-12-26T18:30:19Z",
+     "kind": "503",
+     "since_prev_s": 72.5,
+     "requests_since_prev": 2,
+     "pace_gap_s": 12.0,
+     "headers": {
+      "server": "istio-envoy"
+     },
+     "retry_after": null,
+     "body": "",
+     "spacing_s": 12.0
+    },
+    {
+     "t": "2026-12-26T18:30:31Z",
+     "kind": "503",
+     "since_prev_s": 12.0,
+     "requests_since_prev": 1,
+     "pace_gap_s": 12.0,
+     "headers": {
+      "server": "istio-envoy"
+     },
+     "retry_after": null,
+     "body": "",
+     "spacing_s": 12.0
+    },
+    {
+     "t": "2026-12-26T18:30:55Z",
+     "kind": "503",
+     "since_prev_s": 24.0,
+     "requests_since_prev": 2,
+     "pace_gap_s": 12.0,
+     "headers": {
+      "server": "istio-envoy"
+     },
+     "retry_after": null,
+     "body": "",
+     "spacing_s": 12.0
+    },
+    {
+     "t": "2026-12-26T18:32:19Z",
+     "kind": "503",
+     "since_prev_s": 84.0,
+     "requests_since_prev": 7,
+     "pace_gap_s": 12.0,
+     "headers": {
+      "server": "istio-envoy"
+     },
+     "retry_after": null,
+     "body": "",
+     "spacing_s": 12.0
+    },
+    {
+     "t": "2026-12-26T18:33:07Z",
+     "kind": "503",
+     "since_prev_s": 48.0,
+     "requests_since_prev": 4,
+     "pace_gap_s": 12.0,
+     "headers": {
+      "server": "istio-envoy"
+     },
+     "retry_after": null,
+     "body": "",
+     "spacing_s": 12.0
+    },
+    {
+     "t": "2026-12-26T18:33:43Z",
+     "kind": "recovered",
+     "what": "Karnataka Neeravari Nigam Limited: details",
+     "waited_s": 60,
+     "attempts": 1
+    },
+    {
+     "t": "2026-12-26T18:34:07Z",
+     "kind": "503",
+     "since_prev_s": 60.0,
+     "requests_since_prev": 5,
+     "pace_gap_s": 12.0,
+     "headers": {
+      "server": "istio-envoy"
+     },
+     "retry_after": null,
+     "body": "",
+     "spacing_s": 12.0
+    },
+    {
+     "t": "2026-12-26T18:34:19Z",
+     "kind": "503",
+     "since_prev_s": 12.0,
+     "requests_since_prev": 1,
+     "pace_gap_s": 12.0,
+     "headers": {
+      "server": "istio-envoy"
+     },
+     "retry_after": null,
+     "body": "",
+     "spacing_s": 12.0
+    },
+    {
+     "t": "2026-12-26T18:35:07Z",
+     "kind": "503",
+     "since_prev_s": 48.0,
+     "requests_since_prev": 4,
+     "pace_gap_s": 12.0,
+     "headers": {
+      "server": "istio-envoy"
+     },
+     "retry_after": null,
+     "body": "",
+     "spacing_s": 12.0
+    },
+    {
+     "t": "2026-12-26T18:36:31Z",
+     "kind": "503",
+     "since_prev_s": 84.0,
+     "requests_since_prev": 7,
+     "pace_gap_s": 12.0,
+     "headers": {
+      "server": "istio-envoy"
+     },
+     "retry_after": null,
+     "body": "",
+     "spacing_s": 12.0
+    },
+    {
+     "t": "2026-12-26T18:37:07Z",
+     "kind": "503",
+     "since_prev_s": 36.0,
+     "requests_since_prev": 3,
+     "pace_gap_s": 12.0,
+     "headers": {
+      "server": "istio-envoy"
+     },
+     "retry_after": null,
+     "body": "",
+     "spacing_s": 12.0
+    },
+    {
+     "t": "2026-12-26T18:37:55Z",
+     "kind": "503",
+     "since_prev_s": 48.0,
+     "requests_since_prev": 4,
+     "pace_gap_s": 12.0,
+     "headers": {
+      "server": "istio-envoy"
+     },
+     "retry_after": null,
+     "body": "",
+     "spacing_s": 12.0
+    },
+    {
+     "t": "2026-12-26T18:38:07Z",
+     "kind": "503",
+     "since_prev_s": 12.0,
+     "requests_since_prev": 1,
+     "pace_gap_s": 12.0,
+     "headers": {
+      "server": "istio-envoy"
+     },
+     "retry_after": null,
+     "body": "",
+     "spacing_s": 12.0
+    },
+    {
+     "t": "2026-12-26T18:38:31Z",
+     "kind": "503",
+     "since_prev_s": 24.0,
+     "requests_since_prev": 2,
+     "pace_gap_s": 12.0,
+     "headers": {
+      "server": "istio-envoy"
+     },
+     "retry_after": null,
+     "body": "",
+     "spacing_s": 12.0
+    },
+    {
+     "t": "2026-12-26T18:38:43Z",
+     "kind": "503",
+     "since_prev_s": 12.0,
+     "requests_since_prev": 1,
+     "pace_gap_s": 12.0,
+     "headers": {
+      "server": "istio-envoy"
+     },
+     "retry_after": null,
+     "body": "",
+     "spacing_s": 12.0
+    },
+    {
+     "t": "2026-12-26T18:39:31Z",
+     "kind": "503",
+     "since_prev_s": 48.0,
+     "requests_since_prev": 4,
+     "pace_gap_s": 12.0,
+     "headers": {
+      "server": "istio-envoy"
+     },
+     "retry_after": null,
+     "body": "",
+     "spacing_s": 12.0
+    },
+    {
+     "t": "2026-12-26T18:40:55Z",
+     "kind": "503",
+     "since_prev_s": 84.0,
+     "requests_since_prev": 6,
+     "pace_gap_s": 12.0,
+     "headers": {
+      "server": "istio-envoy"
+     },
+     "retry_after": null,
+     "body": "",
+     "spacing_s": 12.0
+    },
+    {
+     "t": "2026-12-26T18:43:07Z",
+     "kind": "503",
+     "since_prev_s": 132.0,
+     "requests_since_prev": 11,
+     "pace_gap_s": 12.0,
+     "headers": {
+      "server": "istio-envoy"
+     },
+     "retry_after": null,
+     "body": "",
+     "spacing_s": 12.0
+    },
+    {
+     "t": "2026-12-26T18:43:31Z",
+     "kind": "503",
+     "since_prev_s": 24.0,
+     "requests_since_prev": 2,
+     "pace_gap_s": 12.0,
+     "headers": {
+      "server": "istio-envoy"
+     },
+     "retry_after": null,
+     "body": "",
+     "spacing_s": 12.0
+    },
+    {
+     "t": "2026-12-26T18:43:34Z",
+     "kind": "503",
+     "since_prev_s": 3.4,
+     "requests_since_prev": 1,
+     "pace_gap_s": 12.0,
+     "headers": {
+      "server": "istio-envoy"
+     },
+     "retry_after": null,
+     "body": "",
+     "spacing_s": 12.0
+    },
+    {
+     "t": "2026-12-26T18:44:07Z",
+     "kind": "503",
+     "since_prev_s": 32.6,
+     "requests_since_prev": 2,
+     "pace_gap_s": 12.0,
+     "headers": {
+      "server": "istio-envoy"
+     },
+     "retry_after": null,
+     "body": "",
+     "spacing_s": 12.0
+    },
+    {
+     "t": "2026-12-26T18:44:19Z",
+     "kind": "503",
+     "since_prev_s": 12.0,
+     "requests_since_prev": 1,
+     "pace_gap_s": 12.0,
+     "headers": {
+      "server": "istio-envoy"
+     },
+     "retry_after": null,
+     "body": "",
+     "spacing_s": 12.0
+    },
+    {
+     "t": "2026-12-26T18:44:19Z",
+     "kind": "wait",
+     "what": "Karnataka Power Transmission Corporation Limited: details",
+     "wait_s": 60.0,
+     "attempt": 1,
+     "retry_after": null
+    },
+    {
+     "t": "2026-12-26T18:46:19Z",
+     "kind": "503",
+     "since_prev_s": 120.6,
+     "requests_since_prev": 5,
+     "pace_gap_s": 12.0,
+     "headers": {
+      "server": "istio-envoy"
+     },
+     "retry_after": null,
+     "body": "",
+     "spacing_s": 12.0
+    },
+    {
+     "t": "2026-12-26T18:46:44Z",
+     "kind": "recovered",
+     "what": "Karnataka Power Transmission Corporation Limited: details",
+     "waited_s": 60,
+     "attempts": 1
+    },
+    {
+     "t": "2026-12-26T18:47:07Z",
+     "kind": "503",
+     "since_prev_s": 48.0,
+     "requests_since_prev": 4,
+     "pace_gap_s": 12.0,
+     "headers": {
+      "server": "istio-envoy"
+     },
+     "retry_after": null,
+     "body": "",
+     "spacing_s": 12.0
+    },
+    {
+     "t": "2026-12-26T18:47:11Z",
+     "kind": "503",
+     "since_prev_s": 3.8,
+     "requests_since_prev": 1,
+     "pace_gap_s": 12.0,
+     "headers": {
+      "server": "istio-envoy"
+     },
+     "retry_after": null,
+     "body": "",
+     "spacing_s": 12.0
+    },
+    {
+     "t": "2026-12-26T18:47:31Z",
+     "kind": "503",
+     "since_prev_s": 20.2,
+     "requests_since_prev": 1,
+     "pace_gap_s": 12.0,
+     "headers": {
+      "server": "istio-envoy"
+     },
+     "retry_after": null,
+     "body": "",
+     "spacing_s": 12.0
+    },
+    {
+     "t": "2026-12-26T18:48:43Z",
+     "kind": "503",
+     "since_prev_s": 72.0,
+     "requests_since_prev": 6,
+     "pace_gap_s": 12.0,
+     "headers": {
+      "server": "istio-envoy"
+     },
+     "retry_after": null,
+     "body": "",
+     "spacing_s": 12.0
+    },
+    {
+     "t": "2026-12-26T18:49:31Z",
+     "kind": "503",
+     "since_prev_s": 48.0,
+     "requests_since_prev": 4,
+     "pace_gap_s": 12.0,
+     "headers": {
+      "server": "istio-envoy"
+     },
+     "retry_after": null,
+     "body": "",
+     "spacing_s": 12.0
+    },
+    {
+     "t": "2026-12-26T18:49:36Z",
+     "kind": "503",
+     "since_prev_s": 4.9,
+     "requests_since_prev": 1,
+     "pace_gap_s": 12.0,
+     "headers": {
+      "server": "istio-envoy"
+     },
+     "retry_after": null,
+     "body": "",
+     "spacing_s": 12.0
+    },
+    {
+     "t": "2026-12-26T18:51:08Z",
+     "kind": "503",
+     "since_prev_s": 91.1,
+     "requests_since_prev": 7,
+     "pace_gap_s": 12.0,
+     "headers": {
+      "server": "istio-envoy"
+     },
+     "retry_after": null,
+     "body": "",
+     "spacing_s": 12.0
+    },
+    {
+     "t": "2026-12-26T18:51:44Z",
+     "kind": "503",
+     "since_prev_s": 36.0,
+     "requests_since_prev": 3,
+     "pace_gap_s": 12.0,
+     "headers": {
+      "server": "istio-envoy"
+     },
+     "retry_after": null,
+     "body": "",
+     "spacing_s": 12.0
+    },
+    {
+     "t": "2026-12-26T18:52:08Z",
+     "kind": "503",
+     "since_prev_s": 24.0,
+     "requests_since_prev": 2,
+     "pace_gap_s": 12.0,
+     "headers": {
+      "server": "istio-envoy"
+     },
+     "retry_after": null,
+     "body": "",
+     "spacing_s": 12.0
+    },
+    {
+     "t": "2026-12-26T18:52:20Z",
+     "kind": "503",
+     "since_prev_s": 12.0,
+     "requests_since_prev": 1,
+     "pace_gap_s": 12.0,
+     "headers": {
+      "server": "istio-envoy"
+     },
+     "retry_after": null,
+     "body": "",
+     "spacing_s": 12.0
+    },
+    {
+     "t": "2026-12-26T18:53:08Z",
+     "kind": "503",
+     "since_prev_s": 48.0,
+     "requests_since_prev": 4,
+     "pace_gap_s": 12.0,
+     "headers": {
+      "server": "istio-envoy"
+     },
+     "retry_after": null,
+     "body": "",
+     "spacing_s": 12.0
+    },
+    {
+     "t": "2026-12-26T18:53:56Z",
+     "kind": "503",
+     "since_prev_s": 48.0,
+     "requests_since_prev": 4,
+     "pace_gap_s": 12.0,
+     "headers": {
+      "server": "istio-envoy"
+     },
+     "retry_after": null,
+     "body": "",
+     "spacing_s": 12.0
+    },
+    {
+     "t": "2026-12-26T18:54:32Z",
+     "kind": "503",
+     "since_prev_s": 36.0,
+     "requests_since_prev": 3,
+     "pace_gap_s": 12.0,
+     "headers": {
+      "server": "istio-envoy"
+     },
+     "retry_after": null,
+     "body": "",
+     "spacing_s": 12.0
+    },
+    {
+     "t": "2026-12-26T18:55:42Z",
+     "kind": "503",
+     "since_prev_s": 70.6,
+     "requests_since_prev": 6,
+     "pace_gap_s": 12.0,
+     "headers": {
+      "server": "istio-envoy"
+     },
+     "retry_after": null,
+     "body": "",
+     "spacing_s": 12.0
+    },
+    {
+     "t": "2026-12-26T18:56:35Z",
+     "kind": "503",
+     "since_prev_s": 53.0,
+     "requests_since_prev": 4,
+     "pace_gap_s": 12.3,
+     "headers": {
+      "server": "istio-envoy"
+     },
+     "retry_after": null,
+     "body": "",
+     "spacing_s": 12.0
+    },
+    {
+     "t": "2026-12-26T18:58:11Z",
+     "kind": "503",
+     "since_prev_s": 96.0,
+     "requests_since_prev": 8,
+     "pace_gap_s": 12.05,
+     "headers": {
+      "server": "istio-envoy"
+     },
+     "retry_after": null,
+     "body": "",
+     "spacing_s": 12.0
+    },
+    {
+     "t": "2026-12-26T18:58:59Z",
+     "kind": "503",
+     "since_prev_s": 48.0,
+     "requests_since_prev": 4,
+     "pace_gap_s": 12.02,
+     "headers": {
+      "server": "istio-envoy"
+     },
+     "retry_after": null,
+     "body": "",
+     "spacing_s": 12.0
+    },
+    {
+     "t": "2026-12-26T18:59:11Z",
+     "kind": "503",
+     "since_prev_s": 12.0,
+     "requests_since_prev": 1,
+     "pace_gap_s": 12.02,
+     "headers": {
+      "server": "istio-envoy"
+     },
+     "retry_after": null,
+     "body": "",
+     "spacing_s": 12.0
+    },
+    {
+     "t": "2026-12-26T19:00:11Z",
+     "kind": "503",
+     "since_prev_s": 60.0,
+     "requests_since_prev": 5,
+     "pace_gap_s": 12.01,
+     "headers": {
+      "server": "istio-envoy"
+     },
+     "retry_after": null,
+     "body": "",
+     "spacing_s": 12.0
     }
    ]
   }
