@@ -195,3 +195,22 @@ def test_a_leftover_stop_file_is_removed_and_does_not_stop_the_next_run(tmp_path
     leftover.write_text("")
     assert run.main(argv) == 0
     assert not leftover.exists()
+
+
+def test_max_minutes_stops_a_slow_source_and_keeps_what_it_gathered(tmp_path, monkeypatch):
+    def crawl(src, st, checkpoint=None, progress=None, stop=None, **kw):
+        slug = src["slug"]
+        st[f"{slug}1"] = {"id": f"{slug}1", "source": slug, "org": "Org " + slug, "title": "t", "active": True,
+                          "status": "active", "close": "2999-01-01T00:00"}
+        give_up = time.time() + 10
+        while slug == "a" and not stop.is_set():
+            assert time.time() < give_up, "the time limit was not noticed"
+            time.sleep(0.02)
+        return {"slug": slug, "name": slug.upper(), "ok": True, "listed": 1, "errors": []}
+
+    monkeypatch.setitem(run.CRAWLERS, "fake", crawl)
+    assert run.main(make_env(tmp_path) + ["--max-minutes", "0.01"]) == 1
+    a, b = (json.loads((tmp_path / "data" / s / run.STATUS_FILE).read_text()) for s in "ab")
+    assert a["ok"] is False and "time limit" in a["errors"][0]
+    assert b["ok"] is True
+    assert list((tmp_path / "data" / "a").glob("*.parquet"))

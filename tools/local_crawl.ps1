@@ -14,7 +14,7 @@
        (shutdown, killed, time limit): it leaves logs\local-crawl.running (this script's marker) or data\.crawl.lock
        (the crawler's), naming a process that is gone, so that file is removed and the data it had saved is carried
        over - unless something outside data/ and docs/data/ was changed too, which stops the run;
-    2. crawl the given sources (--no-index), then rebuild docs/data from data/;
+    2. crawl the given sources (--no-index; a source not done after -MaxMinutes saves, stops and carries on next time), then rebuild docs/data from data/;
     3. report each source, record it in logs\local-crawl-history.csv and print a WARN line for a source that reported
        problems, found no new tenders in its last -StaleRuns runs, or lists far fewer tenders than in its recent runs;
     4. commit data/ and docs/data/ (nothing changed = nothing committed);
@@ -39,6 +39,7 @@ param(
     "ladakh", "andamannicobar", "dnhdd", "lakshadweep"),
   [switch]$NoPush,
   [int]$MaxPushTries = 3,
+  [int]$MaxMinutes = 180,         # sources still running after this save and stop, so a slow portal cannot hold up publishing (0 = no limit)
   [int]$StaleRuns = 3,            # warn when a source found no new tenders in this many runs in a row ...
   [int]$StaleMinListed = 50,      # ... and lists at least this many (a small board may well have nothing new)
   [double]$DropShare = 0.3        # warn when a source lists this share fewer tenders than the median of its last 5 runs
@@ -217,7 +218,7 @@ if ($cutOff) { Remove-Item data\.crawl.lock -Force -ErrorAction SilentlyContinue
 
 # ---- 2. crawl, then rebuild the index
 $log = "logs\local-crawl-$(Get-Date -Format 'yyyyMMdd-HHmm').log"
-$crawlArgs = @("-X", "utf8", "-m", "crawler.run", "--no-index")
+$crawlArgs = @("-X", "utf8", "-m", "crawler.run", "--no-index", "--max-minutes", "$MaxMinutes")
 foreach ($s in $Slugs) { $crawlArgs += @("--source", $s) }
 Write-Output "crawling $($Slugs -join ', ') (log: $log)"
 $p = Start-Process -FilePath $py -ArgumentList $crawlArgs -NoNewWindow -Wait -PassThru -RedirectStandardError $log -RedirectStandardOutput "$log.out"

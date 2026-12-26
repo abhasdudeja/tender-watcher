@@ -9,7 +9,8 @@ source reported problems, 2 if another crawl holds the data directory.
 To stop ONE source of a running crawl, create data/<slug>/.stop (any content): that source finishes its current
 request, saves what it has and ends (the others carry on); the crawler then deletes the file. Its tenders are not
 marked closed, and the next run picks up where it stopped: finished organisations are skipped as fresh and the
-detail pages already fetched are not fetched again.
+detail pages already fetched are not fetched again. --max-minutes N does the same to every source still running N minutes
+after the start, so that one slow portal cannot hold up the rest.
 
   --index-only      rebuild the site index from data/ without crawling (read-only on the data; alias --build-only)
   --no-index        crawl only, don't touch docs/data (CI matrix jobs; a publish job indexes)
@@ -205,23 +206,28 @@ def rebuild_index(stores: Dict[str, dict], sources: List[dict], data_dir: Path, 
 
 # ------------------------------------------------------------------ crawling
 class SourceStop:
-    """The stop signal one source's crawl sees: the run-wide one (Ctrl-C) or its own data/<slug>/.stop file.
+    """The stop signal one source's crawl sees: the run-wide one (Ctrl-C), its own data/<slug>/.stop file or the end of
+    the run's time budget (`deadline`, time.monotonic()). `early` says which of the last two it was.
     Looks like a threading.Event to the crawlers (they only call is_set())."""
 
-    def __init__(self, run_stop: threading.Event, path: Path, slug: str):
-        self.run_stop, self.path, self.slug = run_stop, path, slug
-        self.by_file = False
+    def __init__(self, run_stop: threading.Event, path: Path, slug: str, deadline: Optional[float] = None):
+        self.run_stop, self.path, self.slug, self.deadline = run_stop, path, slug, deadline
+        self.early = ""
 
     def is_set(self) -> bool:
         if self.run_stop.is_set():
             return True
-        if not self.by_file and self.path.exists():
-            self.by_file = True
+        if not self.early and self.path.exists():
+            self.early = STOP_FILE
             log.warning("%s: %s found - stopping this source after its current request", self.slug, self.path)
-        return self.by_file
+        if not self.early and self.deadline is not None and time.monotonic() >= self.deadline:
+            self.early = "the time limit (--max-minutes)"
+            log.warning("%s: time limit reached - stopping this source after its current request", self.slug)
+        return bool(self.early)
 
 
-def _crawl_one(src: dict, st: store.SourceStore, args, sink, stop: threading.Event, data_dir: Path) -> dict:
+def _crawl_one(src: dict, st: store.SourceStore, args, sink, stop: threading.Event, data_dir: Path,
+               deadline: Optional[float] = None) -> dict:
     """Runs in its own thread: crawl one source, checkpointing its store; never raises."""
     slug = src["slug"]
     fn = CRAWLERS[src["type"]]
@@ -230,7 +236,7 @@ def _crawl_one(src: dict, st: store.SourceStore, args, sink, stop: threading.Eve
     if stop_path.exists():                             # left over from an earlier run: it only stops a running crawl
         log.warning("%s: removing a leftover %s", slug, stop_path)
         stop_path.unlink(missing_ok=True)
-    src_stop = SourceStop(stop, stop_path, slug)
+    src_stop = SourceStop(stop, stop_path, slug, deadline)
     kwargs = dict(limit_orgs=args.limit_orgs, only_orgs=args.org or None, no_details=args.no_details,
                   dump_dir=args.dump_html, checkpoint=checkpoint, progress=sink,
                   force_refresh=args.force_refresh, stop=src_stop)
@@ -242,10 +248,10 @@ def _crawl_one(src: dict, st: store.SourceStore, args, sink, stop: threading.Eve
     except Exception as e:  # noqa: BLE001
         log.exception("%s: crawler crashed", slug)
         result = {"slug": slug, "name": src.get("name", slug), "ok": False, "errors": [f"crashed: {e}"]}
-    if src_stop.by_file:
+    if src_stop.early:
         stop_path.unlink(missing_ok=True)
         result["ok"] = False                           # partial: never deactivate; the next run carries on
-        result.setdefault("errors", []).insert(0, f"stopped early by {STOP_FILE}; the next run picks up from here")
+        result.setdefault("errors", []).insert(0, f"stopped early by {src_stop.early}; the next run picks up from here")
     try:
         checkpoint()                                   # full save: also persists deactivations across orgs
         write_source_status(data_dir, slug, result)
@@ -301,6 +307,8 @@ def main(argv=None) -> int:
     ap.add_argument("--parallel", type=int, default=0, metavar="N",
                     help="crawl up to N sources at once (default: all selected). Each portal is still "
                          "hit at its own delay_seconds pace; this only overlaps different portals")
+    ap.add_argument("--max-minutes", type=float, default=0, metavar="N",
+                    help="sources still running after N minutes save what they have and stop; the next run carries on (default: no limit)")
     ap.add_argument("--limit-orgs", type=int, default=None, help="only the first N organisations")
     ap.add_argument("--org", action="append", default=[], help="only this organisation name (repeatable)")
     ap.add_argument("--no-details", action="store_true", help="skip tender detail pages")
@@ -359,12 +367,13 @@ def main(argv=None) -> int:
     clear_progress(site_dir, only_dead=True)        # leftovers of a crawl that was killed
     sink = make_progress_sink(site_dir)
     stop = threading.Event()
+    deadline = time.monotonic() + args.max_minutes * 60 if args.max_minutes > 0 else None
     results: List[dict] = []
     stores: Dict[str, dict] = {}
     try:
         for src in sources:   # crawled sources migrate on open; the rest are read as they are, for the index
             stores[src["slug"]] = store.open_source(data_dir, src["slug"], auto_migrate=src in selected)
-        jobs = [(lambda s=src: _crawl_one(s, stores[s["slug"]], args, sink, stop, data_dir)) for src in selected]
+        jobs = [(lambda s=src: _crawl_one(s, stores[s["slug"]], args, sink, stop, data_dir, deadline)) for src in selected]
         workers = args.parallel if args.parallel > 0 else len(jobs)
         log.info("crawling %d source(s) with %d in parallel: %s", len(jobs), max(1, workers),
                  ", ".join(s["slug"] for s in selected))

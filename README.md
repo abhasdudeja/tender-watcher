@@ -476,7 +476,9 @@ after 30 minutes, at most twice (`-Retries`, `-WaitMinutes`). It exits with the 
 *Last Run Result* is 0 only when the run published (or had nothing to publish). The task does not wake the computer,
 and it runs only while you are logged on (a missed run that Windows tries before you log on is dropped), so it has a
 second trigger 5 minutes after logon; a run then stops at once if `logs\scheduler.log` already has a `DONE:` line from today
-(`-Force` runs anyway). Its time limit is 6 hours.
+(`-Force` runs anyway). Its time limit is 6 hours, but
+`local_crawl.ps1` stops waiting well before that: a source still running after 3 hours (`-MaxMinutes 180`; on 26-12-2026
+Karnataka's portal kept answering HTTP 503) saves what it has and stops, the run publishes, and the next one carries on.
 
 ## Sharing a tender
 
