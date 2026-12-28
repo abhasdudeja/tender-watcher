@@ -1,23 +1,23 @@
 {
  "slug": "karnataka",
  "name": "Karnataka",
- "ok": false,
- "started": "2026-12-26T22:03:30Z",
- "orgs": 0,
- "orgs_skipped": 0,
- "orgs_failed": 1,
+ "ok": true,
+ "started": "2026-12-28T04:42:19Z",
+ "orgs": 201,
+ "orgs_skipped": 123,
+ "orgs_failed": 0,
  "orgs_unreachable": 0,
- "listed": 0,
- "new": 0,
- "changed": 0,
+ "listed": 5705,
+ "new": 75,
+ "changed": 37,
  "details_failed": 0,
- "details_fetched": 0,
- "throttled": 7,
+ "details_fetched": 130,
+ "throttled": 0,
  "throttle_recoveries": [],
  "gave_up": false,
- "errors": [
-  "organisation list: HTTP 503"
- ],
- "finished": "2026-12-26T23:36:19Z",
- "requests": 148
+ "errors": [],
+ "deactivated": 739,
+ "active": 5705,
+ "finished": "2026-12-28T04:45:45Z",
+ "requests": 194
 }
