@@ -48,6 +48,8 @@ LISTING_PATH = "/beforeLoginTenderTableList"
 DETAIL_PATH = "/view-nit-home"
 PAGE_SIZE = 150                 # the table offers 10/50/100/150
 MAX_PAGES_PER_CLIENT = 400      # 60,000 tenders: a runaway guard, not a limit anyone should hit
+# what /view-nit-home answers since 29-12-2026 instead of the tender; the crawler does not try to get past it
+CAPTCHA_PAGE = re.compile(r"<title>\s*Security Verification|Enter the Captcha to continue", re.I)
 JSON_HEADERS = {"Content-Type": "application/json", "X-Requested-With": "XMLHttpRequest"}
 
 # listing fields whose change means "re-fetch this tender's detail page" (the listing has no
@@ -311,6 +313,8 @@ class NprocurePortal:
     def fetch_detail(self, org: Dict, row: Dict) -> Dict:
         html = self.sess.post(org["host"] + DETAIL_PATH, data={"_csrf": "token", "tenderid": row["detail_ref"]},
                               label="detail")
+        if CAPTCHA_PAGE.search(html):
+            raise engine.DetailsBlocked("detail pages ask for a CAPTCHA; skipping details for the rest of this run")
         fetched = parse_tender_detail(html)
         if not fetched.get("details"):
             raise engine.DetailFailed(f"detail {row['id']}: no label/value pairs parsed (markup changed?)")

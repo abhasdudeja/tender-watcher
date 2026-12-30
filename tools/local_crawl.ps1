@@ -238,6 +238,9 @@ foreach ($s in $Slugs) {
     Export-Csv $historyFile -Append -NoTypeInformation -Encoding UTF8
   $past = @($history | Where-Object { $_.slug -eq $s })
 
+  if ($st.ok -and [int]$st.details_failed -and -not [int]$st.details_fetched) {
+    Warn "$s got no detail pages at all: $($errs[0])"
+  }
   if (-not $st.ok) { Warn "$s reported problems: $(if ($errs.Count) { "$($errs[0])" } else { 'see ' + $log })" }
   $recent = @($past | Select-Object -Last ($StaleRuns - 1) | ForEach-Object { [int]$_.new }) + @([int]$st.new)
   if ($st.ok -and $recent.Count -ge $StaleRuns -and -not ($recent | Where-Object { $_ -ne 0 }) -and [int]$st.listed -ge $StaleMinListed) {

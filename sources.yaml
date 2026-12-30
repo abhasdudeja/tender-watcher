@@ -36,6 +36,10 @@
 #                listing changed (closing date, title, ...), or - as a safety net - when older than this.
 # detail_workers: detail pages fetched at once (default 1, max 8). The request rate is still capped at
 #                1/delay_seconds per source, so extra workers only overlap the portal's response time.
+# list_workers:   gepnic2 only: list pages fetched at once (default: detail_workers), under the same rate cap.
+# refetch_on_date_change: (default true) false = when only the closing/opening date moved, take the new dates from the
+#                listing and leave the detail page alone (until detail_max_age_days). A document added along with an
+#                extension is then seen only at that refresh.
 # ignore_robots: true skips the portal's robots.txt. Set per portal on purpose: gujarat has no real rules;
 #                maharashtra publishes 'Disallow: /' and the owner decided to crawl it anyway.
 #                Flip a source back to false when its robots.txt starts to matter.
@@ -141,6 +145,8 @@ sources:
     detail_max_age_days: 14
     delay_seconds: 1.0
     detail_workers: 2
+    list_workers: 3
+    refetch_on_date_change: false   # 30-12-2026: 1,034 of 3,159 detail pages were date extensions; none changed any other main field
 
   - slug: punjab
     name: Punjab

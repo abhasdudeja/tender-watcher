@@ -1,5 +1,7 @@
 """GePNIC on NIC's new front end: parsers on real API responses, and crawl flows against a fake API (no network)."""
 import json
+import threading
+import time
 from pathlib import Path
 from unittest import mock
 
@@ -176,3 +178,56 @@ def test_an_empty_organisation_list_fails_the_run():
 
 def test_the_runner_dispatches_gepnic2_sources_to_this_crawler():
     assert run.CRAWLERS["gepnic2"] is G.crawl_source
+
+
+def test_list_pages_are_fetched_at_the_same_time_and_kept_in_order():
+    fake, store = FakeApi(extra_rows=G.PAGE * 5), {}
+    lock, active, most, plain = threading.Lock(), [0], [0], fake.post
+
+    def slow(sess, url, data=None, **kw):
+        with lock:
+            active[0] += 1
+            most[0] = max(most[0], active[0])
+        try:
+            time.sleep(0.03)
+            return plain(sess, url, data=data, **kw)
+        finally:
+            with lock:
+                active[0] -= 1
+
+    fake.post = slow
+    st = crawl(fake, store, no_details=True, src=dict(SRC, list_workers=3))
+    assert st["ok"] is True and st["listed"] == len(store) == 4 + G.PAGE * 5 + 7
+    assert most[0] == 3
+    assert sorted(x[1] for x in fake.lists if x[0] == SWD) == [G.PAGE * i for i in range(6)]       # each page once
+
+
+def test_a_failing_list_page_fails_the_organisation_and_closes_nothing():
+    fake, store = FakeApi(extra_rows=G.PAGE * 5), {}
+    crawl(fake, store, no_details=True)
+    plain = fake.post
+
+    def broken(sess, url, data=None, **kw):
+        if json.loads(data).get("offset") == G.PAGE * 2:
+            raise RuntimeError("HTTP 500")
+        return plain(sess, url, data=data, **kw)
+
+    fake.post = broken
+    st = crawl(fake, store, no_details=True, force_refresh=True, src=dict(SRC, list_workers=3))
+    assert st["ok"] is False and all(r["active"] for r in store.values())
+
+
+def test_a_date_extension_alone_needs_no_detail_page_when_the_source_says_so():
+    src = dict(SRC, refetch_on_date_change=False)
+    fake, store = FakeApi(), {}
+    crawl(fake, store, src=src)
+    a, b = fake.by_org[SWD][:2]
+    ids = [r["tenderId"] for r in (a, b)]
+    for i in ids:
+        store[i]["bid_end"] = store[i]["close"]
+    a["closingDate"] = b["closingDate"] = fake.by_org[SWD][2]["closingDate"].replace("2026", "2027")
+    b["tenderTitle"] += " (revised)"
+    fake.details.clear()
+    st = crawl(fake, store, src=dict(src, refresh_after_hours=0))
+    assert st["changed"] == 2 and fake.details == [b["workItemId"]]                  # the title change still counts
+    assert store[ids[0]]["close"].startswith("2027") and store[ids[0]]["bid_end"] == store[ids[0]]["close"]

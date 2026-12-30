@@ -304,3 +304,11 @@ def test_the_runner_dispatches_nprocure_sources_to_this_crawler():
     from crawler import run
 
     assert run.CRAWLERS["nprocure"] is N.crawl_source
+
+
+def test_a_captcha_page_ends_the_detail_fetching_and_the_lists_go_on():
+    page = "<html><head><title>Security Verification for NIT Page</title></head><body><h3>Enter the Captcha to continue</h3></body></html>"
+    fake, store = FakeNprocure({SURAT: rows(40), RAJKOT: rows(30, base=800000)}, detail_html=page), {}
+    st = crawl(fake, store, src=dict(SRC, detail_workers=3))
+    assert st["ok"] is True and st["listed"] == 70 and st["details_fetched"] == 0
+    assert len(fake.detail_calls) <= 3 and "CAPTCHA" in st["errors"][0]

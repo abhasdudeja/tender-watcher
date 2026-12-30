@@ -26,6 +26,7 @@ from __future__ import annotations
 import json
 import logging
 import re
+from concurrent.futures import ThreadPoolExecutor
 from typing import Dict, Iterator, List, Optional
 from urllib.parse import urlsplit
 
@@ -189,20 +190,31 @@ class Gepnic2Portal:
 
     parallel_details = True       # independent POSTs, no session state; the shared session still caps the request rate
 
-    def __init__(self, sess: PortalSession, base_url: str):
+    def __init__(self, sess: PortalSession, base_url: str, list_workers: int = 1):
         self.sess, self.base = sess, base_url
+        self.list_workers = max(1, min(engine.MAX_DETAIL_WORKERS, int(list_workers)))
         self.api = api_root(base_url)
 
     def _post(self, path: str, body: Dict, label: str) -> str:
         return self.sess.post(self.api + path, data=json.dumps(body), headers=JSON_HEADERS, label=label)
+
+    def _list_pages(self, bodies: List[Dict]) -> Iterator[Dict]:
+        """The list pages for `bodies`, in that order, `list_workers` requests in flight at once (the shared session
+        still spaces their starts). When one fails, or the caller has seen enough, those not started yet are dropped."""
+        pool = ThreadPoolExecutor(max_workers=self.list_workers)
+        try:
+            for fut in [pool.submit(self._post, ORG_TENDERS, b, "list") for b in bodies]:
+                yield parse_org_tenders(fut.result())
+        finally:
+            pool.shutdown(wait=True, cancel_futures=True)
 
     def list_orgs(self) -> List[Dict]:
         """Every organisation the portal lists, with its tender count. The list only names organisations
         with live tenders, so one whose tender list comes back empty is kept with count 0 and flagged:
         walk_org then fails it, which keeps the run from closing that organisation's tenders on a bad answer."""
         orgs = []
-        for o in parse_org_list(self._post(ORG_LIST, {}, "orgs")):
-            page = parse_org_tenders(self._post(ORG_TENDERS, self._page_body(o["query"], 0, True), "list"))
+        found = parse_org_list(self._post(ORG_LIST, {}, "orgs"))
+        for o, page in zip(found, self._list_pages([self._page_body(o["query"], 0, True) for o in found])):
             count = page["total"] if page["total"] is not None else len(page["rows"])
             orgs.append(dict(o, count=count, first_page=page["rows"], empty=not page["rows"]))
         return orgs
@@ -219,17 +231,21 @@ class Gepnic2Portal:
         rows = org.get("first_page")
         if rows is None:
             rows = parse_org_tenders(self._post(ORG_TENDERS, self._page_body(query, 0, False), "list"))["rows"]
-        seen, offset, pages = set(), 0, 1
-        while True:
-            fresh = [r for r in rows if r["id"] not in seen]
-            for r in fresh:
-                seen.add(r["id"])
-                yield r
-            offset += PAGE
-            if len(rows) < PAGE or not fresh or offset >= org["count"] or pages >= MAX_PAGES_PER_ORG:
-                break
-            rows = parse_org_tenders(self._post(ORG_TENDERS, self._page_body(query, offset, False), "list"))["rows"]
-            pages += 1
+        offsets = range(PAGE, min(org["count"], PAGE * MAX_PAGES_PER_ORG), PAGE) if len(rows) >= PAGE else ()
+        more = self._list_pages([self._page_body(query, o, False) for o in offsets])
+        seen = set()
+        try:
+            while True:
+                fresh = [r for r in rows if r["id"] not in seen]
+                for r in fresh:
+                    seen.add(r["id"])
+                    yield r
+                page = next(more, None) if len(rows) >= PAGE and fresh else None
+                if page is None:
+                    break
+                rows = page["rows"]
+        finally:
+            more.close()
 
     def fetch_detail(self, org: Dict, row: Dict) -> Dict:
         if not row.get("detail_ref"):
@@ -259,6 +275,6 @@ def crawl_source(src: Dict, store: Dict[str, Dict], limit_orgs: Optional[int] = 
     base = src["base_url"].rstrip("/")
     sess = PortalSession(base, delay_seconds=float(src.get("delay_seconds", 1.0)), dump_dir=dump_dir,
                          ignore_robots=bool(src.get("ignore_robots", False)), extra_ca_certs=src.get("extra_ca_certs"))
-    return engine.crawl(src, store, Gepnic2Portal(sess, base), limit_orgs=limit_orgs, only_orgs=only_orgs,
+    return engine.crawl(src, store, Gepnic2Portal(sess, base, src.get("list_workers", src.get("detail_workers", 1))), limit_orgs=limit_orgs, only_orgs=only_orgs,
                         no_details=no_details, checkpoint=checkpoint, progress=progress,
                         force_refresh=force_refresh, stop=stop, detail_fields=DETAIL_FIELDS)

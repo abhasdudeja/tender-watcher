@@ -127,6 +127,9 @@ all Nagarpalikas), ~4,000 active tenders. A client plays the role of a GePNIC or
    pins it to a vector the portal's own CryptoJS decrypts and re-encrypts byte for byte.
 3. **Detail** — `POST /view-nit-home` (`_csrf=token&tenderid=<id>`): a plain form, no session needed.
 
+Since 29-12-2026 the detail page asks for a CAPTCHA. The crawler does not try to get past it: it stops asking for details at
+the first one, keeps the lists going (they give title, dates and value) and tries again on the next run.
+
 Records match the GePNIC ones (`org` = client, `chain` = `Client||Department`, `value`, `emd`,
 `category`, `pub`, `bid_end`, `documents`, …). The detail page also contains a bidder's digital-signature
 certificate (a person's name); that table is never stored. The `*.nprocure.com` certificate's
@@ -308,6 +311,10 @@ pages at once (1 = off, the default; at most 8; every portal type supports it). 
 * All workers share one cool-down: the first throttled worker stops the others from starting new requests,
   the source waits once (see below), then only the pages that were not fetched are retried.
 * Results are applied in order on the main thread, in rounds of 50 pages that are checkpointed as before.
+
+On the GePNIC portals' new front end the tender lists are fetched the same way (`list_workers`, by default the same number).
+Uttar Pradesh, which sets the length of a run, also has `refetch_on_date_change: false`: a tender whose dates alone moved
+gets them from the list, without a detail request. A document added along with an extension is then only seen at the 14-day refresh.
 
 Start with 2 or 3 and watch for `cooling down` in `--show-progress`; more workers than the portal tolerates
 just means more cool-downs.

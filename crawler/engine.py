@@ -50,6 +50,7 @@ PROGRESS_EVERY = 5         # parallel details: refresh the progress counter afte
 REFRESH_SLACK_HOURS = 1.0  # tolerance so a cron that fires a few minutes late doesn't skip yesterday's tenders
 IST = timezone(timedelta(hours=5, minutes=30))   # portal dates are IST wall-clock
 DEFAULT_CHANGE_KEYS = ("close", "open", "title", "ref", "pub")   # listing fields whose change means "re-fetch details"
+DATE_KEYS = ("close", "open")     # ... unless only these moved and the source sets refetch_on_date_change: false
 DEFAULT_LISTING_FIELDS = ("ref", "title", "chain", "pub", "close", "open")
 
 
@@ -107,7 +108,8 @@ def crawl(src: Dict, store: Dict[str, Dict], portal, *, limit_orgs: Optional[int
 
     Refresh policy (force_refresh ignores all of it):
       * a tender's detail page is fetched when it is new, when its LISTING changed since we last
-        saw it (change_keys - flagged needs_details so an interrupted run still picks it up), or
+        saw it (change_keys - flagged needs_details so an interrupted run still picks it up; with
+        src["refetch_on_date_change"] false, new closing/opening dates alone are taken from the listing), or
         as a safety net when the details are older than src["detail_max_age_days"] (default 14,
         0 = never). Otherwise it is left alone;
       * an organisation is re-listed at most every src["refresh_after_hours"] (default 48), and is
@@ -133,6 +135,7 @@ def crawl(src: Dict, store: Dict[str, Dict], portal, *, limit_orgs: Optional[int
     """
     change_keys, listing_fields, detail_fields = tuple(change_keys), tuple(listing_fields), tuple(detail_fields)
     slug = src["slug"]
+    refetch_dates = bool(src.get("refetch_on_date_change", True))
     want_details = bool(src.get("fetch_details")) and not no_details
     max_details = int(src.get("max_detail_fetches", 500))
     refresh_hours = float(src.get("refresh_after_hours", 48))     # how often an org is re-listed
@@ -246,10 +249,14 @@ def crawl(src: Dict, store: Dict[str, Dict], portal, *, limit_orgs: Optional[int
             rec = {"id": row["id"], "source": slug, "first_seen": stamp}
             store[row["id"]] = rec
             status["new"] += 1
-        elif "details_fetched_at" in rec and any(
-                row.get(k) and rec.get(k) and row[k] != rec[k] for k in change_keys):
-            rec["needs_details"] = True      # e.g. closing date extended / corrigendum: refresh its details
-            status["changed"] += 1
+        elif "details_fetched_at" in rec:
+            moved = [k for k in change_keys if row.get(k) and rec.get(k) and row[k] != rec[k]]
+            if moved:
+                status["changed"] += 1
+            if any(refetch_dates or k not in DATE_KEYS for k in moved):
+                rec["needs_details"] = True      # e.g. closing date extended / corrigendum: refresh its details
+            elif "close" in moved and rec.get("bid_end") == rec["close"]:
+                rec["bid_end"] = row["close"]    # the detail page's copy of the closing date
         for k in listing_fields:
             if row.get(k) not in (None, ""):
                 rec[k] = row[k]
@@ -305,8 +312,8 @@ def crawl(src: Dict, store: Dict[str, Dict], portal, *, limit_orgs: Optional[int
                         raise _Skip()
                     try:
                         return portal.fetch_detail(org, item[1])
-                    except (Throttled, Restart):
-                        hit.set()                          # the others stop starting requests: stale / throttled
+                    except (Throttled, Restart, DetailsBlocked):
+                        hit.set()                          # the others stop starting requests: stale / throttled / walled off
                         raise
 
                 retry, last, applied = [], None, 0
