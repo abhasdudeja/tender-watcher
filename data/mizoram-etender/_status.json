@@ -2,9 +2,9 @@
  "slug": "mizoram-etender",
  "name": "Mizoram e-Tender",
  "ok": true,
- "started": "2026-12-29T05:50:51Z",
+ "started": "2026-12-30T04:39:32Z",
  "orgs": 7,
- "orgs_skipped": 6,
+ "orgs_skipped": 1,
  "orgs_failed": 0,
  "orgs_unreachable": 0,
  "listed": 15,
@@ -18,6 +18,6 @@
  "errors": [],
  "deactivated": 0,
  "active": 15,
- "finished": "2026-12-29T05:50:52Z",
+ "finished": "2026-12-30T04:39:33Z",
  "requests": 1
 }
