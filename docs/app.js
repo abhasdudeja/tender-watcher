@@ -1016,7 +1016,7 @@
     return r.json();
   }
   async function init() {
-    // index.json and orgs.json are small and independent: fetch them together (orgs.json only exists from format 3 on)
+    // Start fetching orgs.json in the background (don't block UI render on it)
     const orgsReq = fetchJSON("data/orgs.json").catch(() => null);
     try {
       manifest = await fetchJSON("data/index.json");
@@ -1031,38 +1031,52 @@
     P = manifest.presets || {};
     lazy = (manifest.format || 0) >= 3 && !!manifest.presets;
     if (lazy) {
-      for (const k of Object.keys(VIEW_BIT)) if (P[k] && P[k].file) fileMeta.set(P[k].file, { file: P[k].file, rows: P[k].rows || 1, kind: "preset", bit: VIEW_BIT[k] });
-      orgsData = await orgsReq;
-      if (orgsData && Array.isArray(orgsData.orgs)) {
-        for (const e of orgsData.orgs) { if (!orgByName.has(e.o)) orgByName.set(e.o, []); orgByName.get(e.o).push(e); }
-      } else orgsData = null;
+      for (const k of Object.keys(VIEW_BIT)) {
+        if (P[k] && P[k].file) fileMeta.set(P[k].file, { file: P[k].file, rows: P[k].rows || 1, kind: "preset", bit: VIEW_BIT[k] });
+      }
     }
+
     const totalActive = manifest.sources.reduce((n, x) => n + (x.active || 0), 0);
-    if (Array.isArray(manifest.tenders)) {   // old single-file index: everything is inline
+    if (Array.isArray(manifest.tenders)) {
       ingest(manifest.tenders, 0);
       for (const x of manifest.sources) for (const c of x.chunks || []) chunkState.set(c.file, "done");
     }
+
     els.meta.textContent = `Updated ${fmtDate(manifest.generated)} · ${fmtN(totalActive)} active tenders`;
     els.views.hidden = !lazy;
     els.isNew.hidden = lazy;
     readState();
-    if (!lazy) {
-      setupSourceFilter(manifest.sources.some((x) => x.slug === wantSrc) ? wantSrc : "");
-      refreshFilterOptions();
-    } else {
-      setupSourceFilter(manifest.sources.some((x) => x.slug === wantSrc) ? wantSrc : "");
-      if (!orgsData) refreshFilterOptions(); else { rebuildOrgOptions(null); rebuildCatOptions(null); }
-      updateViewButtons();
-    }
+
+    setupSourceFilter(manifest.sources.some((x) => x.slug === wantSrc) ? wantSrc : "");
+    refreshFilterOptions(); // Render initial options immediately without waiting
+    if (lazy) updateViewButtons();
+
+    // Render map, status, and initial tenders right away!
     loadStatus();
     mapUI.init();
-    if (!manifest.sources.some((x) => x.state)) {   // an index without the map data: the list is all there is
+    if (!manifest.sources.some((x) => x.state)) {
       tab = "tenders";
       els.tabs.querySelector('button[data-tab="map"]').hidden = true;
     }
     showTab();
     if (shared) openShared();
-    else if (tab === "tenders") startList(); else writeState();
+    else if (tab === "tenders") startList();
+    else writeState();
+
+    // Finish hydrating orgsData in the background once it arrives
+    if (lazy) {
+      orgsReq.then((data) => {
+        if (data && Array.isArray(data.orgs)) {
+          orgsData = data;
+          for (const e of orgsData.orgs) {
+            if (!orgByName.has(e.o)) orgByName.set(e.o, []);
+            orgByName.get(e.o).push(e);
+          }
+          rebuildOrgOptions(null);
+          rebuildCatOptions(null);
+        }
+      });
+    }
   }
 
   let timer;
