@@ -2,16 +2,16 @@
  "slug": "tamilnadu",
  "name": "Tamil Nadu",
  "ok": false,
- "started": "2026-12-30T04:39:32Z",
+ "started": "2026-12-31T04:24:40Z",
  "orgs": 95,
- "orgs_skipped": 23,
+ "orgs_skipped": 41,
  "orgs_failed": 1,
  "orgs_unreachable": 0,
- "listed": 9497,
- "new": 585,
- "changed": 199,
+ "listed": 8574,
+ "new": 656,
+ "changed": 140,
  "details_failed": 0,
- "details_fetched": 784,
+ "details_fetched": 796,
  "throttled": 0,
  "throttle_recoveries": [],
  "gave_up": false,
@@ -19,7 +19,7 @@
   "Poompuhar Shipping Corporation Ltd.: listed by the portal, but its tender list came back empty (name mismatch or a portal fault); its stored tenders are kept"
  ],
  "deactivated": 0,
- "active": 14225,
- "finished": "2026-12-30T04:58:34Z",
- "requests": 1056
+ "active": 14882,
+ "finished": "2026-12-31T04:44:03Z",
+ "requests": 1051
 }
