@@ -2,14 +2,14 @@
  "slug": "gujarat",
  "name": "Gujarat eProcurement (nProcure)",
  "ok": true,
- "started": "2027-01-01T05:42:41Z",
- "orgs": 89,
- "orgs_skipped": 9,
+ "started": "2027-01-02T08:01:09Z",
+ "orgs": 91,
+ "orgs_skipped": 40,
  "orgs_failed": 0,
  "orgs_unreachable": 2,
- "listed": 3247,
- "new": 286,
- "changed": 87,
+ "listed": 3402,
+ "new": 294,
+ "changed": 79,
  "details_failed": 1,
  "details_fetched": 0,
  "throttled": 0,
@@ -18,8 +18,8 @@
  "errors": [
   "detail pages ask for a CAPTCHA; skipping details for the rest of this run"
  ],
- "deactivated": 287,
- "active": 3247,
- "finished": "2027-01-01T05:46:58Z",
- "requests": 89
+ "deactivated": 139,
+ "active": 3402,
+ "finished": "2027-01-02T08:04:25Z",
+ "requests": 61
 }
